@@ -1,6 +1,6 @@
 # airanis.org
 
-The website of [Airanis](https://github.com/Airanis): plain HTML and CSS, no scripts, no cookies, nothing loaded
+The website of Airanis: plain HTML and CSS, no scripts, no cookies, nothing loaded
 from third parties. Served by GitHub Pages.
 
 - `index.html` (English), `fr/index.html` (French), `legal.html` (legal notice and privacy, French and English).
