@@ -137,3 +137,185 @@ def arch(t):
 for lang, t in T.items():
     open(f"phone-{lang}.svg", "w").write(phone(t))
     open(f"architecture-{lang}.svg", "w").write(arch(t))
+
+
+# ---- More screens (2026-12-11) ----
+def frame(t_label, body, title, header=True):
+    o = ['<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 600" width="300" height="600" role="img" '
+         f'aria-label="{e(t_label)}">',
+         '<rect x="4" y="4" width="292" height="592" rx="40" fill="#0b0b0d" stroke="#3f3f46" stroke-width="2"/>',
+         '<rect x="14" y="14" width="272" height="572" rx="31" fill="#121214"/>',
+         '<rect x="120" y="24" width="60" height="16" rx="8" fill="#0b0b0d"/>']
+    if header:
+        o += ['<g transform="translate(30,58)"><rect width="18" height="2" rx="1" fill="#A1A1AA"/><rect y="6" width="18" height="2" rx="1" fill="#A1A1AA"/><rect y="12" width="12" height="2" rx="1" fill="#A1A1AA"/></g>',
+              text(150, 70, title, 14, "#F4F4F5", 650, "middle"),
+              '<line x1="14" y1="108" x2="286" y2="108" stroke="#2A2A2E"/>']
+    o += body + ['</svg>']
+    return "\n".join(o)
+
+def composer(ph="Message"):
+    return ['<rect x="26" y="524" width="248" height="42" rx="21" fill="#1E1E21" stroke="#34343A"/>',
+            text(46, 550, "+", 18, "#A1A1AA"), text(70, 549, ph, 13, "#71717A"),
+            '<circle cx="252" cy="545" r="14" fill="#F4F4F5"/>',
+            '<path d="M252 552v-13M246 545l6-6 6 6" stroke="#121214" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>']
+
+def avatar(x, y, letter, color, r=12):
+    if letter == "A":
+        return f'<g transform="translate({x-r},{y-r}) scale({2*r/48})">{LOGO}</g>'
+    return f'<circle cx="{x}" cy="{y}" r="{r}" fill="{color}"/>' + text(x, y + 4.5, letter, 12, "#121214", 700, "middle")
+
+def other(y, name, color, msg, bot=False):
+    """Message from someone else: avatar, name, bubble. Returns (svg, next_y)."""
+    h = 14 + 17 * len(msg)
+    w = max(len(s) for s in msg) * 6.6 + 22
+    fill = "#1E1E21" if not bot else "#221D33"
+    stroke = ' stroke="#8B5CF6" stroke-opacity=".55"' if bot else ""
+    s = [avatar(36, y + 10, name[0] if not bot else "A", color),
+         text(56, y + 6, name, 10.5, color if not bot else "#C4B5FD", 650),
+         f'<rect x="54" y="{y+12}" width="{min(w, 222)}" height="{h}" rx="13" fill="{fill}"{stroke}/>',
+         lines(65, y + 30, msg, 12.5, "#E4E4E7", 17)]
+    return "".join(s), y + 12 + h + 12
+
+def mine(y, msg):
+    h = 14 + 17 * len(msg)
+    w = max(len(s) for s in msg) * 6.6 + 22
+    s = [f'<rect x="{274-w}" y="{y}" width="{w}" height="{h}" rx="13" fill="#2F2A40"/>',
+         lines(274 - w + 11, y + 18, msg, 12.5, "#F4F4F5", 17)]
+    return "".join(s), y + h + 12
+
+def chip(x, y, label, color="#8B5CF6", w=None):
+    w = w or len(label) * 5.6 + 30
+    return (f'<rect x="{x}" y="{y}" width="{w}" height="24" rx="12" fill="#1E1E21" stroke="#34343A"/>'
+            f'<circle cx="{x+14}" cy="{y+12}" r="4" fill="{color}"/>' + text(x + 24, y + 16, label, 10.5, "#A1A1AA"))
+
+S = {
+ "en": dict(
+   fam_title="Weekend", fam_sub="Family · 4 people",
+   fam=[("Paul", "Picnic at the lake on Saturday?"), ("Lucie", "@airanis what's the weather Saturday?"),
+        ("bot", "Sunny, 24 °C after noon.|Good for the lake: bring hats."), ("Tom", "Can we bring the kite?"),
+        ("bot", "Wind 15 km/h, perfect for it.|I added it to the shared list.")],
+   fam_chip="Shared list: + kite",
+   mail_title="Inbox", mail_from="From: Lucie", mail_to="To: assistant@home.example",
+   mail_subj="@airanis dinner for 6, no meat", mail_body=["Something quick for Friday,", "with what's in the pantry?"],
+   mail_reply="Re: dinner for 6, no meat", mail_rbody=["Chickpea and spinach curry,", "35 min. You have the", "chickpeas and rice; add", "spinach and coconut milk", "to the shopping list?"],
+   mail_chip="Answer also in the app", mail_verified="SPF/DKIM verified sender",
+   img_user=["Draw a birthday card for Tom:", "a dinosaur with a cake"], img_tool="Tool: images.generate (MCP)",
+   img_caption="Happy birthday Tom!", img_save="Save", img_again="Try again", img_title="Birthday",
+   as_state="Listening…", as_user=["Set a timer for 12 minutes", "for the pasta"], as_reply=["Timer started:", "12 minutes."],
+   as_timer="Pasta", q=("“", "”"), as_hint="Hands-free: speak, it answers aloud", as_title="Assistant",
+ ),
+ "fr": dict(
+   fam_title="Week-end", fam_sub="Famille · 4 personnes",
+   fam=[("Paul", "Pique-nique au lac samedi ?"), ("Lucie", "@airanis quel temps samedi ?"),
+        ("bot", "Soleil, 24 °C l'après-midi.|Parfait pour le lac : des chapeaux."), ("Tom", "On peut prendre le cerf-volant ?"),
+        ("bot", "Vent à 15 km/h, idéal.|Je l'ajoute à la liste partagée.")],
+   fam_chip="Liste partagée : + cerf-volant",
+   mail_title="Boîte de réception", mail_from="De : Lucie", mail_to="À : assistant@maison.example",
+   mail_subj="@airanis dîner pour 6, sans viande", mail_body=["Une idée rapide pour vendredi,", "avec ce qu'il y a au placard ?"],
+   mail_reply="Re : dîner pour 6, sans viande", mail_rbody=["Curry de pois chiches et", "épinards, 35 min. Vous avez", "les pois chiches et le riz ;", "j'ajoute épinards et lait de", "coco à la liste de courses ?"],
+   mail_chip="Réponse aussi dans l'app", mail_verified="Expéditeur vérifié SPF/DKIM",
+   img_user=["Dessine une carte d'anniversaire", "pour Tom : un dinosaure et un gâteau"], img_tool="Outil : images.generer (MCP)",
+   img_caption="Joyeux anniversaire Tom !", img_save="Enregistrer", img_again="Refaire", img_title="Anniversaire",
+   as_state="J'écoute…", as_user=["Mets un minuteur de 12 minutes", "pour les pâtes"], as_reply=["Minuteur lancé :", "12 minutes."],
+   as_timer="Pâtes", q=("« ", " »"), as_hint="Mains libres : parlez, il répond à voix haute", as_title="Assistant",
+ ),
+}
+COLORS = {"Paul": "#7DD3FC", "Lucie": "#F9A8D4", "Tom": "#FDE68A"}
+
+def family(s):
+    b = [text(150, 90, s["fam_sub"], 10.5, "#A1A1AA", anchor="middle")]
+    for i, (n, c) in enumerate([("P", "#7DD3FC"), ("L", "#F9A8D4"), ("T", "#FDE68A"), ("V", "#86EFAC")]):
+        b.append(avatar(224 + i * 14, 64, n, c, 9))
+    y = 122
+    for who, msg in s["fam"]:
+        parts = msg.split("|") if "|" in msg else [msg]
+        if who == "Lucie":
+            frag, y = mine(y, [msg[:len(msg)] ] if len(msg) < 30 else [msg[:msg.rfind(' ',0,30)], msg[msg.rfind(' ',0,30)+1:]])
+        elif who == "bot":
+            frag, y = other(y, "Airanis", "#8B5CF6", parts, bot=True)
+        else:
+            m = [msg] if len(msg) < 30 else [msg[:msg.rfind(' ',0,30)], msg[msg.rfind(' ',0,30)+1:]]
+            frag, y = other(y, who, COLORS[who], m)
+        b.append(frag)
+    b.append(chip(54, y - 2, s["fam_chip"], "#86EFAC"))
+    return frame(s["fam_sub"], b + composer(), s["fam_title"])
+
+def email(s):
+    b = ['<path d="M266 64l-8 0M258 64l4-4M258 64l4 4" stroke="#A1A1AA" stroke-width="1.6" fill="none"/>']
+    # incoming mail
+    b += ['<rect x="26" y="122" width="248" height="132" rx="14" fill="#1E1E21" stroke="#34343A"/>',
+          avatar(46, 144, "L", "#F9A8D4", 11), text(64, 141, s["mail_from"], 11.5, "#F4F4F5", 650),
+          text(64, 156, s["mail_to"], 10, "#A1A1AA"),
+          text(40, 182, s["mail_subj"], 12.5, "#C4B5FD", 650),
+          lines(40, 204, s["mail_body"], 12, "#D4D4D8", 17),
+          '<path d="M232 141l3 3 6-6" stroke="#86EFAC" stroke-width="1.6" fill="none"/>',
+          text(40, 244, s["mail_verified"], 9.5, "#86EFAC")]
+    # reply
+    b += ['<rect x="26" y="268" width="248" height="172" rx="14" fill="#221D33" stroke="#8B5CF6" stroke-opacity=".55"/>',
+          avatar(46, 290, "A", "#8B5CF6", 11), text(64, 287, "Airanis", 11.5, "#C4B5FD", 650),
+          text(64, 302, s["mail_reply"], 10, "#A1A1AA"),
+          lines(40, 330, s["mail_rbody"], 12.5, "#E4E4E7", 19)]
+    b.append(chip(26, 456, s["mail_chip"], "#8B5CF6"))
+    return frame(s["mail_subj"], b, s["mail_title"])
+
+def image(s):
+    y = 122
+    frag, y = mine(y, s["img_user"]); b = [frag]
+    b.append(chip(26, y, s["img_tool"], "#8B5CF6")); y += 36
+    # picture
+    b += ['<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FDE68A"/><stop offset="1" stop-color="#FDBA74"/></linearGradient></defs>',
+          f'<rect x="26" y="{y}" width="248" height="232" rx="14" fill="url(#sky)"/>',
+          f'<g transform="translate(26,{y})">',
+          '<circle cx="40" cy="36" r="5" fill="#F472B6"/><circle cx="210" cy="30" r="4" fill="#60A5FA"/><circle cx="190" cy="70" r="3" fill="#A78BFA"/><circle cx="60" cy="80" r="3" fill="#34D399"/>',
+          '<rect x="0" y="188" width="248" height="44" fill="#86C77A"/>',
+          # dinosaur
+          '<path d="M40 190 C40 150 70 128 104 132 C120 134 128 120 126 104 C124 90 136 80 150 84 C166 88 168 104 160 114 C150 126 146 140 150 160 C154 180 150 190 140 190 Z" fill="#4ADE80" stroke="#166534" stroke-width="2"/>',
+          '<path d="M40 190 C24 186 12 176 8 166 C22 172 34 174 44 172" fill="#4ADE80" stroke="#166534" stroke-width="2"/>',
+          '<circle cx="146" cy="96" r="3.2" fill="#14532D"/>',
+          '<path d="M150 108 q6 4 12 0" stroke="#14532D" stroke-width="2" fill="none" stroke-linecap="round"/>',
+          '<path d="M80 136 l6 -12 l6 12 M96 134 l6 -12 l6 12 M112 134 l5 -11 l5 11" fill="#22C55E" stroke="#166534" stroke-width="1.5"/>',
+          '<rect x="70" y="182" width="12" height="16" rx="3" fill="#4ADE80" stroke="#166534" stroke-width="2"/><rect x="118" y="182" width="12" height="16" rx="3" fill="#4ADE80" stroke="#166534" stroke-width="2"/>',
+          # cake
+          '<rect x="168" y="150" width="58" height="40" rx="5" fill="#F9A8D4" stroke="#9D174D" stroke-width="2"/>',
+          '<path d="M168 162 q7 8 14 0 q7 8 15 0 q7 8 14 0 q7 8 15 0" stroke="#FFF" stroke-width="3" fill="none"/>',
+          '<rect x="184" y="134" width="4" height="16" fill="#60A5FA"/><rect x="196" y="134" width="4" height="16" fill="#F472B6"/><rect x="208" y="134" width="4" height="16" fill="#34D399"/>',
+          '<path d="M186 128 q3 4 0 6 q-3 -2 0 -6M198 128 q3 4 0 6 q-3 -2 0 -6M210 128 q3 4 0 6 q-3 -2 0 -6" fill="#F97316"/>',
+          text(124, 222, s["img_caption"], 15, "#14532D", 800, "middle"),
+          '</g>']
+    y += 246
+    b += [f'<rect x="26" y="{y}" width="{len(s["img_save"])*7+30}" height="28" rx="14" fill="#F4F4F5"/>',
+          text(41, y + 18.5, s["img_save"], 11.5, "#121214", 650),
+          f'<rect x="{26+len(s["img_save"])*7+40}" y="{y}" width="{len(s["img_again"])*7+30}" height="28" rx="14" fill="none" stroke="#3F3F46"/>',
+          text(26 + len(s["img_save"]) * 7 + 55, y + 18.5, s["img_again"], 11.5, "#F4F4F5", 600)]
+    return frame(" ".join(s["img_user"]), b + composer(), s["img_title"])
+
+def assistant(s):
+    b = ['<defs><radialGradient id="orb" cx=".4" cy=".35" r=".7"><stop offset="0" stop-color="#C4B5FD"/><stop offset=".55" stop-color="#8B5CF6"/><stop offset="1" stop-color="#4C1D95"/></radialGradient></defs>',
+         text(150, 72, s["as_title"], 14, "#F4F4F5", 650, "middle"),
+         '<circle cx="150" cy="188" r="92" fill="#8B5CF6" opacity=".08"/>',
+         '<circle cx="150" cy="188" r="74" fill="#8B5CF6" opacity=".14"/>',
+         '<circle cx="150" cy="188" r="56" fill="url(#orb)"/>']
+    for i, h in enumerate([10, 22, 34, 22, 14, 28, 18]):
+        x = 126 + i * 8
+        b.append(f'<rect x="{x}" y="{188-h/2}" width="4" height="{h}" rx="2" fill="#F4F4F5" opacity=".9"/>')
+    b += [text(150, 298, s["as_state"], 12, "#C4B5FD", 600, "middle"),
+          lines(150, 328, [s["q"][0] + s["as_user"][0], s["as_user"][1] + s["q"][1]], 15, "#F4F4F5", 21, "middle"),
+          lines(150, 384, s["as_reply"], 13, "#A1A1AA", 18, "middle"),
+          # timer card
+          '<rect x="60" y="414" width="180" height="62" rx="16" fill="#1E1E21" stroke="#34343A"/>',
+          '<circle cx="88" cy="445" r="14" fill="none" stroke="#34343A" stroke-width="3"/>',
+          '<path d="M88 431 A14 14 0 1 1 74.5 448" fill="none" stroke="#8B5CF6" stroke-width="3" stroke-linecap="round"/>',
+          text(112, 441, s["as_timer"], 11, "#A1A1AA"), text(112, 461, "11:58", 20, "#F4F4F5", 700),
+          # buttons
+          '<circle cx="106" cy="530" r="22" fill="#1E1E21" stroke="#34343A"/>',
+          '<path d="M98 522l16 16M114 522l-16 16" stroke="#A1A1AA" stroke-width="2" stroke-linecap="round"/>',
+          '<circle cx="194" cy="530" r="22" fill="#F4F4F5"/>',
+          '<rect x="189" y="518" width="10" height="16" rx="5" fill="#121214"/>',
+          '<path d="M184 528a10 10 0 0 0 20 0M194 538v6" stroke="#121214" stroke-width="2" fill="none" stroke-linecap="round"/>',
+          text(150, 574, s["as_hint"], 9.5, "#71717A", anchor="middle")]
+    return frame(" ".join(s["as_user"]), b, s["as_title"], header=False)
+
+if __name__ == "__main__":
+    for lang, s in S.items():
+        for name, fn in (("family", family), ("email", email), ("image", image), ("assistant", assistant)):
+            open(f"{name}-{lang}.svg", "w").write(fn(s))

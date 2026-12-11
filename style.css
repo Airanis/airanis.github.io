@@ -113,3 +113,10 @@ footer nav { display: flex; gap: 1.2rem; flex-wrap: wrap; }
 
 .mt { margin-top: 1.5rem; }
 .contact p.sub { margin: 0; color: #d4d4d8; }
+
+.gallery { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; }
+.gallery figure { margin: 0; }
+.gallery img { width: 100%; height: auto; display: block; }
+.gallery figcaption { text-align: left; font-size: .9rem; margin-top: .8rem; }
+.gallery figcaption strong { display: block; color: var(--text); font-size: 1rem; margin-bottom: .15rem; }
+@media (max-width: 900px) { .gallery { grid-template-columns: 1fr 1fr; } }

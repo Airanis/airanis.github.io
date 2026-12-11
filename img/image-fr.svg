@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 600" width="300" height="600" role="img" aria-label="Dessine une carte d'anniversaire pour Tom : un dinosaure et un gâteau">
+<rect x="4" y="4" width="292" height="592" rx="40" fill="#0b0b0d" stroke="#3f3f46" stroke-width="2"/>
+<rect x="14" y="14" width="272" height="572" rx="31" fill="#121214"/>
+<rect x="120" y="24" width="60" height="16" rx="8" fill="#0b0b0d"/>
+<g transform="translate(30,58)"><rect width="18" height="2" rx="1" fill="#A1A1AA"/><rect y="6" width="18" height="2" rx="1" fill="#A1A1AA"/><rect y="12" width="12" height="2" rx="1" fill="#A1A1AA"/></g>
+<text x="150" y="70" font-family="system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif" font-size="14" font-weight="650" fill="#F4F4F5" text-anchor="middle">Anniversaire</text>
+<line x1="14" y1="108" x2="286" y2="108" stroke="#2A2A2E"/>
+<rect x="14.399999999999977" y="122" width="259.6" height="48" rx="13" fill="#2F2A40"/><text x="25.399999999999977" y="140" font-family="system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif" font-size="12.5" font-weight="400" fill="#F4F4F5" text-anchor="start">Dessine une carte d'anniversaire</text><text x="25.399999999999977" y="157" font-family="system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif" font-size="12.5" font-weight="400" fill="#F4F4F5" text-anchor="start">pour Tom : un dinosaure et un gâteau</text>
+<rect x="26" y="182" width="186.79999999999998" height="24" rx="12" fill="#1E1E21" stroke="#34343A"/><circle cx="40" cy="194" r="4" fill="#8B5CF6"/><text x="50" y="198" font-family="system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif" font-size="10.5" font-weight="400" fill="#A1A1AA" text-anchor="start">Outil : images.generer (MCP)</text>
+<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FDE68A"/><stop offset="1" stop-color="#FDBA74"/></linearGradient></defs>
+<rect x="26" y="218" width="248" height="232" rx="14" fill="url(#sky)"/>
+<g transform="translate(26,218)">
+<circle cx="40" cy="36" r="5" fill="#F472B6"/><circle cx="210" cy="30" r="4" fill="#60A5FA"/><circle cx="190" cy="70" r="3" fill="#A78BFA"/><circle cx="60" cy="80" r="3" fill="#34D399"/>
+<rect x="0" y="188" width="248" height="44" fill="#86C77A"/>
+<path d="M40 190 C40 150 70 128 104 132 C120 134 128 120 126 104 C124 90 136 80 150 84 C166 88 168 104 160 114 C150 126 146 140 150 160 C154 180 150 190 140 190 Z" fill="#4ADE80" stroke="#166534" stroke-width="2"/>
+<path d="M40 190 C24 186 12 176 8 166 C22 172 34 174 44 172" fill="#4ADE80" stroke="#166534" stroke-width="2"/>
+<circle cx="146" cy="96" r="3.2" fill="#14532D"/>
+<path d="M150 108 q6 4 12 0" stroke="#14532D" stroke-width="2" fill="none" stroke-linecap="round"/>
+<path d="M80 136 l6 -12 l6 12 M96 134 l6 -12 l6 12 M112 134 l5 -11 l5 11" fill="#22C55E" stroke="#166534" stroke-width="1.5"/>
+<rect x="70" y="182" width="12" height="16" rx="3" fill="#4ADE80" stroke="#166534" stroke-width="2"/><rect x="118" y="182" width="12" height="16" rx="3" fill="#4ADE80" stroke="#166534" stroke-width="2"/>
+<rect x="168" y="150" width="58" height="40" rx="5" fill="#F9A8D4" stroke="#9D174D" stroke-width="2"/>
+<path d="M168 162 q7 8 14 0 q7 8 15 0 q7 8 14 0 q7 8 15 0" stroke="#FFF" stroke-width="3" fill="none"/>
+<rect x="184" y="134" width="4" height="16" fill="#60A5FA"/><rect x="196" y="134" width="4" height="16" fill="#F472B6"/><rect x="208" y="134" width="4" height="16" fill="#34D399"/>
+<path d="M186 128 q3 4 0 6 q-3 -2 0 -6M198 128 q3 4 0 6 q-3 -2 0 -6M210 128 q3 4 0 6 q-3 -2 0 -6" fill="#F97316"/>
+<text x="124" y="222" font-family="system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif" font-size="15" font-weight="800" fill="#14532D" text-anchor="middle">Joyeux anniversaire Tom !</text>
+</g>
+<rect x="26" y="464" width="107" height="28" rx="14" fill="#F4F4F5"/>
+<text x="41" y="482.5" font-family="system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif" font-size="11.5" font-weight="650" fill="#121214" text-anchor="start">Enregistrer</text>
+<rect x="143" y="464" width="79" height="28" rx="14" fill="none" stroke="#3F3F46"/>
+<text x="158" y="482.5" font-family="system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif" font-size="11.5" font-weight="600" fill="#F4F4F5" text-anchor="start">Refaire</text>
+<rect x="26" y="524" width="248" height="42" rx="21" fill="#1E1E21" stroke="#34343A"/>
+<text x="46" y="550" font-family="system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif" font-size="18" font-weight="400" fill="#A1A1AA" text-anchor="start">+</text>
+<text x="70" y="549" font-family="system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif" font-size="13" font-weight="400" fill="#71717A" text-anchor="start">Message</text>
+<circle cx="252" cy="545" r="14" fill="#F4F4F5"/>
+<path d="M252 552v-13M246 545l6-6 6 6" stroke="#121214" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
