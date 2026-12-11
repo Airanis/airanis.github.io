@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Airanis: self-hosted AI for your household</title>
+<meta name="description" content="Airanis is an open-source, self-hosted AI assistant platform for the household: local models, tools, memory and accounts. Work in progress.">
+<link rel="icon" href="img/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<link rel="alternate" hreflang="fr" href="fr/">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="./"><img src="img/logo.svg" alt="" width="30" height="30">Airanis</a>
+    <nav class="top" aria-label="Main">
+      <a class="opt" href="#what">What</a>
+      <a class="opt" href="#how">How</a>
+      <a class="opt" href="#status">Status</a>
+      <a href="fr/" hreflang="fr" lang="fr">Français</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<div class="hero">
+  <div class="wrap">
+    <div>
+      <span class="wip">Work in progress</span>
+      <h1>Your household's AI, <span>on your own hardware.</span></h1>
+      <p class="lead">Airanis is an open-source, self-hosted assistant platform: a chat app, tools, memory and
+        accounts for everyone at home, running on a local model. Your conversations and your data stay home.</p>
+      <p class="note">Not ready for use yet. The source code will be published on GitHub under the Apache-2.0 licence.</p>
+    </div>
+    <figure>
+      <img src="img/phone-en.svg" alt="The Airanis Android app: the assistant reads a shared shopping list, then sets a reminder and saves a memory." width="300" height="600">
+      <figcaption>Illustration of the Android app</figcaption>
+    </figure>
+  </div>
+</div>
+
+<section id="what">
+  <div class="wrap">
+    <h2>What it does</h2>
+    <p class="intro">An assistant you can give to the whole family, without sending anything to a cloud AI.</p>
+    <div class="grid three">
+      <div class="card"><h3>Chat on a local model</h3><p>Streamed answers from a model running on your own GPU (Ollama), with photos and files.</p></div>
+      <div class="card"><h3>Tools</h3><p>Any MCP server, plus small Python extensions for tools that need to know who is asking.</p></div>
+      <div class="card"><h3>Memory you control</h3><p>It remembers what matters, finds it by meaning, and lets you list, correct or delete every memory.</p></div>
+      <div class="card"><h3>Accounts and profiles</h3><p>Sign-in through your own identity provider. Admin, user and child profiles decide who sees which tools and mini-apps.</p></div>
+      <div class="card"><h3>Shared, when you want</h3><p>Projects, shared spaces and groups for the household. Ask the assistant by email, too.</p></div>
+      <div class="card"><h3>Apps you can make yours</h3><p>An Android app and the library to build your own: your name, logo, menus and mini-apps, without forking.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="how">
+  <div class="wrap">
+    <h2>How it fits together</h2>
+    <p class="intro">Five small services. Only the gateway is reachable from outside; it signs people in and passes
+      each request on with their identity. Everything else listens on the machine only.</p>
+    <figure class="diagram">
+      <a href="img/architecture-en.svg"><img src="img/architecture-en.svg" alt="Architecture: the Android app, web app and email reach a single gateway on your server. Behind it, the harness (with the local model and MCP tools), the store and the memory. An identity provider signs people in. No cloud AI, no telemetry." width="1000" height="560"></a>
+    </figure>
+    <div class="grid five mt">
+      <div class="card"><span class="tag">harness</span><h3>Harness</h3><p>The chat loop: model, tools, extensions, memory.</p></div>
+      <div class="card"><span class="tag">gateway</span><h3>Gateway</h3><p>The only public door: OIDC, profiles, routes.</p></div>
+      <div class="card"><span class="tag">store</span><h3>Store</h3><p>Conversations, files, sharing, push notifications.</p></div>
+      <div class="card"><span class="tag">memory</span><h3>Memory</h3><p>Semantic memory and documents, per person.</p></div>
+      <div class="card"><span class="tag">android</span><h3>Android</h3><p>The app, and the library to brand your own.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="principles">
+  <div class="wrap">
+    <h2>Principles</h2>
+    <div class="grid three">
+      <div class="card"><h3>Local first</h3><p>The model, the data and the memory run on hardware you own.</p></div>
+      <div class="card"><h3>No telemetry</h3><p>Nothing phones home. Dependencies are checked for it too.</p></div>
+      <div class="card"><h3>You hold the keys</h3><p>Your identity provider, your accounts. Admins need a second factor.</p></div>
+      <div class="card"><h3>Safe for children</h3><p>Child profiles see only the tools, mini-apps and routes you open to them.</p></div>
+      <div class="card"><h3>Any language</h3><p>Every text sent to the model lives in a file, not in the code. English and French to start.</p></div>
+      <div class="card"><h3>Open</h3><p>Apache-2.0: use it, change it, build on it. Just keep the notice.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="status">
+  <div class="wrap">
+    <h2>Status</h2>
+    <p class="intro">Airanis grew out of an assistant used every day by one family. Its generic parts are being
+      extracted, cleaned up and documented so that any household can run them.</p>
+    <ul class="status">
+      <li><span class="s done">First version</span><span>Harness, gateway, store, memory and Android app</span></li>
+      <li><span class="s next">Next</span><span>Web app, install guide and documentation, public repositories</span></li>
+      <li><span class="s next">Next</span><span>More extensions and MCP tools</span></li>
+      <li><span class="s later">Later</span><span>Optional third-party model provider with your own key, off by default, for those without a GPU</span></li>
+    </ul>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap contact">
+    <div>
+      <h2>Contact</h2>
+      <p class="sub">Questions, ideas, wish to try it early?</p>
+    </div>
+    <a class="mail" href="mailto:vincent@airanis.org">vincent@airanis.org</a>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>&copy; 2026 Vincent Michel. Airanis: AI + Taranis, the Gaulish god of the sky.</span>
+    <nav aria-label="Legal">
+      <a href="legal.html#en">Legal notice</a>
+      <a href="legal.html#privacy">Privacy: no cookies, no tracking</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>
