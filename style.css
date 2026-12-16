@@ -119,4 +119,5 @@ footer nav { display: flex; gap: 1.2rem; flex-wrap: wrap; }
 .gallery img { width: 100%; height: auto; display: block; }
 .gallery figcaption { text-align: left; font-size: .9rem; margin-top: .8rem; }
 .gallery figcaption strong { display: block; color: var(--text); font-size: 1rem; margin-bottom: .15rem; }
+.gallery.three { grid-template-columns: repeat(3, 1fr); }
 @media (max-width: 900px) { .gallery { grid-template-columns: 1fr 1fr; } }
