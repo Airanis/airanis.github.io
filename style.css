@@ -66,6 +66,8 @@ section > .wrap > p.intro { color: #d4d4d8; max-width: 44rem; margin: 0 0 2rem; 
 .grid { display: grid; gap: 1rem; }
 .grid.three { grid-template-columns: repeat(3, 1fr); }
 .grid.five { grid-template-columns: repeat(5, 1fr); }
+.grid .card.wide { grid-column: span 2; }
+.grid + p.intro { margin-top: 1.5rem; }
 
 .card {
   background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 1.2rem 1.25rem;
@@ -107,6 +109,7 @@ footer nav { display: flex; gap: 1.2rem; flex-wrap: wrap; }
 }
 @media (max-width: 560px) {
   .grid.three, .grid.five { grid-template-columns: 1fr; }
+  .grid .card.wide { grid-column: auto; }
   nav.top a.opt { display: none; }
   ul.status li { flex-direction: column; gap: 0; }
 }
