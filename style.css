@@ -46,6 +46,9 @@ nav.top a:hover, nav.top a[aria-current] { color: var(--text); }
 nav.top a.go { color: #c4b5fd; font-weight: 600; }
 nav.top a.go[aria-current] { color: var(--text); text-decoration: underline; }
 
+.news { background: var(--accent-soft); border-bottom: 1px solid var(--line); }
+.news p { margin: 0 auto; padding-top: .7rem; padding-bottom: .7rem; font-size: .98rem; }
+
 .wip {
   display: inline-flex; align-items: center; gap: .5rem;
   border: 1px solid #5a4a22; background: #2a2416; color: var(--warn);
