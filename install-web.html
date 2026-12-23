@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Use the web app, without a server · Airanis</title>
+<meta name="description" content="Use the Airanis web app in a browser or on an iPhone, without a server, with your own API key.">
+<link rel="icon" href="img/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<link rel="alternate" hreflang="fr" href="fr/installer-web.html">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="./"><img src="img/logo.svg" alt="" width="30" height="30">Airanis</a>
+    <nav class="top" aria-label="Main">
+      <a href="./#what">Overview</a>
+      <a href="./#screens">Screens</a>
+      <a href="./#features">Features</a>
+      <a href="./#how">How it works</a>
+      <a href="./#principles">Principles</a>
+      <a href="./#status">Status</a>
+      <a href="./#contact">Contact</a>
+      <a class="go" href="install-app.html">Android app</a>
+      <a class="go" href="install-web.html" aria-current="page">Web app</a>
+      <a class="go" href="install-server.html">Home server</a>
+      <a href="fr/installer-web.html" hreflang="fr" lang="fr">Français</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+<div class="prose guide">
+<h1>Use the web app, without a server</h1>
+<p class="lead">In a browser, on a computer, an iPhone or an Android phone. Nothing to download: you open an address, then install it like an app if you like. You need your own API key, from Claude, OpenAI or another provider.</p>
+<p><a class="button" href="https://app.airanis.org/">Open the web app</a></p>
+<nav class="toc" aria-label="On this page"><strong>On this page</strong><ol><li><a href="#install">Install it</a></li><li><a href="#set">Set it up</a></li><li><a href="#leaves">What stays, what leaves</a></li><li><a href="#choose">Web app or Android app?</a></li><li><a href="#trouble">If it does not work</a></li></ol></nav>
+<h2 id="install">1. Install it</h2>
+<ul>
+  <li><strong>iPhone, iPad (Safari)</strong>: Share, then <strong>Add to Home Screen</strong>. Do it before you start: the installed app keeps its own data, apart from Safari's, and Safari may erase the data of a site left unused for a week.</li>
+  <li><strong>Android (Chrome)</strong>: menu, then <strong>Install app</strong> or <strong>Add to Home screen</strong>.</li>
+  <li><strong>Computer (Chrome, Edge)</strong>: the install icon in the address bar.</li>
+</ul>
+<p>Updates come by themselves. To share the app, share its address: <code>https://app.airanis.org/</code></p>
+
+<h2 id="set">2. Set it up</h2>
+<ol>
+  <li>Read the notice shown at the first launch, then accept it: the settings open.</li>
+  <li>Give the <strong>address</strong> of the API, the <strong>key</strong> and, if needed, the <strong>model</strong>. They are the same as in the Android app: <a href="install-app.html#key">how to get a key</a>, <a href="install-app.html#set">which address</a>.</li>
+  <li>Leave <strong>anonymization</strong> on, and say hello.</li>
+</ol>
+
+<h2 id="leaves">3. What stays, what leaves</h2>
+<ul>
+  <li><strong>Stays in this browser</strong>: conversations, memory, tasks, notes, and the key, encrypted. There is no copy elsewhere: clearing the browser's data deletes them. Each browser and each device has its own.</li>
+  <li><strong>Goes to the API</strong>: your message and what is needed to answer it. E-mails, numbers and other known patterns are hidden first, <strong>but not names</strong>. The lock under each answer shows what was sent. No anonymization is infallible.</li>
+  <li><strong>Goes to websites</strong>: the assistant's searches (Wikipedia, weather, and a search engine if you set one). You can turn this off.</li>
+  <li><strong>Seen by the host</strong>: GitHub, which serves the files of the app, sees your IP address, but none of your messages.</li>
+</ul>
+<p>More in the <a href="legal.html#app-privacy">privacy of the app</a>. Do not use it on a computer you share with others.</p>
+
+<h2 id="choose">4. Web app or Android app?</h2>
+<p>On an Android phone, prefer the <a href="install-app.html">Android app</a>: it can hide names too, act on the phone, listen for its wake word, and answer without a network with a model on the phone. The web app is for iPhones and computers, or to try without installing.</p>
+
+<h2 id="trouble">5. If it does not work</h2>
+<ul>
+  <li><strong>The API cannot be reached</strong>: some providers refuse calls from a browser. Try another one, or the Android app.</li>
+  <li><strong>An Ollama at home</strong>: a browser refuses to call an unencrypted <code>http://</code> address of your network from this page. It may work with an Ollama on the same computer (<code>http://localhost:11434/v1</code>), if you allow this site in its <code>OLLAMA_ORIGINS</code> setting.</li>
+  <li><strong>Key or credit refused</strong>: see <a href="install-app.html#trouble">the Android guide</a>.</li>
+</ul>
+<p>Still stuck? <a href="mailto:vincent@airanis.org">vincent@airanis.org</a>, without ever including your key. If you have a <a href="install-server.html">home server</a>, host the web app there instead: see <a href="https://github.com/Airanis/web">web</a>.</p>
+</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>&copy; 2026 Vincent.</span>
+    <nav aria-label="Legal">
+      <a href="legal.html#en">Legal notice</a>
+      <a href="legal.html#disclaimer">Disclaimer</a>
+      <a href="legal.html#app-privacy">Privacy of the app</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>

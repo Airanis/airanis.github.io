@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Utiliser l'app web, sans serveur · Airanis</title>
+<meta name="description" content="Utiliser l'app web Airanis dans un navigateur ou sur iPhone, sans serveur, avec votre propre clé API.">
+<link rel="icon" href="../img/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../style.css">
+<link rel="alternate" hreflang="en" href="../install-web.html">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="./"><img src="../img/logo.svg" alt="" width="30" height="30">Airanis</a>
+    <nav class="top" aria-label="Principal">
+      <a href="./#quoi">Présentation</a>
+      <a href="./#ecrans">En images</a>
+      <a href="./#fonctions">Fonctions</a>
+      <a href="./#comment">Fonctionnement</a>
+      <a href="./#principes">Principes</a>
+      <a href="./#etat">État</a>
+      <a href="./#contact">Contact</a>
+      <a class="go" href="installer-app.html">App Android</a>
+      <a class="go" href="installer-web.html" aria-current="page">App web</a>
+      <a class="go" href="installer-serveur.html">Serveur maison</a>
+      <a href="../install-web.html" hreflang="en" lang="en">English</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+<div class="prose guide">
+<h1>Utiliser l'app web, sans serveur</h1>
+<p class="lead">Dans un navigateur, sur ordinateur, iPhone ou téléphone Android. Rien à télécharger : vous ouvrez une adresse, puis vous l'installez comme une app si vous le souhaitez. Il faut votre propre clé API, chez Claude, OpenAI ou un autre fournisseur.</p>
+<p><a class="button" href="https://app.airanis.org/">Ouvrir l'app web</a></p>
+<nav class="toc" aria-label="Sur cette page"><strong>Sur cette page</strong><ol><li><a href="#install">L'installer</a></li><li><a href="#set">La configurer</a></li><li><a href="#leaves">Ce qui reste, ce qui part</a></li><li><a href="#choose">App web ou app Android ?</a></li><li><a href="#trouble">Si ça ne marche pas</a></li></ol></nav>
+<h2 id="install">1. L'installer</h2>
+<ul>
+  <li><strong>iPhone, iPad (Safari)</strong> : Partager, puis <strong>Sur l'écran d'accueil</strong>. Faites-le avant de commencer : l'app installée garde ses propres données, à part de celles de Safari, et Safari peut effacer les données d'un site resté inutilisé une semaine.</li>
+  <li><strong>Android (Chrome)</strong> : menu, puis <strong>Installer l'application</strong> ou <strong>Ajouter à l'écran d'accueil</strong>.</li>
+  <li><strong>Ordinateur (Chrome, Edge)</strong> : l'icône d'installation dans la barre d'adresse.</li>
+</ul>
+<p>Les mises à jour arrivent toutes seules. Pour partager l'app, partagez son adresse : <code>https://app.airanis.org/</code></p>
+
+<h2 id="set">2. La configurer</h2>
+<ol>
+  <li>Lisez l'avertissement du premier lancement, puis acceptez-le : les paramètres s'ouvrent.</li>
+  <li>Indiquez l'<strong>adresse</strong> de l'API, la <strong>clé</strong> et, si besoin, le <strong>modèle</strong>. Ce sont les mêmes que dans l'app Android : <a href="installer-app.html#key">comment obtenir une clé</a>, <a href="installer-app.html#set">quelle adresse</a>.</li>
+  <li>Laissez l'<strong>anonymisation</strong> allumée, et dites bonjour.</li>
+</ol>
+
+<h2 id="leaves">3. Ce qui reste, ce qui part</h2>
+<ul>
+  <li><strong>Reste dans ce navigateur</strong> : les conversations, la mémoire, les tâches, les notes, et la clé, chiffrée. Il n'y a pas de copie ailleurs : effacer les données du navigateur les supprime. Chaque navigateur et chaque appareil a les siennes.</li>
+  <li><strong>Part vers l'API</strong> : votre message et ce qu'il faut pour y répondre. E-mails, numéros et autres motifs connus sont d'abord cachés, <strong>mais pas les noms</strong>. Le cadenas sous chaque réponse montre ce qui a été envoyé. Aucune anonymisation n'est infaillible.</li>
+  <li><strong>Part vers des sites</strong> : les recherches de l'assistant (Wikipédia, météo, et un moteur de recherche si vous en indiquez un). Vous pouvez les couper.</li>
+  <li><strong>Vu par l'hébergeur</strong> : GitHub, qui sert les fichiers de l'app, voit votre adresse IP, mais aucun de vos messages.</li>
+</ul>
+<p>Plus de détails dans la <a href="../legal.html#app-confidentialite">confidentialité de l'application</a>. Ne l'utilisez pas sur un ordinateur partagé avec d'autres.</p>
+
+<h2 id="choose">4. App web ou app Android ?</h2>
+<p>Sur un téléphone Android, préférez l'<a href="installer-app.html">app Android</a> : elle peut aussi cacher les noms, agir sur le téléphone, écouter son mot d'éveil, et répondre sans réseau avec un modèle sur le téléphone. L'app web convient aux iPhone et aux ordinateurs, ou pour essayer sans installer.</p>
+
+<h2 id="trouble">5. Si ça ne marche pas</h2>
+<ul>
+  <li><strong>L'API est injoignable</strong> : certains fournisseurs refusent les appels venant d'un navigateur. Essayez-en un autre, ou l'app Android.</li>
+  <li><strong>Un Ollama chez vous</strong> : un navigateur refuse d'appeler depuis cette page une adresse <code>http://</code> non chiffrée de votre réseau. Cela peut marcher avec un Ollama sur le même ordinateur (<code>http://localhost:11434/v1</code>), si vous autorisez ce site dans son réglage <code>OLLAMA_ORIGINS</code>.</li>
+  <li><strong>Clé ou crédit refusé</strong> : voir <a href="installer-app.html#trouble">le guide Android</a>.</li>
+</ul>
+<p>Toujours bloqué ? <a href="mailto:vincent@airanis.org">vincent@airanis.org</a>, sans jamais joindre votre clé. Si vous avez un <a href="installer-serveur.html">serveur maison</a>, hébergez-y plutôt l'app web : voir <a href="https://github.com/Airanis/web">web</a>.</p>
+</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>&copy; 2026 Vincent.</span>
+    <nav aria-label="Mentions">
+      <a href="../legal.html#fr">Mentions légales</a>
+      <a href="../legal.html#avertissement">Avertissement</a>
+      <a href="../legal.html#app-confidentialite">Confidentialité de l'application</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>
