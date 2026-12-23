@@ -189,6 +189,12 @@ groups = ["family"]</code></pre></details>
 <pre><code>identity_providers:
   oidc:
     # hmac_secret and jwks: see Authelia's documentation
+    authorization_policies:
+      airanis:
+        default_policy: 'one_factor'      # a password; 'two_factor' to ask everyone for a code
+        rules:
+          - policy: 'two_factor'
+            subject: 'group:admins'
     claims_policies:
       airanis:
         id_token: ['groups', 'preferred_username', 'name', 'email']
@@ -196,7 +202,7 @@ groups = ["family"]</code></pre></details>
       - client_id: 'airanis-android'
         client_name: 'Airanis'
         public: true
-        authorization_policy: 'two_factor'
+        authorization_policy: 'airanis'
         claims_policy: 'airanis'
         require_pkce: true
         pkce_challenge_method: 'S256'
