@@ -35,7 +35,7 @@
 <div class="prose guide">
 <h1>Install the app, without a server</h1>
 <p class="lead">Your chats, the assistant's memory, tasks and notes live on your phone. Only the language model is elsewhere: a third-party API, with your own key. About ten minutes.</p>
-<p class="box warn"><strong>Opening soon.</strong> The GitHub repositories are about to be made public: until then, the links to them may not answer.</p><nav class="toc" aria-label="On this page"><strong>On this page</strong><ol><li><a href="#need">What you need</a></li><li><a href="#key">Get an API key</a></li><li><a href="#install">Install the app</a></li><li><a href="#set">Set it up</a></li><li><a href="#leaves">What stays, what leaves</a></li><li><a href="#trouble">If it does not work</a></li></ol></nav>
+<nav class="toc" aria-label="On this page"><strong>On this page</strong><ol><li><a href="#need">What you need</a></li><li><a href="#key">Get an API key</a></li><li><a href="#install">Install the app</a></li><li><a href="#set">Set it up</a></li><li><a href="#leaves">What stays, what leaves</a></li><li><a href="#trouble">If it does not work</a></li></ol></nav>
 <h2 id="need">1. What you need</h2>
 <ul>
   <li>An Android phone.</li>
@@ -53,8 +53,9 @@
 <p>A key is like a bank card: never send it to anyone, nor publish it.</p>
 
 <h2 id="install">3. Install the app</h2>
+<p><a class="button" href="https://github.com/Airanis/android/releases/download/v0.2.5/airanis-0.2.5.apk">Download the APK (0.2.5, 67 MB)</a></p>
 <ol>
-  <li>On the phone, open the <a href="https://github.com/Airanis/android/releases">releases page</a> and download the <code>.apk</code> file of the latest version.</li>
+  <li>On the phone, touch the button above, or take the newest <code>.apk</code> file on the <a href="https://github.com/Airanis/android/releases">releases page</a>.</li>
   <li>Open the file. Android asks you to allow your browser to install apps: accept, then <strong>Install</strong>. You can withdraw that permission afterwards.</li>
 </ol>
 <p>For updates, add <code>https://github.com/Airanis/android</code> to <a href="https://github.com/ImranR98/Obtainium">Obtainium</a> (turn on pre-releases for now), or install the new APK over the old one: your data stays.</p>
@@ -80,6 +81,7 @@
 </tbody></table></div>
 <ol start="3">
   <li>Check that <strong>Use this API</strong> is on, and leave <strong>Anonymize before sending</strong> on.</li>
+  <li>Just below, download the <strong>Name finder</strong> (about 300 MB, once, preferably on Wi-Fi): without it, people's names are not hidden.</li>
   <li>Go back to the chat and say hello.</li>
 </ol>
 <p>For an Ollama at home, use your computer's own address, make Ollama listen on the home network (<code>OLLAMA_HOST=0.0.0.0</code>) and never open that port to the internet: it has no password.</p>
@@ -87,7 +89,7 @@
 <h2 id="leaves">5. What stays, what leaves</h2>
 <ul>
   <li><strong>Stays on the phone</strong>: chats, memory, tasks, notes, and the key, encrypted. There is no copy elsewhere: export what matters before changing phones.</li>
-  <li><strong>Goes to the API</strong>: your message, the part of the conversation and of the memory needed to answer. Phone numbers, e-mails, addresses and known patterns are replaced first. To hide names too, import a model on the phone. No anonymization is infallible.</li>
+  <li><strong>Goes to the API</strong>: your message, the part of the conversation and of the memory needed to answer. Phone numbers, e-mails, addresses and known patterns are replaced first. Names of people, places and organizations are too, once the <strong>name finder</strong> is downloaded; it runs on the phone. No anonymization is infallible.</li>
   <li><strong>Goes to websites</strong>: the searches the assistant makes (web, Wikipedia, weather). You can turn this off.</li>
 </ul>
 <p>Settings › <strong>What was sent</strong> shows each request as it was sent. More in the <a href="legal.html#app-privacy">privacy of the app</a>.</p>

@@ -35,7 +35,7 @@
 <div class="prose guide">
 <h1>Installer l'app, sans serveur</h1>
 <p class="lead">Vos conversations, la mémoire de l'assistant, vos tâches et vos notes restent sur votre téléphone. Seul le modèle de langage est ailleurs : une API tierce, avec votre propre clé. Comptez dix minutes.</p>
-<p class="box warn"><strong>Ouverture imminente.</strong> Les dépôts GitHub vont être rendus publics : d'ici là, les liens vers eux peuvent ne pas répondre.</p><nav class="toc" aria-label="Sur cette page"><strong>Sur cette page</strong><ol><li><a href="#need">Ce qu'il faut</a></li><li><a href="#key">Obtenir une clé API</a></li><li><a href="#install">Installer l'app</a></li><li><a href="#set">La configurer</a></li><li><a href="#leaves">Ce qui reste, ce qui part</a></li><li><a href="#trouble">Si ça ne marche pas</a></li></ol></nav>
+<nav class="toc" aria-label="Sur cette page"><strong>Sur cette page</strong><ol><li><a href="#need">Ce qu'il faut</a></li><li><a href="#key">Obtenir une clé API</a></li><li><a href="#install">Installer l'app</a></li><li><a href="#set">La configurer</a></li><li><a href="#leaves">Ce qui reste, ce qui part</a></li><li><a href="#trouble">Si ça ne marche pas</a></li></ol></nav>
 <h2 id="need">1. Ce qu'il faut</h2>
 <ul>
   <li>Un téléphone Android.</li>
@@ -53,8 +53,9 @@
 <p>Une clé est comme une carte bancaire : ne l'envoyez à personne et ne la publiez jamais.</p>
 
 <h2 id="install">3. Installer l'app</h2>
+<p><a class="button" href="https://github.com/Airanis/android/releases/download/v0.2.5/airanis-0.2.5.apk">Télécharger l'APK (0.2.5, 67 Mo)</a></p>
 <ol>
-  <li>Sur le téléphone, ouvrez la <a href="https://github.com/Airanis/android/releases">page des versions</a> et téléchargez le fichier <code>.apk</code> de la dernière version.</li>
+  <li>Sur le téléphone, touchez le bouton ci-dessus, ou prenez le fichier <code>.apk</code> le plus récent sur la <a href="https://github.com/Airanis/android/releases">page des versions</a>.</li>
   <li>Ouvrez le fichier. Android demande d'autoriser votre navigateur à installer des applications : acceptez, puis <strong>Installer</strong>. Vous pourrez retirer cette autorisation ensuite.</li>
 </ol>
 <p>Pour les mises à jour, ajoutez <code>https://github.com/Airanis/android</code> dans <a href="https://github.com/ImranR98/Obtainium">Obtainium</a> (activez les préversions pour l'instant), ou installez le nouvel APK par-dessus l'ancien : vos données restent.</p>
@@ -80,6 +81,7 @@
 </tbody></table></div>
 <ol start="3">
   <li>Vérifiez que <strong>Utiliser cette API</strong> est allumé, et laissez <strong>Anonymiser avant l'envoi</strong> allumé.</li>
+  <li>Juste en dessous, téléchargez le <strong>Détecteur de noms</strong> (environ 300 Mo, une seule fois, de préférence en Wi-Fi) : sans lui, les noms de personnes ne sont pas masqués.</li>
   <li>Revenez au chat et dites bonjour.</li>
 </ol>
 <p>Pour un Ollama chez vous, mettez l'adresse de votre ordinateur, faites écouter Ollama sur le réseau de la maison (<code>OLLAMA_HOST=0.0.0.0</code>) et n'ouvrez jamais ce port sur internet : il n'a pas de mot de passe.</p>
@@ -87,7 +89,7 @@
 <h2 id="leaves">5. Ce qui reste, ce qui part</h2>
 <ul>
   <li><strong>Reste sur le téléphone</strong> : les conversations, la mémoire, les tâches, les notes, et la clé, chiffrée. Il n'y a pas de copie ailleurs : exportez ce qui compte avant de changer de téléphone.</li>
-  <li><strong>Part vers l'API</strong> : votre message, et ce qu'il faut de la conversation et de la mémoire pour répondre. Téléphones, e-mails, adresses et motifs connus sont d'abord remplacés. Pour masquer aussi les noms, importez un modèle sur le téléphone. Aucune anonymisation n'est infaillible.</li>
+  <li><strong>Part vers l'API</strong> : votre message, et ce qu'il faut de la conversation et de la mémoire pour répondre. Téléphones, e-mails, adresses et motifs connus sont d'abord remplacés. Les noms de personnes, de lieux et d'organisations le sont aussi une fois le <strong>détecteur de noms</strong> téléchargé ; il fonctionne sur le téléphone. Aucune anonymisation n'est infaillible.</li>
   <li><strong>Part vers des sites</strong> : les recherches de l'assistant (web, Wikipédia, météo). Vous pouvez les couper.</li>
 </ul>
 <p>Paramètres › <strong>Ce qui est parti</strong> montre chaque demande telle qu'elle a été envoyée. Plus de détails dans la <a href="../legal.html#app-confidentialite">confidentialité de l'application</a>.</p>
