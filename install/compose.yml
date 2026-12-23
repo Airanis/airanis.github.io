@@ -1,9 +1,9 @@
-# Airanis at home: the four services, built from their repositories cloned next to this file.
+# Airanis at home: the four services, from their ready-made images (amd64 and arm64).
 # Guide: https://airanis.org/install-server.html
 name: airanis
 services:
   gateway:
-    build: ./gateway
+    image: ghcr.io/airanis/gateway:0.1
     restart: unless-stopped
     network_mode: host
     env_file: .env
@@ -12,7 +12,7 @@ services:
     volumes:
       - ./config/gateway.toml:/app/gateway.toml:ro
   harness:
-    build: ./harness
+    image: ghcr.io/airanis/harness:0.1
     restart: unless-stopped
     network_mode: host
     env_file: .env
@@ -22,7 +22,7 @@ services:
       - ./config/harness.toml:/app/harness.toml:ro
       - ./data/harness:/app/data
   store:
-    build: ./store
+    image: ghcr.io/airanis/store:0.1
     restart: unless-stopped
     network_mode: host
     env_file: .env
@@ -32,7 +32,7 @@ services:
       - ./config/store.toml:/app/store.toml:ro
       - ./data/store:/app/data
   memory:
-    build: ./memory
+    image: ghcr.io/airanis/memory:0.1
     restart: unless-stopped
     network_mode: host
     environment:

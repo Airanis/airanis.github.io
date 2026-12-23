@@ -53,11 +53,8 @@ ollama pull bge-m3        # the memory's search</code></pre>
 <p>The assistant's model must be able to call tools. <a href="https://github.com/Airanis/harness/blob/main/docs/local-model.md">Which one for your hardware</a>. If you take another, change it in <code>config/harness.toml</code> and <code>compose.yml</code>.</p>
 
 <h2 id="files">3. Get the files</h2>
-<p>Four services, each with its Dockerfile, plus one Compose file and three settings files:</p>
+<p>One Compose file and three settings files. The four services come as ready-made images; there is no code to fetch or build:</p>
 <pre><code>mkdir airanis &amp;&amp; cd airanis
-for r in gateway harness store memory; do
-  git clone https://github.com/Airanis/$r.git
-done
 for f in compose.yml config/gateway.toml config/harness.toml config/store.toml; do
   curl -fsSL --create-dirs -o $f https://airanis.org/install/$f
 done</code></pre>
@@ -72,12 +69,12 @@ done</code></pre>
   <li><code>config/store.toml</code>: the administrators and the members of the family. A person is written <code>authelia:</code> followed by their user name;</li>
   <li><code>config/harness.toml</code>: the model.</li>
 </ul>
-<details><summary>compose.yml</summary><pre><code># Airanis at home: the four services, built from their repositories cloned next to this file.
+<details><summary>compose.yml</summary><pre><code># Airanis at home: the four services, from their ready-made images (amd64 and arm64).
 # Guide: https://airanis.org/install-server.html
 name: airanis
 services:
   gateway:
-    build: ./gateway
+    image: ghcr.io/airanis/gateway:0.1
     restart: unless-stopped
     network_mode: host
     env_file: .env
@@ -86,7 +83,7 @@ services:
     volumes:
       - ./config/gateway.toml:/app/gateway.toml:ro
   harness:
-    build: ./harness
+    image: ghcr.io/airanis/harness:0.1
     restart: unless-stopped
     network_mode: host
     env_file: .env
@@ -96,7 +93,7 @@ services:
       - ./config/harness.toml:/app/harness.toml:ro
       - ./data/harness:/app/data
   store:
-    build: ./store
+    image: ghcr.io/airanis/store:0.1
     restart: unless-stopped
     network_mode: host
     env_file: .env
@@ -106,7 +103,7 @@ services:
       - ./config/store.toml:/app/store.toml:ro
       - ./data/store:/app/data
   memory:
-    build: ./memory
+    image: ghcr.io/airanis/memory:0.1
     restart: unless-stopped
     network_mode: host
     environment:
@@ -224,10 +221,10 @@ auth.example.org {
 <p>Only the ports 80 and 443 of the proxy are to be opened. If you never use Airanis away from home, or only through a VPN, open nothing to the internet.</p>
 
 <h2 id="start">6. Start</h2>
-<pre><code>docker compose up -d --build
+<pre><code>docker compose up -d
 curl http://127.0.0.1:8780/health
 curl https://ai.example.org/app/sign-in</code></pre>
-<p>The first command builds the images: a few minutes the first time. The second must answer <code>{"ok":true}</code>, the third must show your sign-in server's address. If not: <code>docker compose logs</code>.</p>
+<p>The first command downloads the images, the first time. The second must answer <code>{"ok":true}</code>, the third must show your sign-in server's address. If not: <code>docker compose logs</code>.</p>
 
 <h2 id="phone">7. Connect the phones</h2>
 <ol>
@@ -238,12 +235,10 @@ curl https://ai.example.org/app/sign-in</code></pre>
 
 <h2 id="tools">8. Add tools</h2>
 <p>Tasks, notes, calendar and reminders are already there. The <a href="https://github.com/Airanis/mcp">mcp</a> repository adds weather, encyclopedia, web search, maps, office files… For the first two:</p>
-<pre><code>git clone https://github.com/Airanis/mcp.git
-cd mcp &amp;&amp; docker build --build-context harness=../harness -t airanis-mcp . &amp;&amp; cd ..
-docker run -d --name airanis-mcp --restart unless-stopped \
+<pre><code>docker run -d --name airanis-mcp --restart unless-stopped \
   -e AIRANIS_SERVERS=weather,encyclopedia \
   -e WEATHER_MCP_HOST=0.0.0.0 -e ENCYCLOPEDIA_MCP_HOST=0.0.0.0 \
-  -p 127.0.0.1:8412:8412 -p 127.0.0.1:8414:8414 airanis-mcp</code></pre>
+  -p 127.0.0.1:8412:8412 -p 127.0.0.1:8414:8414 ghcr.io/airanis/mcp:0.1</code></pre>
 <p>Then at the end of <code>config/harness.toml</code>, followed by <code>docker compose restart harness</code>:</p>
 <pre><code>[mcp.weather]
 url = "http://127.0.0.1:8412/sse"
@@ -260,8 +255,9 @@ profiles = ["user", "child"]</code></pre>
   <li><strong>Children</strong>: the <code>kids</code> group gets the child profile, which is refused if the main model is a third-party API.</li>
   <li><strong>Update</strong> (after a backup):</li>
 </ul>
-<pre><code>for r in gateway harness store memory; do git -C $r pull; done
-docker compose up -d --build</code></pre>
+<pre><code>docker compose pull
+docker compose up -d</code></pre>
+<p>That brings the fixes of version 0.1. To move to a later version, or back to an exact one such as <code>0.1.0</code>, change the number after <code>ghcr.io/airanis/…:</code> in <code>compose.yml</code>. The images are built and tested in the open by GitHub, from the public code.</p>
 <p>Each service's README describes all its settings: <a href="https://github.com/Airanis/gateway">gateway</a>, <a href="https://github.com/Airanis/harness">harness</a>, <a href="https://github.com/Airanis/store">store</a>, <a href="https://github.com/Airanis/memory">memory</a>. A problem? Open an issue on the repository of the service, or <a href="https://github.com/Airanis/harness/issues">on harness</a> if you are not sure; a fix is welcome as a pull request. Both are public: leave out your secrets and addresses.</p>
 </div>
 </main>
