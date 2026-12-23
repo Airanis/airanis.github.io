@@ -1,0 +1,11 @@
+# Conversations and shared data. Change: alice and bob, always written "authelia:<name>".
+[access]
+admins = ["authelia:alice"]
+
+[groups.family]
+label = "Family"
+members = ["authelia:alice", "authelia:bob"]
+
+[spaces.groceries]
+label = "Groceries"
+groups = ["family"]

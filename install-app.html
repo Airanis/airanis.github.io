@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Install the app, without a server · Airanis</title>
+<meta name="description" content="Install the Airanis Android app and use it without a server, with your own third-party API key.">
+<link rel="icon" href="img/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<link rel="alternate" hreflang="fr" href="fr/installer-app.html">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="./"><img src="img/logo.svg" alt="" width="30" height="30">Airanis</a>
+    <nav class="top" aria-label="Main">
+      <a href="./#what">Overview</a>
+      <a href="./#screens">Screens</a>
+      <a href="./#features">Features</a>
+      <a href="./#how">How it works</a>
+      <a href="./#principles">Principles</a>
+      <a href="./#status">Status</a>
+      <a href="./#contact">Contact</a>
+      <a class="go" href="install-app.html" aria-current="page">Install the app</a>
+      <a class="go" href="install-server.html">Home server</a>
+      <a href="fr/installer-app.html" hreflang="fr" lang="fr">Français</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+<div class="prose guide">
+<h1>Install the app, without a server</h1>
+<p class="lead">Your chats, the assistant's memory, tasks and notes live on your phone. Only the language model is elsewhere: a third-party API, with your own key. About ten minutes.</p>
+<p class="box warn"><strong>Opening soon.</strong> The GitHub repositories are about to be made public: until then, the links to them may not answer.</p><nav class="toc" aria-label="On this page"><strong>On this page</strong><ol><li><a href="#need">What you need</a></li><li><a href="#key">Get an API key</a></li><li><a href="#install">Install the app</a></li><li><a href="#set">Set it up</a></li><li><a href="#leaves">What stays, what leaves</a></li><li><a href="#trouble">If it does not work</a></li></ol></nav>
+<h2 id="need">1. What you need</h2>
+<ul>
+  <li>An Android phone.</li>
+  <li>An account with a model provider (Anthropic, OpenAI or any OpenAI-compatible one), with some credit. A ChatGPT or Claude <em>subscription</em> does not include the API: it is billed apart, by use.</li>
+  <li>Or, with no key at all: an Ollama on a computer at home (see step 4).</li>
+</ul>
+<p class="box">This mode is meant for adults: it has no child account. An AI can be wrong; please read the <a href="legal.html#disclaimer">disclaimer</a>.</p>
+
+<h2 id="key">2. Get an API key</h2>
+<ol>
+  <li>Open your provider's console: <a href="https://platform.claude.com/">platform.claude.com</a> (Claude) or <a href="https://platform.openai.com/api-keys">platform.openai.com</a> (OpenAI).</li>
+  <li>Add a little credit, and set a spending limit if the console offers one.</li>
+  <li>Create a key just for Airanis, so you can revoke it alone, and copy it: it is usually shown once.</li>
+</ol>
+<p>A key is like a bank card: never send it to anyone, nor publish it.</p>
+
+<h2 id="install">3. Install the app</h2>
+<ol>
+  <li>On the phone, open the <a href="https://github.com/Airanis/android/releases">releases page</a> and download the <code>.apk</code> file of the latest version.</li>
+  <li>Open the file. Android asks you to allow your browser to install apps: accept, then <strong>Install</strong>. You can withdraw that permission afterwards.</li>
+</ol>
+<p>For updates, add <code>https://github.com/Airanis/android</code> to <a href="https://github.com/ImranR98/Obtainium">Obtainium</a> (turn on pre-releases for now), or install the new APK over the old one: your data stays.</p>
+<details><summary>Check the file (optional)</summary>
+<p>Download the <code>.sha256</code> file too, then on a computer:</p>
+<pre><code>sha256sum -c airanis-*.apk.sha256</code></pre>
+<p>SHA-256 fingerprint of the signing certificate:</p>
+<pre><code>032d9364696d1c94266dc0798c52b1635861f324c7c5a3cbf50750c667eebadb</code></pre>
+</details>
+
+<h2 id="set">4. Set it up</h2>
+<ol>
+  <li>At the first launch, choose <strong>Without a server</strong>.</li>
+  <li>Open <strong>Settings › Models</strong>, section <strong>Third-party API</strong>, and fill in:</li>
+</ol>
+<div class="scroll"><table>
+<thead><tr><th>Provider</th><th>API address</th><th>Model</th><th>API key</th></tr></thead>
+<tbody>
+<tr><td>Claude</td><td><code>https://api.anthropic.com</code></td><td>may stay empty</td><td>yours</td></tr>
+<tr><td>OpenAI</td><td><code>https://api.openai.com/v1</code></td><td>a model of your account</td><td>yours</td></tr>
+<tr><td>Another, OpenAI-compatible</td><td>its address, often ending in <code>/v1</code></td><td>a model it offers</td><td>yours</td></tr>
+<tr><td>Ollama at home</td><td><code>http://192.168.1.20:11434/v1</code></td><td>may stay empty</td><td>none</td></tr>
+</tbody></table></div>
+<ol start="3">
+  <li>Check that <strong>Use this API</strong> is on, and leave <strong>Anonymize before sending</strong> on.</li>
+  <li>Go back to the chat and say hello.</li>
+</ol>
+<p>For an Ollama at home, use your computer's own address, make Ollama listen on the home network (<code>OLLAMA_HOST=0.0.0.0</code>) and never open that port to the internet: it has no password.</p>
+
+<h2 id="leaves">5. What stays, what leaves</h2>
+<ul>
+  <li><strong>Stays on the phone</strong>: chats, memory, tasks, notes, and the key, encrypted. There is no copy elsewhere: export what matters before changing phones.</li>
+  <li><strong>Goes to the API</strong>: your message, the part of the conversation and of the memory needed to answer. Phone numbers, e-mails, addresses and known patterns are replaced first. To hide names too, import a model on the phone. No anonymization is infallible.</li>
+  <li><strong>Goes to websites</strong>: the searches the assistant makes (web, Wikipedia, weather). You can turn this off.</li>
+</ul>
+<p>Settings › <strong>What was sent</strong> shows each request as it was sent. More in the <a href="legal.html#app-privacy">privacy of the app</a>.</p>
+
+<h2 id="trouble">6. If it does not work</h2>
+<ul>
+  <li><strong>Key refused</strong>: copy it again, without spaces, and check it matches the provider of the address.</li>
+  <li><strong>Credit or quota error</strong>: add credit in the provider's console.</li>
+  <li><strong>Unknown model</strong>: give the exact name listed by the provider.</li>
+  <li><strong>“No post-quantum key exchange”</strong>: your provider does not support this protection yet. Nothing was sent; you can turn off <strong>Post-quantum encryption</strong> in Settings for that provider.</li>
+</ul>
+<p>Still stuck? <a href="mailto:vincent@airanis.org">vincent@airanis.org</a>, without ever including your key. Want everything at home, model included? See the <a href="install-server.html">home server guide</a>.</p>
+</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>&copy; 2026 Vincent.</span>
+    <nav aria-label="Legal">
+      <a href="legal.html#en">Legal notice</a>
+      <a href="legal.html#disclaimer">Disclaimer</a>
+      <a href="legal.html#app-privacy">Privacy of the app</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,23 @@
+# The chat loop. Change: model. Everything else: harness.example.toml in the harness repository.
+[llm]
+provider = "ollama"
+url = "http://127.0.0.1:11434"
+model = "qwen3:8b"
+options = { num_ctx = 16384 }
+
+[memory]
+url = "http://127.0.0.1:8750"
+consider = true
+
+[store]
+url = "http://127.0.0.1:8770"
+
+[extensions]
+enabled = [
+  "airanis_harness.builtin.tasks",
+  "airanis_harness.builtin.notes",
+  "airanis_harness.builtin.calendar",
+  "airanis_harness.builtin.reminders",
+  "airanis_harness.builtin.documents",
+  "airanis_harness.builtin.phone",
+]

@@ -1,0 +1,35 @@
+# The only public door. Change: issuer (your sign-in server), the groups, name.
+[identity]
+user_id_prefix = "authelia:"
+
+[oidc]
+issuer = "https://auth.example.org"
+audiences = ["airanis-android"]
+
+[profiles]
+admin_groups = ["admins"]
+child_groups = ["kids"]
+
+[routes.harness]
+prefix = "/api/harness"
+upstream = "http://127.0.0.1:8760"
+token_env = "AIRANIS_TOKEN"
+profiles = ["admin", "user", "child"]
+child_allow = ["^/chat$", "^/tools$", "^/models$", "^/assistant$", "^/ask$", "^/tool_call$"]
+scope_memories = true
+
+[routes.store]
+prefix = "/api/store"
+upstream = "http://127.0.0.1:8770"
+token_env = "AIRANIS_STORE_TOKEN"
+profiles = ["admin", "user", "child"]
+
+[routes.memory]
+prefix = "/api/memory"
+upstream = "http://127.0.0.1:8750"
+allow = ["^/memories/[^/]+(/.*)?$"]
+scope_memories = true
+
+[app]
+generic = true
+name = "Home"

@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Installer l'app, sans serveur · Airanis</title>
+<meta name="description" content="Installer l'app Android Airanis et l'utiliser sans serveur, avec votre propre clé d'API tierce.">
+<link rel="icon" href="../img/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../style.css">
+<link rel="alternate" hreflang="en" href="../install-app.html">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="./"><img src="../img/logo.svg" alt="" width="30" height="30">Airanis</a>
+    <nav class="top" aria-label="Principal">
+      <a href="./#quoi">Présentation</a>
+      <a href="./#ecrans">En images</a>
+      <a href="./#fonctions">Fonctions</a>
+      <a href="./#comment">Fonctionnement</a>
+      <a href="./#principes">Principes</a>
+      <a href="./#etat">État</a>
+      <a href="./#contact">Contact</a>
+      <a class="go" href="installer-app.html" aria-current="page">Installer l'app</a>
+      <a class="go" href="installer-serveur.html">Serveur maison</a>
+      <a href="../install-app.html" hreflang="en" lang="en">English</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+<div class="prose guide">
+<h1>Installer l'app, sans serveur</h1>
+<p class="lead">Vos conversations, la mémoire de l'assistant, vos tâches et vos notes restent sur votre téléphone. Seul le modèle de langage est ailleurs : une API tierce, avec votre propre clé. Comptez dix minutes.</p>
+<p class="box warn"><strong>Ouverture imminente.</strong> Les dépôts GitHub vont être rendus publics : d'ici là, les liens vers eux peuvent ne pas répondre.</p><nav class="toc" aria-label="Sur cette page"><strong>Sur cette page</strong><ol><li><a href="#need">Ce qu'il faut</a></li><li><a href="#key">Obtenir une clé API</a></li><li><a href="#install">Installer l'app</a></li><li><a href="#set">La configurer</a></li><li><a href="#leaves">Ce qui reste, ce qui part</a></li><li><a href="#trouble">Si ça ne marche pas</a></li></ol></nav>
+<h2 id="need">1. Ce qu'il faut</h2>
+<ul>
+  <li>Un téléphone Android.</li>
+  <li>Un compte chez un fournisseur de modèles (Anthropic, OpenAI ou tout autre compatible OpenAI), avec un peu de crédit. Un <em>abonnement</em> ChatGPT ou Claude ne comprend pas l'API : elle est facturée à part, à l'usage.</li>
+  <li>Ou, sans aucune clé : un Ollama sur un ordinateur chez vous (voir l'étape 4).</li>
+</ul>
+<p class="box">Ce mode est destiné aux adultes : il n'a pas de compte enfant. Une IA peut se tromper ; lisez l'<a href="../legal.html#avertissement">avertissement</a>.</p>
+
+<h2 id="key">2. Obtenir une clé API</h2>
+<ol>
+  <li>Ouvrez la console de votre fournisseur : <a href="https://platform.claude.com/">platform.claude.com</a> (Claude) ou <a href="https://platform.openai.com/api-keys">platform.openai.com</a> (OpenAI).</li>
+  <li>Ajoutez un peu de crédit, et fixez une limite de dépense si la console le propose.</li>
+  <li>Créez une clé réservée à Airanis, pour pouvoir la révoquer seule, et copiez-la : elle n'est en général affichée qu'une fois.</li>
+</ol>
+<p>Une clé est comme une carte bancaire : ne l'envoyez à personne et ne la publiez jamais.</p>
+
+<h2 id="install">3. Installer l'app</h2>
+<ol>
+  <li>Sur le téléphone, ouvrez la <a href="https://github.com/Airanis/android/releases">page des versions</a> et téléchargez le fichier <code>.apk</code> de la dernière version.</li>
+  <li>Ouvrez le fichier. Android demande d'autoriser votre navigateur à installer des applications : acceptez, puis <strong>Installer</strong>. Vous pourrez retirer cette autorisation ensuite.</li>
+</ol>
+<p>Pour les mises à jour, ajoutez <code>https://github.com/Airanis/android</code> dans <a href="https://github.com/ImranR98/Obtainium">Obtainium</a> (activez les préversions pour l'instant), ou installez le nouvel APK par-dessus l'ancien : vos données restent.</p>
+<details><summary>Vérifier le fichier (facultatif)</summary>
+<p>Téléchargez aussi le fichier <code>.sha256</code>, puis sur un ordinateur :</p>
+<pre><code>sha256sum -c airanis-*.apk.sha256</code></pre>
+<p>Empreinte SHA-256 du certificat de signature :</p>
+<pre><code>032d9364696d1c94266dc0798c52b1635861f324c7c5a3cbf50750c667eebadb</code></pre>
+</details>
+
+<h2 id="set">4. La configurer</h2>
+<ol>
+  <li>Au premier lancement, choisissez <strong>Sans serveur</strong>.</li>
+  <li>Ouvrez <strong>Paramètres › Modèles</strong>, rubrique <strong>API tierce</strong>, et remplissez :</li>
+</ol>
+<div class="scroll"><table>
+<thead><tr><th>Fournisseur</th><th>Adresse de l'API</th><th>Modèle</th><th>Clé API</th></tr></thead>
+<tbody>
+<tr><td>Claude</td><td><code>https://api.anthropic.com</code></td><td>peut rester vide</td><td>la vôtre</td></tr>
+<tr><td>OpenAI</td><td><code>https://api.openai.com/v1</code></td><td>un modèle de votre compte</td><td>la vôtre</td></tr>
+<tr><td>Autre, compatible OpenAI</td><td>son adresse, souvent terminée par <code>/v1</code></td><td>un modèle qu'il propose</td><td>la vôtre</td></tr>
+<tr><td>Ollama chez vous</td><td><code>http://192.168.1.20:11434/v1</code></td><td>peut rester vide</td><td>aucune</td></tr>
+</tbody></table></div>
+<ol start="3">
+  <li>Vérifiez que <strong>Utiliser cette API</strong> est allumé, et laissez <strong>Anonymiser avant l'envoi</strong> allumé.</li>
+  <li>Revenez au chat et dites bonjour.</li>
+</ol>
+<p>Pour un Ollama chez vous, mettez l'adresse de votre ordinateur, faites écouter Ollama sur le réseau de la maison (<code>OLLAMA_HOST=0.0.0.0</code>) et n'ouvrez jamais ce port sur internet : il n'a pas de mot de passe.</p>
+
+<h2 id="leaves">5. Ce qui reste, ce qui part</h2>
+<ul>
+  <li><strong>Reste sur le téléphone</strong> : les conversations, la mémoire, les tâches, les notes, et la clé, chiffrée. Il n'y a pas de copie ailleurs : exportez ce qui compte avant de changer de téléphone.</li>
+  <li><strong>Part vers l'API</strong> : votre message, et ce qu'il faut de la conversation et de la mémoire pour répondre. Téléphones, e-mails, adresses et motifs connus sont d'abord remplacés. Pour masquer aussi les noms, importez un modèle sur le téléphone. Aucune anonymisation n'est infaillible.</li>
+  <li><strong>Part vers des sites</strong> : les recherches de l'assistant (web, Wikipédia, météo). Vous pouvez les couper.</li>
+</ul>
+<p>Paramètres › <strong>Ce qui est parti</strong> montre chaque demande telle qu'elle a été envoyée. Plus de détails dans la <a href="../legal.html#app-confidentialite">confidentialité de l'application</a>.</p>
+
+<h2 id="trouble">6. Si ça ne marche pas</h2>
+<ul>
+  <li><strong>Clé refusée</strong> : recopiez-la, sans espace, et vérifiez qu'elle vient bien du fournisseur de l'adresse.</li>
+  <li><strong>Erreur de crédit ou de quota</strong> : ajoutez du crédit dans la console du fournisseur.</li>
+  <li><strong>Modèle inconnu</strong> : indiquez le nom exact donné par le fournisseur.</li>
+  <li><strong>« Pas d'échange de clés post-quantique »</strong> : votre fournisseur ne propose pas encore cette protection. Rien n'a été envoyé ; vous pouvez couper <strong>Chiffrement post-quantique</strong> dans les Paramètres pour lui.</li>
+</ul>
+<p>Toujours bloqué ? <a href="mailto:vincent@airanis.org">vincent@airanis.org</a>, sans jamais joindre votre clé. Envie de tout avoir chez vous, modèle compris ? Voir le <a href="installer-serveur.html">guide du serveur maison</a>.</p>
+</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>&copy; 2026 Vincent.</span>
+    <nav aria-label="Mentions">
+      <a href="../legal.html#fr">Mentions légales</a>
+      <a href="../legal.html#avertissement">Avertissement</a>
+      <a href="../legal.html#app-confidentialite">Confidentialité de l'application</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>

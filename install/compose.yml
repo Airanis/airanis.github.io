@@ -1,0 +1,45 @@
+# Airanis at home: the four services, built from their repositories cloned next to this file.
+# Guide: https://airanis.org/install-server.html
+name: airanis
+services:
+  gateway:
+    build: ./gateway
+    restart: unless-stopped
+    network_mode: host
+    env_file: .env
+    environment:
+      - AIRANIS_GATEWAY_HOST=127.0.0.1
+    volumes:
+      - ./config/gateway.toml:/app/gateway.toml:ro
+  harness:
+    build: ./harness
+    restart: unless-stopped
+    network_mode: host
+    env_file: .env
+    environment:
+      - AIRANIS_HOST=127.0.0.1
+    volumes:
+      - ./config/harness.toml:/app/harness.toml:ro
+      - ./data/harness:/app/data
+  store:
+    build: ./store
+    restart: unless-stopped
+    network_mode: host
+    env_file: .env
+    environment:
+      - AIRANIS_STORE_HOST=127.0.0.1
+    volumes:
+      - ./config/store.toml:/app/store.toml:ro
+      - ./data/store:/app/data
+  memory:
+    build: ./memory
+    restart: unless-stopped
+    network_mode: host
+    environment:
+      - BIND_HOST=127.0.0.1
+      - OLLAMA_URL=http://127.0.0.1:11434
+      - EMBED_MODEL=bge-m3
+      - FILTER_MODEL=qwen3:8b
+    volumes:
+      - ./data/memory/chroma:/data/chroma
+      - ./data/memory/files:/data/files

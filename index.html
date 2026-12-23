@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Airanis: above the clouds, under your roof</title>
+<meta name="description" content="Airanis is an open-source, self-hosted AI assistant platform for the household: local models, tools, memory and accounts. Work in progress.">
+<link rel="icon" href="img/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<link rel="alternate" hreflang="fr" href="fr/">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="./"><img src="img/logo.svg" alt="" width="30" height="30">Airanis</a>
+    <nav class="top" aria-label="Main">
+      <a href="#what">Overview</a>
+      <a href="#screens">Screens</a>
+      <a href="#features">Features</a>
+      <a href="#how">How it works</a>
+      <a href="#principles">Principles</a>
+      <a href="#status">Status</a>
+      <a href="#contact">Contact</a>
+      <a class="go" href="install-app.html">Install the app</a>
+      <a class="go" href="install-server.html">Home server</a>
+      <a href="fr/" hreflang="fr" lang="fr">Français</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<div class="hero">
+  <div class="wrap">
+    <div>
+      <span class="wip">Work in progress</span>
+      <h1>Above the clouds, <span>under your roof.</span></h1>
+      <p class="lead">Your household's AI, on your own hardware. Airanis is an open-source, self-hosted assistant platform: a chat app, tools, memory and
+        accounts for everyone at home, running on a local model. Your conversations and your data stay home.</p>
+      <p class="note">Trial version, provided without warranty (<a href="legal.html#disclaimer">read this first</a>). Free software under the Apache-2.0 licence.</p>
+    </div>
+    <figure>
+      <img src="img/phone-en.svg" alt="The Airanis Android app: the assistant reads a shared shopping list, then sets a reminder and saves a memory." width="300" height="600">
+      <figcaption>Illustration of the Android app</figcaption>
+    </figure>
+  </div>
+</div>
+
+<section id="what">
+  <div class="wrap">
+    <h2>What it does</h2>
+    <p class="intro">An assistant you can give to the whole family, without sending anything to a cloud AI.</p>
+    <div class="grid three">
+      <div class="card"><h3>Chat on a local model</h3><p>Streamed answers from a model running on your own GPU (Ollama), with photos and files.</p></div>
+      <div class="card"><h3>Tools</h3><p>Any MCP server, plus small Python extensions for tools that need to know who is asking.</p></div>
+      <div class="card"><h3>Memory you control</h3><p>It remembers what matters, finds it by meaning, and lets you list, correct or delete every memory. Per person, or shared by a group such as the family.</p></div>
+      <div class="card"><h3>Accounts and profiles</h3><p>Sign-in through your own identity provider. Admin, user and child profiles decide who sees which tools and mini-apps.</p></div>
+      <div class="card"><h3>Shared, when you want</h3><p>Projects, shared spaces and groups for the household. Ask the assistant by email, too.</p></div>
+      <div class="card"><h3>Apps you can make yours</h3><p>An Android app and the library to build your own: your name, logo, menus and mini-apps, without forking.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="screens">
+  <div class="wrap">
+    <h2>A closer look</h2>
+    <p class="intro">Mock-ups of the Android app. Names and content are fictitious.</p>
+    <div class="gallery">
+      <figure><a href="img/family-en.svg"><img src="img/family-en.svg" alt="A family group chat: Lucie asks @airanis about Saturday's weather, the assistant answers and adds the kite to the shared list." width="300" height="600" loading="lazy"></a><figcaption><strong>Family chats</strong>Ask the assistant inside a group conversation with @airanis.</figcaption></figure>
+      <figure><a href="img/email-en.svg"><img src="img/email-en.svg" alt="An email to the assistant asking for a dinner idea, and the assistant's reply." width="300" height="600" loading="lazy"></a><figcaption><strong>By email</strong>Write to the assistant's address; the answer comes by mail and in the app.</figcaption></figure>
+      <figure><a href="img/image-en.svg"><img src="img/image-en.svg" alt="The assistant draws a birthday card with a dinosaur and a cake using an MCP image tool." width="300" height="600" loading="lazy"></a><figcaption><strong>Any MCP tool</strong>Here an image generator, running on your own GPU.</figcaption></figure>
+      <figure><a href="img/assistant-en.svg"><img src="img/assistant-en.svg" alt="Voice assistant mode: the user asks for a 12-minute pasta timer and the timer starts." width="300" height="600" loading="lazy"></a><figcaption><strong>Assistant mode</strong>Hands-free: speak, it answers aloud. Speech recognition and voices run on your server.</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section id="features">
+  <div class="wrap">
+    <h2>Included features</h2>
+    <p class="intro">Built into the app and the server, nothing to install. Screenshots of the example app; names and content are fictitious.</p>
+    <div class="gallery three">
+      <figure><a href="img/feature-interpreter-en.webp"><img src="img/feature-interpreter-en.webp" alt="The interpreter: English and Spanish buttons, three turns of a conversation translated both ways." width="270" height="585" loading="lazy"></a><figcaption><strong>Interpreter</strong>Two people, two languages, one phone. The phone's own speech recognition and voices by default; translation by your model.</figcaption></figure>
+      <figure><a href="img/feature-tasks-en.webp"><img src="img/feature-tasks-en.webp" alt="The task list: four tasks to do, one done." width="270" height="585" loading="lazy"></a><figcaption><strong>Tasks</strong>A list kept on the phone, which the assistant can read and fill: “add bread to my tasks”.</figcaption></figure>
+      <figure><a href="img/feature-calendar-en.webp"><img src="img/feature-calendar-en.webp" alt="The calendar for December, with a dentist appointment and a swimming lesson today." width="270" height="585" loading="lazy"></a><figcaption><strong>Calendar</strong>Your appointments, on the phone and to the assistant: “what do I have on Friday?” It follows the calendars you already use (an iCalendar link from Proton, Google, Nextcloud…) and publishes yours for other apps.</figcaption></figure>
+      <figure><a href="img/feature-reminders-en.webp"><img src="img/feature-reminders-en.webp" alt="Reminders: call the garage, a wake-up alarm, watering the plants done." width="270" height="585" loading="lazy"></a><figcaption><strong>Reminders and alarms</strong>Said in plain words, they ring at the right time, even offline.</figcaption></figure>
+      <figure><a href="img/feature-widgets-en.webp"><img src="img/feature-widgets-en.webp" alt="An answer about a running week with figures and a bar chart of kilometres per day." width="270" height="585" loading="lazy"></a><figcaption><strong>Widgets</strong>Tools give tables, charts, figures, lists or maps; the app draws them under the answer.</figcaption></figure>
+      <figure><a href="img/feature-music-en.webp"><img src="img/feature-music-en.webp" alt="Chord shapes for C, G, Am and F as a tablature, and a metronome at 80 bpm." width="270" height="585" loading="lazy"></a><figcaption><strong>Music</strong>A metronome and a tuner on the phone (a USB audio interface works too), a recorder whose takes go to your tools, tablatures read, transposed or moved to another tuning, chord shapes.</figcaption></figure>
+    </div>
+    <div class="grid three mt">
+      <div class="card"><h3>Ask by email</h3><p>The assistant has its own address. Write from an address you registered, with the trigger word, and the answer comes back by mail and in the app. Only senders your mail server has verified are heard; the rest waits aside.</p></div>
+      <div class="card"><h3>Scheduled tasks</h3><p>An instruction the assistant carries out on its own, once or every day or week: “every Monday at 7, the weather and my week”. It runs as you, with your tools, and you find each run in its conversation.</p></div>
+      <div class="card"><h3>Who is speaking</h3><p>With a voice recognition service on your server, the voice assistant knows which member of the household is talking. It learns a voice from a few sentences: “remember my voice, I am Lina”.</p></div>
+      <div class="card"><h3>Artifacts</h3><p>Pages, small apps, games and diagrams the assistant makes are kept with their versions. Open one, change it yourself or ask the assistant to; it stays private. If you want, publish it as a page on your own domain, behind your sign-in, with guest accounts that open only those pages.</p></div>
+      <div class="card"><h3>Vault</h3><p>Private files, encrypted on disk, opened with your code. Anything can be put in without opening it; a recovery key is given once.</p></div>
+      <div class="card wide"><h3>MCP servers included</h3><p>Web search and reading (SearXNG), weather, news, encyclopedia (Wikipedia, and Vikidia for children), maps, charts, geographic calculations, picture edits, Word, Excel and PowerPoint files, long documents read by chapter, shopping lists, music. Any other MCP server can be added.</p></div>
+    </div>
+    <p class="intro">Also included: the same app on a TV (Google TV, Android TV), signed in with a code and driven by the remote; and every file a tool made can be redone, as it was or asked again in a new chat.</p>
+  </div>
+</section>
+
+<section id="how">
+  <div class="wrap">
+    <h2>How it fits together</h2>
+    <p class="intro">Five small services. Only the gateway is reachable from outside; it signs people in and passes
+      each request on with their identity. Everything else listens on the machine only.</p>
+    <figure class="diagram">
+      <a href="img/architecture-en.svg"><img src="img/architecture-en.svg" alt="Architecture: the Android app, web app and email reach a single gateway on your server. Behind it, the harness (with the local model and MCP tools), the store and the memory. An identity provider signs people in. No cloud AI, no telemetry." width="1000" height="560"></a>
+    </figure>
+    <div class="grid five mt">
+      <div class="card"><span class="tag">harness</span><h3>Harness</h3><p>The chat loop: model, tools, extensions, memory.</p></div>
+      <div class="card"><span class="tag">gateway</span><h3>Gateway</h3><p>The only public door: OIDC, profiles, routes.</p></div>
+      <div class="card"><span class="tag">store</span><h3>Store</h3><p>Conversations, files, sharing, push notifications.</p></div>
+      <div class="card"><span class="tag">memory</span><h3>Memory</h3><p>Semantic memory and documents, per person.</p></div>
+      <div class="card"><span class="tag">android</span><h3>Android</h3><p>The app, and the library to brand your own.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="principles">
+  <div class="wrap">
+    <h2>Principles</h2>
+    <div class="grid three">
+      <div class="card"><h3>Local first</h3><p>The model, the data and the memory run on hardware you own.</p></div>
+      <div class="card"><h3>No telemetry</h3><p>Nothing phones home. Dependencies are checked for it too.</p></div>
+      <div class="card"><h3>You hold the keys</h3><p>Your identity provider, your accounts. Admins need a second factor.</p></div>
+      <div class="card"><h3>Safe for children</h3><p>Child profiles see only the tools, mini-apps and routes you open to them.</p></div>
+      <div class="card"><h3>Any language</h3><p>Every text sent to the model lives in a file, not in the code. English and French to start.</p></div>
+      <div class="card"><h3>Open</h3><p>Apache-2.0: use it, change it, build on it. Just keep the notice.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="install">
+  <div class="wrap">
+    <h2>Install</h2>
+    <p class="intro">Two ways to begin.</p>
+    <div class="grid two">
+      <a class="card link" href="install-app.html"><h3>The app alone</h3><p>An Android phone and your own API key. Conversations and memory stay on the phone. About ten minutes.</p></a>
+      <a class="card link" href="install-server.html"><h3>A home server</h3><p>Everything at home, model included, with an account for each person. For people at ease with Docker.</p></a>
+    </div>
+  </div>
+</section>
+
+<section id="status">
+  <div class="wrap">
+    <h2>Status</h2>
+    <p class="intro">Airanis grew out of an assistant used every day by one family. Its generic parts are being
+      extracted, cleaned up and documented so that any household can run them.</p>
+    <ul class="status">
+      <li><span class="s done">First version</span><span>Harness, gateway, store, memory, web app and Android app: reminders and alarms, notifications without Google services, offline queue, the phone's assistant</span></li>
+      <li><span class="s next">Next</span><span>Public repositories, ready-made Docker images</span></li>
+      <li><span class="s next">Next</span><span>More extensions and MCP tools</span></li>
+      <li><span class="s done">First version</span><span>For those without a GPU or a server: the Android app alone, with a third-party API and your own key, anonymized before it leaves (closed to child accounts)</span></li>
+    </ul>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap contact">
+    <div>
+      <h2>Contact</h2>
+      <p class="sub">Questions, ideas, wish to try it early?</p>
+    </div>
+    <a class="mail" href="mailto:vincent@airanis.org">vincent@airanis.org</a>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>&copy; 2026 Vincent.</span>
+    <nav aria-label="Legal">
+      <a href="legal.html#en">Legal notice</a>
+      <a href="legal.html#privacy">Privacy: no cookies, no tracking</a>
+      <a href="legal.html#app-privacy">Privacy of the app</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>
