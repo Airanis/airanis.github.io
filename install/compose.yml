@@ -3,7 +3,7 @@
 name: airanis
 services:
   gateway:
-    image: ghcr.io/airanis/gateway:0.1
+    image: ghcr.io/airanis/gateway:0.2
     restart: unless-stopped
     network_mode: host
     env_file: .env
@@ -12,7 +12,7 @@ services:
     volumes:
       - ./config/gateway.toml:/app/gateway.toml:ro
   harness:
-    image: ghcr.io/airanis/harness:0.1
+    image: ghcr.io/airanis/harness:0.2
     restart: unless-stopped
     network_mode: host
     env_file: .env
@@ -22,7 +22,7 @@ services:
       - ./config/harness.toml:/app/harness.toml:ro
       - ./data/harness:/app/data
   store:
-    image: ghcr.io/airanis/store:0.1
+    image: ghcr.io/airanis/store:0.2
     restart: unless-stopped
     network_mode: host
     env_file: .env
@@ -32,7 +32,7 @@ services:
       - ./config/store.toml:/app/store.toml:ro
       - ./data/store:/app/data
   memory:
-    image: ghcr.io/airanis/memory:0.1
+    image: ghcr.io/airanis/memory:0.2
     restart: unless-stopped
     network_mode: host
     environment:

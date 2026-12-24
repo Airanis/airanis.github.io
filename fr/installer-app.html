@@ -35,12 +35,13 @@
 <div class="prose guide">
 <h1>Installer l'app, sans serveur</h1>
 <p class="lead">Vos conversations, la mémoire de l'assistant, vos tâches et vos notes restent sur votre téléphone. Seul le modèle de langage est ailleurs : une API tierce, avec votre propre clé. Comptez dix minutes.</p>
-<nav class="toc" aria-label="Sur cette page"><strong>Sur cette page</strong><ol><li><a href="#need">Ce qu'il faut</a></li><li><a href="#key">Obtenir une clé API</a></li><li><a href="#install">Installer l'app</a></li><li><a href="#set">La configurer</a></li><li><a href="#leaves">Ce qui reste, ce qui part</a></li><li><a href="#trouble">Si ça ne marche pas</a></li></ol></nav>
+<nav class="toc" aria-label="Sur cette page"><strong>Sur cette page</strong><ol><li><a href="#need">Ce qu'il faut</a></li><li><a href="#key">Obtenir une clé API</a></li><li><a href="#install">Installer l'app</a></li><li><a href="#set">La configurer</a></li><li><a href="#phone-model">Le modèle du téléphone</a></li><li><a href="#leaves">Ce qui reste, ce qui part</a></li><li><a href="#trouble">Si ça ne marche pas</a></li></ol></nav>
 <h2 id="need">1. Ce qu'il faut</h2>
 <ul>
   <li>Un téléphone Android.</li>
   <li>Un compte chez un fournisseur de modèles (Anthropic, OpenAI ou tout autre compatible OpenAI), avec un peu de crédit. Un <em>abonnement</em> ChatGPT ou Claude ne comprend pas l'API : elle est facturée à part, à l'usage.</li>
   <li>Ou, sans aucune clé : un Ollama sur un ordinateur chez vous (voir l'étape 4).</li>
+  <li>Ou, sans clé ni ordinateur : <a href="#phone-model">un petit modèle qui tourne sur le téléphone</a>, à partir de 6 Go de mémoire vive. Passez alors l'étape 2.</li>
 </ul>
 <p class="box">Ce mode est destiné aux adultes : il n'a pas de compte enfant. Une IA peut se tromper ; lisez l'<a href="../legal.html#avertissement">avertissement</a>.</p>
 
@@ -53,7 +54,7 @@
 <p>Une clé est comme une carte bancaire : ne l'envoyez à personne et ne la publiez jamais.</p>
 
 <h2 id="install">3. Installer l'app</h2>
-<p><a class="button" href="https://github.com/Airanis/android/releases/download/v0.2.5/airanis-0.2.5.apk">Télécharger l'APK (0.2.5, 67 Mo)</a></p>
+<p><a class="button" href="https://github.com/Airanis/android/releases/download/v0.3.0/airanis-0.3.0.apk">Télécharger l'APK (0.3.0, 67 Mo)</a></p>
 <ol>
   <li>Sur le téléphone, touchez le bouton ci-dessus, ou prenez le fichier <code>.apk</code> le plus récent sur la <a href="https://github.com/Airanis/android/releases">page des versions</a>.</li>
   <li>Ouvrez le fichier. Android demande d'autoriser votre navigateur à installer des applications : acceptez, puis <strong>Installer</strong>. Vous pourrez retirer cette autorisation ensuite.</li>
@@ -69,7 +70,7 @@
 <h2 id="set">4. La configurer</h2>
 <ol>
   <li>Au premier lancement, choisissez <strong>Sans serveur</strong>.</li>
-  <li>Ouvrez <strong>Paramètres › Modèles</strong>, rubrique <strong>API tierce</strong>, et remplissez :</li>
+  <li>Ouvrez <strong>Paramètres › Modèle</strong>, rubrique <strong>API tierce</strong>, et remplissez :</li>
 </ol>
 <div class="scroll"><table>
 <thead><tr><th>Fournisseur</th><th>Adresse de l'API</th><th>Modèle</th><th>Clé API</th></tr></thead>
@@ -80,24 +81,32 @@
 <tr><td>Ollama chez vous</td><td><code>http://192.168.1.20:11434/v1</code></td><td>peut rester vide</td><td>aucune</td></tr>
 </tbody></table></div>
 <ol start="3">
-  <li>Vérifiez que <strong>Utiliser cette API</strong> est allumé, et laissez <strong>Anonymiser avant l'envoi</strong> allumé.</li>
-  <li>Juste en dessous, téléchargez le <strong>Détecteur de noms</strong> (environ 300 Mo, une seule fois, de préférence en Wi-Fi) : sans lui, les noms de personnes ne sont pas masqués.</li>
+  <li>En haut de cet onglet, sous <strong>Qui répond</strong>, vérifiez que <strong>Une API tierce</strong> est choisie, et laissez <strong>Anonymiser avant l'envoi</strong> allumé.</li>
+  <li>Dans la même rubrique, téléchargez le <strong>Détecteur de noms</strong> (environ 300 Mo, une seule fois, de préférence en Wi-Fi) : sans lui, les noms de personnes ne sont pas masqués.</li>
   <li>Revenez au chat et dites bonjour.</li>
 </ol>
 <p>Pour un Ollama chez vous, mettez l'adresse de votre ordinateur, faites écouter Ollama sur le réseau de la maison (<code>OLLAMA_HOST=0.0.0.0</code>) et n'ouvrez jamais ce port sur internet : il n'a pas de mot de passe.</p>
 
-<h2 id="leaves">5. Ce qui reste, ce qui part</h2>
+<h2 id="phone-model">5. Sans API : le modèle du téléphone</h2>
+<ol>
+  <li>Dans <strong>Paramètres › Modèle</strong>, rubrique <strong>Modèle sur le téléphone</strong>, téléchargez <strong>Qwen 2.5 1.5B</strong> (1,6 Go, sans compte, de préférence en Wi-Fi). Le fichier vient de Hugging Face et il est vérifié à l'arrivée.</li>
+  <li>Sous <strong>Qui répond</strong>, choisissez <strong>Le modèle du téléphone</strong>. Vous pouvez en changer à tout moment, là ou dans le « + » du chat : rien n'est effacé.</li>
+</ol>
+<p>Vos messages ne partent alors vers aucune API, et l'assistant répond aussi sans réseau. C'est un petit modèle : il convient aux tâches, rappels, notes et calculs, mais il se trompe souvent sur les connaissances générales. Phi-4 mini (3,9 Go) est proposé aussi, pour les téléphones de 16 Go : en dessous, il peut bloquer le téléphone.</p>
+
+<h2 id="leaves">6. Ce qui reste, ce qui part</h2>
 <ul>
-  <li><strong>Reste sur le téléphone</strong> : les conversations, la mémoire, les tâches, les notes, et la clé, chiffrée. Il n'y a pas de copie ailleurs : exportez ce qui compte avant de changer de téléphone.</li>
+  <li><strong>Reste sur le téléphone</strong> : les conversations, la mémoire, les tâches, les notes, et la clé, chiffrée. Il n'y a pas de copie ailleurs : <strong>Paramètres › Général › Tout sauvegarder</strong> met tout dans un fichier chiffré par un mot de passe (sauf la clé API et les modèles). Gardez-le ailleurs que sur le téléphone ; sans le mot de passe, il est illisible.</li>
   <li><strong>Part vers l'API</strong> : votre message, et ce qu'il faut de la conversation et de la mémoire pour répondre. Téléphones, e-mails, adresses et motifs connus sont d'abord remplacés. Les noms de personnes, de lieux et d'organisations le sont aussi une fois le <strong>détecteur de noms</strong> téléchargé ; il fonctionne sur le téléphone. Aucune anonymisation n'est infaillible.</li>
   <li><strong>Part vers des sites</strong> : les recherches de l'assistant (web, Wikipédia, météo). Vous pouvez les couper.</li>
 </ul>
 <p>Paramètres › <strong>Ce qui est parti</strong> montre chaque demande telle qu'elle a été envoyée. Plus de détails dans la <a href="../legal.html#app-confidentialite">confidentialité de l'application</a>.</p>
 
-<h2 id="trouble">6. Si ça ne marche pas</h2>
+<h2 id="trouble">7. Si ça ne marche pas</h2>
 <ul>
   <li><strong>Clé refusée</strong> : recopiez-la, sans espace, et vérifiez qu'elle vient bien du fournisseur de l'adresse.</li>
   <li><strong>Erreur de crédit ou de quota</strong> : ajoutez du crédit dans la console du fournisseur.</li>
+  <li><strong>Le téléphone rame avec le modèle du téléphone</strong> : fermez l'application, puis choisissez un modèle plus petit ou une API.</li>
   <li><strong>Modèle inconnu</strong> : indiquez le nom exact donné par le fournisseur.</li>
   <li><strong>« Pas d'échange de clés post-quantique »</strong> : votre fournisseur ne propose pas encore cette protection. Rien n'a été envoyé ; vous pouvez couper <strong>Chiffrement post-quantique</strong> dans les Paramètres pour lui.</li>
 </ul>

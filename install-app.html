@@ -35,12 +35,13 @@
 <div class="prose guide">
 <h1>Install the app, without a server</h1>
 <p class="lead">Your chats, the assistant's memory, tasks and notes live on your phone. Only the language model is elsewhere: a third-party API, with your own key. About ten minutes.</p>
-<nav class="toc" aria-label="On this page"><strong>On this page</strong><ol><li><a href="#need">What you need</a></li><li><a href="#key">Get an API key</a></li><li><a href="#install">Install the app</a></li><li><a href="#set">Set it up</a></li><li><a href="#leaves">What stays, what leaves</a></li><li><a href="#trouble">If it does not work</a></li></ol></nav>
+<nav class="toc" aria-label="On this page"><strong>On this page</strong><ol><li><a href="#need">What you need</a></li><li><a href="#key">Get an API key</a></li><li><a href="#install">Install the app</a></li><li><a href="#set">Set it up</a></li><li><a href="#phone-model">The phone's own model</a></li><li><a href="#leaves">What stays, what leaves</a></li><li><a href="#trouble">If it does not work</a></li></ol></nav>
 <h2 id="need">1. What you need</h2>
 <ul>
   <li>An Android phone.</li>
   <li>An account with a model provider (Anthropic, OpenAI or any OpenAI-compatible one), with some credit. A ChatGPT or Claude <em>subscription</em> does not include the API: it is billed apart, by use.</li>
   <li>Or, with no key at all: an Ollama on a computer at home (see step 4).</li>
+  <li>Or, with no key and no computer: <a href="#phone-model">a small model that runs on the phone</a>, from 6 GB of memory (RAM). Skip step 2 then.</li>
 </ul>
 <p class="box">This mode is meant for adults: it has no child account. An AI can be wrong; please read the <a href="legal.html#disclaimer">disclaimer</a>.</p>
 
@@ -53,7 +54,7 @@
 <p>A key is like a bank card: never send it to anyone, nor publish it.</p>
 
 <h2 id="install">3. Install the app</h2>
-<p><a class="button" href="https://github.com/Airanis/android/releases/download/v0.2.5/airanis-0.2.5.apk">Download the APK (0.2.5, 67 MB)</a></p>
+<p><a class="button" href="https://github.com/Airanis/android/releases/download/v0.3.0/airanis-0.3.0.apk">Download the APK (0.3.0, 67 MB)</a></p>
 <ol>
   <li>On the phone, touch the button above, or take the newest <code>.apk</code> file on the <a href="https://github.com/Airanis/android/releases">releases page</a>.</li>
   <li>Open the file. Android asks you to allow your browser to install apps: accept, then <strong>Install</strong>. You can withdraw that permission afterwards.</li>
@@ -69,7 +70,7 @@
 <h2 id="set">4. Set it up</h2>
 <ol>
   <li>At the first launch, choose <strong>Without a server</strong>.</li>
-  <li>Open <strong>Settings › Models</strong>, section <strong>Third-party API</strong>, and fill in:</li>
+  <li>Open <strong>Settings › Model</strong>, section <strong>Third-party API</strong>, and fill in:</li>
 </ol>
 <div class="scroll"><table>
 <thead><tr><th>Provider</th><th>API address</th><th>Model</th><th>API key</th></tr></thead>
@@ -80,24 +81,32 @@
 <tr><td>Ollama at home</td><td><code>http://192.168.1.20:11434/v1</code></td><td>may stay empty</td><td>none</td></tr>
 </tbody></table></div>
 <ol start="3">
-  <li>Check that <strong>Use this API</strong> is on, and leave <strong>Anonymize before sending</strong> on.</li>
-  <li>Just below, download the <strong>Name finder</strong> (about 300 MB, once, preferably on Wi-Fi): without it, people's names are not hidden.</li>
+  <li>At the top of that tab, under <strong>Who answers</strong>, check that <strong>A third-party API</strong> is chosen, and leave <strong>Anonymize before sending</strong> on.</li>
+  <li>In the same section, download the <strong>Name finder</strong> (about 300 MB, once, preferably on Wi-Fi): without it, people's names are not hidden.</li>
   <li>Go back to the chat and say hello.</li>
 </ol>
 <p>For an Ollama at home, use your computer's own address, make Ollama listen on the home network (<code>OLLAMA_HOST=0.0.0.0</code>) and never open that port to the internet: it has no password.</p>
 
-<h2 id="leaves">5. What stays, what leaves</h2>
+<h2 id="phone-model">5. Without an API: the phone's own model</h2>
+<ol>
+  <li>In <strong>Settings › Model</strong>, section <strong>Model on the phone</strong>, download <strong>Qwen 2.5 1.5B</strong> (1.6 GB, no account, preferably on Wi-Fi). The file comes from Hugging Face and is checked when it arrives.</li>
+  <li>Under <strong>Who answers</strong>, choose <strong>The phone's model</strong>. Change it whenever you like, there or in the “+” of the chat: nothing is erased.</li>
+</ol>
+<p>Your messages then go to no API, and the assistant answers without a network too. It is a small model: good for tasks, reminders, notes and sums, but often wrong on general knowledge. Phi-4 mini (3.9 GB) is offered too, for phones with 16 GB: with less, it can freeze the phone.</p>
+
+<h2 id="leaves">6. What stays, what leaves</h2>
 <ul>
-  <li><strong>Stays on the phone</strong>: chats, memory, tasks, notes, and the key, encrypted. There is no copy elsewhere: export what matters before changing phones.</li>
+  <li><strong>Stays on the phone</strong>: chats, memory, tasks, notes, and the key, encrypted. There is no copy elsewhere: <strong>Settings › General › Back up everything</strong> puts it all in one file encrypted with a password (except the API key and the models). Keep it elsewhere than on the phone; without the password it cannot be read.</li>
   <li><strong>Goes to the API</strong>: your message, the part of the conversation and of the memory needed to answer. Phone numbers, e-mails, addresses and known patterns are replaced first. Names of people, places and organizations are too, once the <strong>name finder</strong> is downloaded; it runs on the phone. No anonymization is infallible.</li>
   <li><strong>Goes to websites</strong>: the searches the assistant makes (web, Wikipedia, weather). You can turn this off.</li>
 </ul>
 <p>Settings › <strong>What was sent</strong> shows each request as it was sent. More in the <a href="legal.html#app-privacy">privacy of the app</a>.</p>
 
-<h2 id="trouble">6. If it does not work</h2>
+<h2 id="trouble">7. If it does not work</h2>
 <ul>
   <li><strong>Key refused</strong>: copy it again, without spaces, and check it matches the provider of the address.</li>
   <li><strong>Credit or quota error</strong>: add credit in the provider's console.</li>
+  <li><strong>The phone slows down with the phone's own model</strong>: close the app, then choose a smaller model or an API.</li>
   <li><strong>Unknown model</strong>: give the exact name listed by the provider.</li>
   <li><strong>“No post-quantum key exchange”</strong>: your provider does not support this protection yet. Nothing was sent; you can turn off <strong>Post-quantum encryption</strong> in Settings for that provider.</li>
 </ul>

@@ -74,7 +74,7 @@ done</code></pre>
 name: airanis
 services:
   gateway:
-    image: ghcr.io/airanis/gateway:0.1
+    image: ghcr.io/airanis/gateway:0.2
     restart: unless-stopped
     network_mode: host
     env_file: .env
@@ -83,7 +83,7 @@ services:
     volumes:
       - ./config/gateway.toml:/app/gateway.toml:ro
   harness:
-    image: ghcr.io/airanis/harness:0.1
+    image: ghcr.io/airanis/harness:0.2
     restart: unless-stopped
     network_mode: host
     env_file: .env
@@ -93,7 +93,7 @@ services:
       - ./config/harness.toml:/app/harness.toml:ro
       - ./data/harness:/app/data
   store:
-    image: ghcr.io/airanis/store:0.1
+    image: ghcr.io/airanis/store:0.2
     restart: unless-stopped
     network_mode: host
     env_file: .env
@@ -103,7 +103,7 @@ services:
       - ./config/store.toml:/app/store.toml:ro
       - ./data/store:/app/data
   memory:
-    image: ghcr.io/airanis/memory:0.1
+    image: ghcr.io/airanis/memory:0.2
     restart: unless-stopped
     network_mode: host
     environment:
@@ -244,7 +244,7 @@ curl https://ai.example.org/app/sign-in</code></pre>
 <pre><code>docker run -d --name airanis-mcp --restart unless-stopped \
   -e AIRANIS_SERVERS=weather,encyclopedia \
   -e WEATHER_MCP_HOST=0.0.0.0 -e ENCYCLOPEDIA_MCP_HOST=0.0.0.0 \
-  -p 127.0.0.1:8412:8412 -p 127.0.0.1:8414:8414 ghcr.io/airanis/mcp:0.1</code></pre>
+  -p 127.0.0.1:8412:8412 -p 127.0.0.1:8414:8414 ghcr.io/airanis/mcp:0.2</code></pre>
 <p>Then at the end of <code>config/harness.toml</code>, followed by <code>docker compose restart harness</code>:</p>
 <pre><code>[mcp.weather]
 url = "http://127.0.0.1:8412/sse"
@@ -263,7 +263,9 @@ profiles = ["user", "child"]</code></pre>
 </ul>
 <pre><code>docker compose pull
 docker compose up -d</code></pre>
-<p>That brings the fixes of version 0.1. To move to a later version, or back to an exact one such as <code>0.1.0</code>, change the number after <code>ghcr.io/airanis/…:</code> in <code>compose.yml</code>. The images are built and tested in the open by GitHub, from the public code.</p>
+<p>Coming from 0.1? Replace <code>:0.1</code> with <code>:0.2</code> in <code>compose.yml</code>, for the four services at once, then run these two commands; your data stays. Copy the <code>data</code> folder first.</p>
+<p>That brings the fixes of version 0.2. To move to a later version, or back to an exact one such as <code>0.2.0</code>, change the number after <code>ghcr.io/airanis/…:</code> in <code>compose.yml</code>. The images are built and tested in the open by GitHub, from the public code.</p>
+<p>To see new versions in the apps' Settings (administrators only), add <code>[updates]</code> and <code>check_releases = true</code> to <code>config/gateway.toml</code>. It is off by default: once on, your server asks GitHub once a week, and GitHub sees its address.</p>
 <p>Each service's README describes all its settings: <a href="https://github.com/Airanis/gateway">gateway</a>, <a href="https://github.com/Airanis/harness">harness</a>, <a href="https://github.com/Airanis/store">store</a>, <a href="https://github.com/Airanis/memory">memory</a>. A problem? Open an issue on the repository of the service, or <a href="https://github.com/Airanis/harness/issues">on harness</a> if you are not sure; a fix is welcome as a pull request. Both are public: leave out your secrets and addresses.</p>
 </div>
 </main>
