@@ -36,7 +36,7 @@
 <h1>Utiliser l'app web, sans serveur</h1>
 <p class="lead">Dans un navigateur, sur ordinateur, iPhone ou téléphone Android. Rien à télécharger : vous ouvrez une adresse, puis vous l'installez comme une app si vous le souhaitez. Il faut votre propre clé API, chez Claude, OpenAI ou un autre fournisseur.</p>
 <p><a class="button" href="https://app.airanis.org/">Ouvrir l'app web</a></p>
-<nav class="toc" aria-label="Sur cette page"><strong>Sur cette page</strong><ol><li><a href="#install">L'installer</a></li><li><a href="#set">La configurer</a></li><li><a href="#leaves">Ce qui reste, ce qui part</a></li><li><a href="#choose">App web ou app Android ?</a></li><li><a href="#trouble">Si ça ne marche pas</a></li></ol></nav>
+<nav class="toc" aria-label="Sur cette page"><strong>Sur cette page</strong><ol><li><a href="#install">L'installer</a></li><li><a href="#computer">Le logiciel pour ordinateur</a></li><li><a href="#set">La configurer</a></li><li><a href="#leaves">Ce qui reste, ce qui part</a></li><li><a href="#choose">App web ou app Android ?</a></li><li><a href="#trouble">Si ça ne marche pas</a></li></ol></nav>
 <h2 id="install">1. L'installer</h2>
 <ul>
   <li><strong>iPhone, iPad (Safari)</strong> : Partager, puis <strong>Sur l'écran d'accueil</strong>. Faites-le avant de commencer : l'app installée garde ses propres données, à part de celles de Safari, et Safari peut effacer les données d'un site resté inutilisé une semaine.</li>
@@ -45,14 +45,23 @@
 </ul>
 <p>Les mises à jour arrivent toutes seules. Pour partager l'app, partagez son adresse : <code>https://app.airanis.org/</code></p>
 
-<h2 id="set">2. La configurer</h2>
+<h2 id="computer">2. Le logiciel pour ordinateur</h2>
+<p>La même app, dans sa propre fenêtre, pour Windows et Linux, <strong>avec ou sans serveur</strong>. Elle a une icône près de l'horloge et peut démarrer avec l'ordinateur. Elle peut aussi utiliser un Ollama de votre réseau (<code>http://192.168.1.20:11434/v1</code>), ce qu'un navigateur refuse.</p>
+<ul>
+  <li><strong>Windows</strong> : <a href="https://github.com/Airanis/web/releases/download/desktop-v0.1.0/airanis-desktop-0.1.0-x64.exe">installeur</a>. Il n'est pas signé : Windows affiche un avertissement, choisissez <strong>Informations complémentaires</strong>, puis <strong>Exécuter quand même</strong>.</li>
+  <li><strong>Debian, Ubuntu</strong> : <a href="https://github.com/Airanis/web/releases/download/desktop-v0.1.0/airanis-desktop-0.1.0-amd64.deb">paquet .deb</a>, puis <code>sudo apt install ./airanis-desktop-0.1.0-amd64.deb</code>.</li>
+  <li><strong>Autre Linux</strong> : <a href="https://github.com/Airanis/web/releases/download/desktop-v0.1.0/airanis-desktop-0.1.0-x64.tar.gz">archive</a> ; décompressez-la et lancez <code>airanis</code>.</li>
+</ul>
+<p>Au premier lancement, choisissez <strong>Sans serveur</strong>, ou donnez l'adresse web de votre serveur Airanis. C'est une première version d'essai ; elle ne cherche pas ses mises à jour : elles sont sur la <a href="https://github.com/Airanis/web/releases">page des versions</a>, avec les empreintes des fichiers.</p>
+
+<h2 id="set">3. La configurer</h2>
 <ol>
   <li>Lisez l'avertissement du premier lancement, puis acceptez-le : les paramètres s'ouvrent.</li>
   <li>Indiquez l'<strong>adresse</strong> de l'API, la <strong>clé</strong> et, si besoin, le <strong>modèle</strong>. Ce sont les mêmes que dans l'app Android : <a href="installer-app.html#key">comment obtenir une clé</a>, <a href="installer-app.html#set">quelle adresse</a>.</li>
   <li>Laissez l'<strong>anonymisation</strong> allumée, et dites bonjour.</li>
 </ol>
 
-<h2 id="leaves">3. Ce qui reste, ce qui part</h2>
+<h2 id="leaves">4. Ce qui reste, ce qui part</h2>
 <ul>
   <li><strong>Reste dans ce navigateur</strong> : les conversations, la mémoire, les tâches, les notes, et la clé, chiffrée. Il n'y a pas de copie ailleurs : effacer les données du navigateur les supprime. Chaque navigateur et chaque appareil a les siennes.</li>
   <li><strong>Part vers l'API</strong> : votre message et ce qu'il faut pour y répondre. E-mails, numéros et autres motifs connus sont d'abord cachés, <strong>mais pas les noms</strong>. Le cadenas sous chaque réponse montre ce qui a été envoyé. Aucune anonymisation n'est infaillible.</li>
@@ -61,13 +70,13 @@
 </ul>
 <p>Plus de détails dans la <a href="../legal.html#app-confidentialite">confidentialité de l'application</a>. Ne l'utilisez pas sur un ordinateur partagé avec d'autres.</p>
 
-<h2 id="choose">4. App web ou app Android ?</h2>
+<h2 id="choose">5. App web ou app Android ?</h2>
 <p>Sur un téléphone Android, préférez l'<a href="installer-app.html">app Android</a> : elle peut aussi cacher les noms, agir sur le téléphone, écouter son mot d'éveil, et répondre sans réseau avec un modèle sur le téléphone. L'app web convient aux iPhone et aux ordinateurs, ou pour essayer sans installer.</p>
 
-<h2 id="trouble">5. Si ça ne marche pas</h2>
+<h2 id="trouble">6. Si ça ne marche pas</h2>
 <ul>
   <li><strong>L'API est injoignable</strong> : certains fournisseurs refusent les appels venant d'un navigateur. Essayez-en un autre, ou l'app Android.</li>
-  <li><strong>Un Ollama chez vous</strong> : un navigateur refuse d'appeler depuis cette page une adresse <code>http://</code> non chiffrée de votre réseau. Cela peut marcher avec un Ollama sur le même ordinateur (<code>http://localhost:11434/v1</code>), si vous autorisez ce site dans son réglage <code>OLLAMA_ORIGINS</code>.</li>
+  <li><strong>Un Ollama chez vous</strong> : prenez le <a href="#computer">logiciel pour ordinateur</a>. Un navigateur refuse d'appeler depuis cette page une adresse <code>http://</code> non chiffrée de votre réseau. Cela peut marcher avec un Ollama sur le même ordinateur (<code>http://localhost:11434/v1</code>), si vous autorisez ce site dans son réglage <code>OLLAMA_ORIGINS</code>.</li>
   <li><strong>Clé ou crédit refusé</strong> : voir <a href="installer-app.html#trouble">le guide Android</a>.</li>
 </ul>
 <p>Toujours bloqué ? <a href="https://github.com/Airanis/web/issues">Ouvrez un ticket sur GitHub</a>. Il est public : n'y mettez jamais votre clé ni une conversation privée. Si vous avez un <a href="installer-serveur.html">serveur maison</a>, hébergez-y plutôt l'app web : voir <a href="https://github.com/Airanis/web">web</a>.</p>

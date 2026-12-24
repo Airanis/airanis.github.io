@@ -36,7 +36,7 @@
 <h1>Use the web app, without a server</h1>
 <p class="lead">In a browser, on a computer, an iPhone or an Android phone. Nothing to download: you open an address, then install it like an app if you like. You need your own API key, from Claude, OpenAI or another provider.</p>
 <p><a class="button" href="https://app.airanis.org/">Open the web app</a></p>
-<nav class="toc" aria-label="On this page"><strong>On this page</strong><ol><li><a href="#install">Install it</a></li><li><a href="#set">Set it up</a></li><li><a href="#leaves">What stays, what leaves</a></li><li><a href="#choose">Web app or Android app?</a></li><li><a href="#trouble">If it does not work</a></li></ol></nav>
+<nav class="toc" aria-label="On this page"><strong>On this page</strong><ol><li><a href="#install">Install it</a></li><li><a href="#computer">The computer app</a></li><li><a href="#set">Set it up</a></li><li><a href="#leaves">What stays, what leaves</a></li><li><a href="#choose">Web app or Android app?</a></li><li><a href="#trouble">If it does not work</a></li></ol></nav>
 <h2 id="install">1. Install it</h2>
 <ul>
   <li><strong>iPhone, iPad (Safari)</strong>: Share, then <strong>Add to Home Screen</strong>. Do it before you start: the installed app keeps its own data, apart from Safari's, and Safari may erase the data of a site left unused for a week.</li>
@@ -45,14 +45,23 @@
 </ul>
 <p>Updates come by themselves. To share the app, share its address: <code>https://app.airanis.org/</code></p>
 
-<h2 id="set">2. Set it up</h2>
+<h2 id="computer">2. The computer app</h2>
+<p>The same app in a window of its own, for Windows and Linux, <strong>with or without a server</strong>. It has an icon near the clock and can start with the computer. It can also use an Ollama of your home network (<code>http://192.168.1.20:11434/v1</code>), which a browser refuses.</p>
+<ul>
+  <li><strong>Windows</strong>: <a href="https://github.com/Airanis/web/releases/download/desktop-v0.1.0/airanis-desktop-0.1.0-x64.exe">installer</a>. It is not signed: Windows shows a warning, choose <strong>More info</strong>, then <strong>Run anyway</strong>.</li>
+  <li><strong>Debian, Ubuntu</strong>: <a href="https://github.com/Airanis/web/releases/download/desktop-v0.1.0/airanis-desktop-0.1.0-amd64.deb">.deb package</a>, then <code>sudo apt install ./airanis-desktop-0.1.0-amd64.deb</code>.</li>
+  <li><strong>Other Linux</strong>: <a href="https://github.com/Airanis/web/releases/download/desktop-v0.1.0/airanis-desktop-0.1.0-x64.tar.gz">archive</a>; unpack it and run <code>airanis</code>.</li>
+</ul>
+<p>At the first launch, choose <strong>Without a server</strong>, or give the web address of your Airanis server. This is a first trial version; it does not look for updates: they are on the <a href="https://github.com/Airanis/web/releases">releases page</a>, with the checksums of the files.</p>
+
+<h2 id="set">3. Set it up</h2>
 <ol>
   <li>Read the notice shown at the first launch, then accept it: the settings open.</li>
   <li>Give the <strong>address</strong> of the API, the <strong>key</strong> and, if needed, the <strong>model</strong>. They are the same as in the Android app: <a href="install-app.html#key">how to get a key</a>, <a href="install-app.html#set">which address</a>.</li>
   <li>Leave <strong>anonymization</strong> on, and say hello.</li>
 </ol>
 
-<h2 id="leaves">3. What stays, what leaves</h2>
+<h2 id="leaves">4. What stays, what leaves</h2>
 <ul>
   <li><strong>Stays in this browser</strong>: conversations, memory, tasks, notes, and the key, encrypted. There is no copy elsewhere: clearing the browser's data deletes them. Each browser and each device has its own.</li>
   <li><strong>Goes to the API</strong>: your message and what is needed to answer it. E-mails, numbers and other known patterns are hidden first, <strong>but not names</strong>. The lock under each answer shows what was sent. No anonymization is infallible.</li>
@@ -61,13 +70,13 @@
 </ul>
 <p>More in the <a href="legal.html#app-privacy">privacy of the app</a>. Do not use it on a computer you share with others.</p>
 
-<h2 id="choose">4. Web app or Android app?</h2>
+<h2 id="choose">5. Web app or Android app?</h2>
 <p>On an Android phone, prefer the <a href="install-app.html">Android app</a>: it can hide names too, act on the phone, listen for its wake word, and answer without a network with a model on the phone. The web app is for iPhones and computers, or to try without installing.</p>
 
-<h2 id="trouble">5. If it does not work</h2>
+<h2 id="trouble">6. If it does not work</h2>
 <ul>
   <li><strong>The API cannot be reached</strong>: some providers refuse calls from a browser. Try another one, or the Android app.</li>
-  <li><strong>An Ollama at home</strong>: a browser refuses to call an unencrypted <code>http://</code> address of your network from this page. It may work with an Ollama on the same computer (<code>http://localhost:11434/v1</code>), if you allow this site in its <code>OLLAMA_ORIGINS</code> setting.</li>
+  <li><strong>An Ollama at home</strong>: take the <a href="#computer">computer app</a>. A browser refuses to call an unencrypted <code>http://</code> address of your network from this page. It may work with an Ollama on the same computer (<code>http://localhost:11434/v1</code>), if you allow this site in its <code>OLLAMA_ORIGINS</code> setting.</li>
   <li><strong>Key or credit refused</strong>: see <a href="install-app.html#trouble">the Android guide</a>.</li>
 </ul>
 <p>Still stuck? <a href="https://github.com/Airanis/web/issues">Open an issue on GitHub</a>. It is public: never include your key or a private conversation. If you have a <a href="install-server.html">home server</a>, host the web app there instead: see <a href="https://github.com/Airanis/web">web</a>.</p>
