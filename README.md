@@ -6,7 +6,7 @@ from third parties. Served by GitHub Pages.
 - `index.html` (English), `fr/index.html` (French), `legal.html` (legal notice and privacy, French and English).
 - `install-app.html`, `install-web.html`, `install-server.html` (and `fr/installer-*.html`): the install guides. `install/`: the Compose file
   and settings the server guide downloads; the guide shows a copy of them, keep both alike.
-- `img/`: logo and illustrations. `tools/gen.py` regenerates the phone and architecture SVGs
+- `img/`: logo and illustrations. The `feature-*` screenshots come from the Android app's tests (ShotTest, SharingTest). `tools/gen.py` regenerates the phone and architecture SVGs
   (`cd img && python3 ../tools/gen.py`).
 
 Keep it that way: any script, font or image from another site would need the privacy section rewritten and,
