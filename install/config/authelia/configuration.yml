@@ -1,0 +1,83 @@
+# Authelia for Airanis: accounts in users.yml, a second factor for administrators, two apps. Change: example.org.
+# The secrets are files made on your machine (compose.auth.yml), never written here.
+server:
+  address: 'tcp://127.0.0.1:9091'
+
+log:
+  level: 'info'
+
+authentication_backend:
+  password_reset:
+    disable: true                       # needs an e-mail server: see [notifier] in Authelia's documentation
+  file:
+    path: '/config/users.yml'
+    watch: true                         # accounts added to the file are known at once
+
+access_control:
+  default_policy: 'two_factor'          # for sites you would protect with Authelia; the apps have their own policy below
+
+session:
+  cookies:
+    - domain: 'example.org'             # the part the two addresses share
+      authelia_url: 'https://auth.example.org'
+
+regulation:                             # five wrong passwords: ten minutes to wait
+  max_retries: 5
+  find_time: '2m'
+  ban_time: '10m'
+
+storage:
+  local:
+    path: '/data/db.sqlite3'
+
+notifier:
+  filesystem:
+    filename: '/data/notification.txt'  # the codes Authelia would send by e-mail
+
+identity_providers:
+  oidc:
+    jwks:
+      - key: {{ secret "/secrets/oidc.pem" | mindent 10 "|" | msquote }}
+    lifespans:
+      custom:
+        airanis:
+          refresh_token: '30 days'      # an app not opened for so long asks to sign in again
+    authorization_policies:
+      airanis:
+        default_policy: 'one_factor'    # a password; 'two_factor' to ask everyone for a code
+        rules:
+          - policy: 'two_factor'        # the gateway refuses an administrator without it
+            subject: 'group:admins'
+    claims_policies:
+      airanis:
+        id_token: ['groups', 'preferred_username', 'name', 'email']
+    cors:
+      endpoints: ['token']
+      allowed_origins_from_client_redirect_uris: true
+    clients:
+      - client_id: 'airanis-android'
+        client_name: 'Airanis'
+        public: true
+        authorization_policy: 'airanis'
+        claims_policy: 'airanis'
+        lifespan: 'airanis'
+        require_pkce: true
+        pkce_challenge_method: 'S256'
+        redirect_uris: ['org.airanis.app://oauth2redirect']
+        scopes: ['openid', 'profile', 'email', 'groups', 'offline_access']
+        response_types: ['code']
+        grant_types: ['authorization_code', 'refresh_token']
+        token_endpoint_auth_method: 'none'
+      - client_id: 'airanis-web'
+        client_name: 'Airanis Web'
+        public: true
+        authorization_policy: 'airanis'
+        claims_policy: 'airanis'
+        lifespan: 'airanis'
+        require_pkce: true
+        pkce_challenge_method: 'S256'
+        redirect_uris: ['https://ai.example.org/']
+        scopes: ['openid', 'profile', 'email', 'groups', 'offline_access']
+        response_types: ['code']
+        grant_types: ['authorization_code', 'refresh_token']
+        token_endpoint_auth_method: 'none'

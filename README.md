@@ -4,7 +4,7 @@ The website of Airanis: plain HTML and CSS, no scripts, no cookies, nothing load
 from third parties. Served by GitHub Pages.
 
 - `index.html` (English), `fr/index.html` (French), `legal.html` (legal notice and privacy, French and English).
-- `install-app.html`, `install-web.html`, `install-server.html` (and `fr/installer-*.html`): the install guides. `install/`: the Compose file
+- `install-app.html`, `install-web.html`, `install-server.html` (and `fr/installer-*.html`): the install guides. `install-authelia.html`: sign-in and HTTPS, ready-made or added to what exists. `install/`: the Compose files
   and settings the server guide downloads; the guide shows a copy of them, keep both alike.
 - `img/`: logo and illustrations. The `feature-*` screenshots come from the Android app's tests (ShotTest, SharingTest, PeoplePanelTest); `feature-chat-app-*` from an emulator. `tools/gen.py` regenerates the phone and architecture SVGs
   (`cd img && python3 ../tools/gen.py`).

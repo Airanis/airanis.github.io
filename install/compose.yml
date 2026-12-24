@@ -11,6 +11,7 @@ services:
       - AIRANIS_GATEWAY_HOST=127.0.0.1
     volumes:
       - ./config/gateway.toml:/app/gateway.toml:ro
+      - ./data/gateway:/app/data                 # the counts of the limits, those set from the apps
   harness:
     image: ghcr.io/airanis/harness:0.2
     restart: unless-stopped

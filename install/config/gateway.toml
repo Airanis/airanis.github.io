@@ -4,7 +4,7 @@ user_id_prefix = "authelia:"
 
 [oidc]
 issuer = "https://auth.example.org"
-audiences = ["airanis-android"]
+audiences = ["airanis-android", "airanis-web"]
 
 [profiles]
 admin_groups = ["admins"]
@@ -29,6 +29,10 @@ prefix = "/api/memory"
 upstream = "http://127.0.0.1:8750"
 allow = ["^/memories/[^/]+(/.*)?$"]
 scope_memories = true
+
+[limits]
+state = "data/limits.sqlite3"
+timezone = ""                             # e.g. "Europe/Paris", for midnight
 
 [app]
 generic = true

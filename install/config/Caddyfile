@@ -1,0 +1,27 @@
+# HTTPS for the two addresses. Caddy asks for the certificates itself: ports 80 and 443 must reach this machine.
+ai.example.org {
+	# The gateway checks who is asking; the services behind it are never reached from here.
+	@gateway path /api/* /app/* /auth/* /admin/* /health
+	handle @gateway {
+		reverse_proxy 127.0.0.1:8780 {
+			transport http {
+				read_timeout 7200s
+			}
+		}
+	}
+	# The web app, when its files are in ./web
+	handle {
+		root * /srv/web
+		header {
+			Content-Security-Policy "default-src 'self'; connect-src 'self' https://auth.example.org; img-src 'self' blob: data: https:; media-src 'self' blob: data:; style-src 'self'; script-src 'self'; frame-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"
+			X-Content-Type-Options nosniff
+			Referrer-Policy no-referrer
+			Cache-Control no-cache
+		}
+		file_server
+	}
+}
+
+auth.example.org {
+	reverse_proxy 127.0.0.1:9091
+}

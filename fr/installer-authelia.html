@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Authelia et Caddy pour Airanis</title>
+<meta name="description" content="Connexion et HTTPS pour un serveur Airanis : Authelia et Caddy prêts à l&#x27;emploi avec Docker, ou branchés sur une installation existante.">
+<link rel="icon" href="../img/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../style.css">
+<link rel="alternate" hreflang="en" href="../install-authelia.html">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="./"><img src="../img/logo.svg" alt="" width="30" height="30">Airanis</a>
+    <nav class="top" aria-label="Principal">
+      <a href="./#quoi">Présentation</a>
+      <a href="./#ecrans">En images</a>
+      <a href="./#fonctions">Fonctions</a>
+      <a href="./#comment">Fonctionnement</a>
+      <a href="./#principes">Principes</a>
+      <a href="./#etat">État</a>
+      <a href="./#contact">Contact</a>
+      <a class="go" href="installer-app.html">App Android</a>
+      <a class="go" href="installer-web.html">App web</a>
+      <a class="go" href="installer-serveur.html" aria-current="page">Serveur maison</a>
+      <a href="../install-authelia.html" hreflang="en" lang="en">English</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+<div class="prose guide">
+<h1>Connexion et HTTPS : Authelia et Caddy</h1>
+<p class="lead">L'étape 5 du <a href="installer-serveur.html#door">guide du serveur maison</a>. Caddy donne le HTTPS, Authelia tient les comptes. Faites d'abord les étapes 1 à 4 de ce guide.</p>
+<nav class="toc" aria-label="Sur cette page"><strong>Sur cette page</strong><ol><li><a href="#how">Qui fait quoi</a></li><li><a href="#new">Vous n'avez rien : tout prêt</a></li><li><a href="#admin">Le second facteur des administrateurs</a></li><li><a href="#web">L'app web</a></li><li><a href="#existing">Vous avez déjà Authelia ou un proxy</a></li><li><a href="#people">Ajouter ou retirer quelqu'un</a></li><li><a href="#wrong">Si ça ne marche pas</a></li></ol></nav>
+
+<h2 id="how">1. Qui fait quoi</h2>
+<ul>
+  <li><strong>Caddy</strong> reçoit tout ce qui arrive de l'extérieur, sur les ports 80 et 443. Il obtient et renouvelle les certificats tout seul.</li>
+  <li><strong>Authelia</strong> tient les comptes : mot de passe, second facteur, groupes. L'app ouvre sa page dans le navigateur ; elle ne voit jamais le mot de passe.</li>
+  <li><strong>La gateway</strong> vérifie à chaque demande le jeton signé par Authelia. Les groupes donnent le profil : <code>admins</code> administre, <code>kids</code> est un enfant, les autres sont des adultes.</li>
+</ul>
+<p>Il faut deux adresses sous un même domaine, ici <code>ai.example.org</code> et <code>auth.example.org</code>, qui mènent à votre machine, et les ports 80 et 443 de votre box redirigés vers elle.</p>
+<p class="box">Pour n'utiliser Airanis qu'à la maison ou par un VPN, n'ouvrez pas ces ports : il faut alors un certificat obtenu <a href="https://caddyserver.com/docs/automatic-https#dns-challenge">par votre fournisseur de DNS</a>. L'app refuse un certificat fait maison.</p>
+
+<h2 id="new">2. Vous n'avez rien : tout prêt</h2>
+<p>Dans le dossier <code>airanis</code>, récupérez les fichiers et mettez-y votre domaine à la place de <code>votre-domaine.fr</code> :</p>
+<pre><code>for f in compose.auth.yml config/Caddyfile config/web.json \
+         config/authelia/configuration.yml config/authelia/users.yml; do
+  curl -fsSL --create-dirs -o $f https://airanis.org/install/$f
+done
+sed -i 's/example\.org/votre-domaine.fr/g' config/Caddyfile config/web.json \
+  config/gateway.toml config/authelia/*.yml</code></pre>
+<p>Créez les secrets d'Authelia. Ils sont faits sur votre machine et y restent. La dernière ligne dit à Docker de lancer aussi Caddy et Authelia :</p>
+<pre><code>mkdir -p secrets/authelia data/authelia data/gateway web
+(umask 077
+ for s in session storage reset hmac; do openssl rand -hex 32 &gt; secrets/authelia/$s; done
+ openssl genrsa -out secrets/authelia/oidc.pem 2048
+ printf 'COMPOSE_FILE=compose.yml:compose.auth.yml\nAIRANIS_UID=%s\nAIRANIS_GID=%s\n' \
+   "$(id -u)" "$(id -g)" &gt;&gt; .env)</code></pre>
+<p>Puis les comptes. Cette commande demande un mot de passe et affiche son empreinte, qui commence par <code>$argon2id$</code> :</p>
+<pre><code>docker run --rm -it authelia/authelia:4.39 authelia crypto hash generate argon2</code></pre>
+<p>Dans <code>config/authelia/users.yml</code>, mettez vos prénoms et collez chaque empreinte entre les apostrophes. Le nom d'un compte (<code>alice</code>) est celui de <code>config/store.toml</code>, où il s'écrit <code>authelia:alice</code>.</p>
+<details><summary>config/authelia/users.yml</summary><pre><code># One block for each person. The password is never written here, only its print:
+#   docker run --rm -it authelia/authelia:4.39 authelia crypto hash generate argon2
+# Groups: admins (a second factor is asked), kids (the child profile), or none.
+users:
+  alice:
+    displayname: 'Alice'
+    password: 'PASTE-THE-HASH-HERE'
+    email: 'alice@example.org'
+    groups: ['admins']
+  bob:
+    displayname: 'Bob'
+    password: 'PASTE-THE-HASH-HERE'
+    email: 'bob@example.org'
+    groups: []</code></pre></details>
+<details><summary>compose.auth.yml</summary><pre><code># The door of the house, for who has none yet: Caddy (HTTPS, certificates by themselves) and Authelia (accounts).
+# Added to compose.yml by COMPOSE_FILE in .env. Guide: https://airanis.org/install-authelia.html
+services:
+  caddy:
+    image: caddy:2
+    restart: unless-stopped
+    network_mode: host
+    volumes:
+      - ./config/Caddyfile:/etc/caddy/Caddyfile:ro
+      - ./web:/srv/web:ro
+      - ./data/caddy:/data                       # the certificates: keep it
+  authelia:
+    image: authelia/authelia:4.39
+    restart: unless-stopped
+    network_mode: host
+    user: "${AIRANIS_UID:-1000}:${AIRANIS_GID:-1000}"
+    environment:
+      - X_AUTHELIA_CONFIG_FILTERS=template       # reads the signing key from its file
+      - AUTHELIA_SESSION_SECRET_FILE=/secrets/session
+      - AUTHELIA_STORAGE_ENCRYPTION_KEY_FILE=/secrets/storage
+      - AUTHELIA_IDENTITY_VALIDATION_RESET_PASSWORD_JWT_SECRET_FILE=/secrets/reset
+      - AUTHELIA_IDENTITY_PROVIDERS_OIDC_HMAC_SECRET_FILE=/secrets/hmac
+    volumes:
+      - ./config/authelia:/config:ro
+      - ./secrets/authelia:/secrets:ro
+      - ./data/authelia:/data</code></pre></details>
+<details><summary>config/Caddyfile</summary><pre><code># HTTPS for the two addresses. Caddy asks for the certificates itself: ports 80 and 443 must reach this machine.
+ai.example.org {
+	# The gateway checks who is asking; the services behind it are never reached from here.
+	@gateway path /api/* /app/* /auth/* /admin/* /health
+	handle @gateway {
+		reverse_proxy 127.0.0.1:8780 {
+			transport http {
+				read_timeout 7200s
+			}
+		}
+	}
+	# The web app, when its files are in ./web
+	handle {
+		root * /srv/web
+		header {
+			Content-Security-Policy "default-src 'self'; connect-src 'self' https://auth.example.org; img-src 'self' blob: data: https:; media-src 'self' blob: data:; style-src 'self'; script-src 'self'; frame-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"
+			X-Content-Type-Options nosniff
+			Referrer-Policy no-referrer
+			Cache-Control no-cache
+		}
+		file_server
+	}
+}
+
+auth.example.org {
+	reverse_proxy 127.0.0.1:9091
+}</code></pre></details>
+<details><summary>config/authelia/configuration.yml</summary><pre><code># Authelia for Airanis: accounts in users.yml, a second factor for administrators, two apps. Change: example.org.
+# The secrets are files made on your machine (compose.auth.yml), never written here.
+server:
+  address: 'tcp://127.0.0.1:9091'
+
+log:
+  level: 'info'
+
+authentication_backend:
+  password_reset:
+    disable: true                       # needs an e-mail server: see [notifier] in Authelia's documentation
+  file:
+    path: '/config/users.yml'
+    watch: true                         # accounts added to the file are known at once
+
+access_control:
+  default_policy: 'two_factor'          # for sites you would protect with Authelia; the apps have their own policy below
+
+session:
+  cookies:
+    - domain: 'example.org'             # the part the two addresses share
+      authelia_url: 'https://auth.example.org'
+
+regulation:                             # five wrong passwords: ten minutes to wait
+  max_retries: 5
+  find_time: '2m'
+  ban_time: '10m'
+
+storage:
+  local:
+    path: '/data/db.sqlite3'
+
+notifier:
+  filesystem:
+    filename: '/data/notification.txt'  # the codes Authelia would send by e-mail
+
+identity_providers:
+  oidc:
+    jwks:
+      - key: {{ secret "/secrets/oidc.pem" | mindent 10 "|" | msquote }}
+    lifespans:
+      custom:
+        airanis:
+          refresh_token: '30 days'      # an app not opened for so long asks to sign in again
+    authorization_policies:
+      airanis:
+        default_policy: 'one_factor'    # a password; 'two_factor' to ask everyone for a code
+        rules:
+          - policy: 'two_factor'        # the gateway refuses an administrator without it
+            subject: 'group:admins'
+    claims_policies:
+      airanis:
+        id_token: ['groups', 'preferred_username', 'name', 'email']
+    cors:
+      endpoints: ['token']
+      allowed_origins_from_client_redirect_uris: true
+    clients:
+      - client_id: 'airanis-android'
+        client_name: 'Airanis'
+        public: true
+        authorization_policy: 'airanis'
+        claims_policy: 'airanis'
+        lifespan: 'airanis'
+        require_pkce: true
+        pkce_challenge_method: 'S256'
+        redirect_uris: ['org.airanis.app://oauth2redirect']
+        scopes: ['openid', 'profile', 'email', 'groups', 'offline_access']
+        response_types: ['code']
+        grant_types: ['authorization_code', 'refresh_token']
+        token_endpoint_auth_method: 'none'
+      - client_id: 'airanis-web'
+        client_name: 'Airanis Web'
+        public: true
+        authorization_policy: 'airanis'
+        claims_policy: 'airanis'
+        lifespan: 'airanis'
+        require_pkce: true
+        pkce_challenge_method: 'S256'
+        redirect_uris: ['https://ai.example.org/']
+        scopes: ['openid', 'profile', 'email', 'groups', 'offline_access']
+        response_types: ['code']
+        grant_types: ['authorization_code', 'refresh_token']
+        token_endpoint_auth_method: 'none'</code></pre></details>
+<p>Démarrez et vérifiez. La dernière commande doit montrer l'adresse de votre serveur de connexion :</p>
+<pre><code>docker compose up -d
+docker compose logs caddy authelia
+curl https://ai.votre-domaine.fr/app/sign-in</code></pre>
+
+<h2 id="admin">3. Le second facteur des administrateurs</h2>
+<p>La gateway refuse un administrateur qui n'a donné que son mot de passe. À faire une fois, avant la première connexion dans l'app :</p>
+<ol>
+  <li>Ouvrez <code>https://auth.votre-domaine.fr</code> et connectez-vous avec le compte administrateur.</li>
+  <li>Touchez <strong>Register device</strong> (enregistrer un appareil), puis <strong>Add</strong> sous « One-Time Password ».</li>
+  <li>Authelia dit avoir envoyé un code par mail. Sans serveur de mail, il l'écrit dans un fichier : <code>cat data/authelia/notification.txt</code>.</li>
+  <li>Lisez le QR code avec une application de codes (Aegis, 2FAS, Google Authenticator…), puis tapez le code qu'elle affiche.</li>
+</ol>
+<p>Pour demander un second facteur à tout le monde, mettez <code>default_policy: 'two_factor'</code> sous <code>authorization_policies</code>, puis <code>docker compose restart authelia</code>. Pour de vrais mails : <a href="https://www.authelia.com/configuration/notifications/smtp/">réglage SMTP d'Authelia</a>.</p>
+
+<h2 id="web">4. L'app web</h2>
+<p>Facultatif : l'app dans un navigateur, pour un ordinateur ou un iPhone. Caddy la sert dès que ses fichiers sont là :</p>
+<pre><code>curl -fsSL https://github.com/Airanis/web/archive/refs/heads/main.tar.gz \
+  | tar xz --strip-components=1 -C web
+cp config/web.json web/config.json</code></pre>
+<p>Ouvrez <code>https://ai.votre-domaine.fr</code>. Relancez ces commandes pour la mettre à jour.</p>
+
+<h2 id="existing">5. Vous avez déjà Authelia ou un proxy</h2>
+<p>N'utilisez pas <code>compose.auth.yml</code> : complétez ce que vous avez. Dans la configuration d'Authelia (4.39), ajoutez ce bloc au vôtre ; retirez <code>airanis-web</code> si vous n'utilisez pas l'app web :</p>
+<details><summary>identity_providers</summary><pre><code>identity_providers:
+  oidc:
+    # hmac_secret and jwks: yours
+    lifespans:
+      custom:
+        airanis:
+          refresh_token: '30 days'      # an app not opened for so long asks to sign in again
+    authorization_policies:
+      airanis:
+        default_policy: 'one_factor'    # a password; 'two_factor' to ask everyone for a code
+        rules:
+          - policy: 'two_factor'        # the gateway refuses an administrator without it
+            subject: 'group:admins'
+    claims_policies:
+      airanis:
+        id_token: ['groups', 'preferred_username', 'name', 'email']
+    cors:
+      endpoints: ['token']
+      allowed_origins_from_client_redirect_uris: true
+    clients:
+      - client_id: 'airanis-android'
+        client_name: 'Airanis'
+        public: true
+        authorization_policy: 'airanis'
+        claims_policy: 'airanis'
+        lifespan: 'airanis'
+        require_pkce: true
+        pkce_challenge_method: 'S256'
+        redirect_uris: ['org.airanis.app://oauth2redirect']
+        scopes: ['openid', 'profile', 'email', 'groups', 'offline_access']
+        response_types: ['code']
+        grant_types: ['authorization_code', 'refresh_token']
+        token_endpoint_auth_method: 'none'
+      - client_id: 'airanis-web'
+        client_name: 'Airanis Web'
+        public: true
+        authorization_policy: 'airanis'
+        claims_policy: 'airanis'
+        lifespan: 'airanis'
+        require_pkce: true
+        pkce_challenge_method: 'S256'
+        redirect_uris: ['https://ai.example.org/']
+        scopes: ['openid', 'profile', 'email', 'groups', 'offline_access']
+        response_types: ['code']
+        grant_types: ['authorization_code', 'refresh_token']
+        token_endpoint_auth_method: 'none'</code></pre></details>
+<p>Un groupe <code>admins</code> et, au besoin, <code>kids</code> ; ou les noms de vos groupes dans <code>[profiles]</code> de <code>config/gateway.toml</code>. Puis dans votre Caddyfile :</p>
+<pre><code>ai.example.org {
+	reverse_proxy 127.0.0.1:8780 {
+		transport http {
+			read_timeout 7200s
+		}
+	}
+}</code></pre>
+<p>Pour servir aussi l'app web, reprenez plutôt le bloc <code>ai.example.org</code> du <code>config/Caddyfile</code> ci-dessus.</p>
+<p>Avec nginx, dans le <code>server</code> de cette adresse :</p>
+<pre><code>location / {
+    proxy_pass http://127.0.0.1:8780;
+    proxy_set_header Host $host;
+    proxy_buffering off;            # sinon la réponse arrive d'un bloc
+    proxy_read_timeout 7200s;
+    client_max_body_size 64m;
+}</code></pre>
+<ul>
+  <li><strong>Ne mettez pas</strong> <code>forward_auth</code> ni autre connexion devant la gateway : l'app présente son propre jeton, et la gateway le vérifie.</li>
+  <li>Laissez passer l'en-tête <code>Authorization</code>, et de longues réponses : un modèle local peut mettre plusieurs minutes.</li>
+  <li>Avec Keycloak, authentik ou un autre fournisseur OpenID Connect : un client public avec PKCE et les mêmes adresses de retour, le groupe dans le jeton d'identité, et <code>jwks_url</code> dans <code>[oidc]</code> de <code>config/gateway.toml</code> (par défaut, l'adresse d'Authelia). Non essayé ici : dites-nous.</li>
+</ul>
+
+<h2 id="people">6. Ajouter ou retirer quelqu'un</h2>
+<ul>
+  <li><strong>Ajouter</strong> : un bloc de plus dans <code>config/authelia/users.yml</code>. Authelia le voit tout de suite. Ajoutez la personne à la famille dans <code>config/store.toml</code>, puis <code>docker compose restart store</code>.</li>
+  <li><strong>Un enfant</strong> : <code>groups: ['kids']</code>.</li>
+  <li><strong>Changer un mot de passe</strong> : une nouvelle empreinte à la place de l'ancienne.</li>
+  <li><strong>Retirer</strong> : <code>disabled: true</code> dans son bloc empêche toute nouvelle connexion, mais <strong>une app déjà connectée le reste</strong>. Pour la couper aussi : <code>openssl rand -hex 32 &gt; secrets/authelia/hmac</code>, puis <code>docker compose restart authelia</code>. Tout le monde devra se reconnecter, et l'accès retiré cesse dans l'heure.</li>
+</ul>
+<p>Sauvegardez aussi <code>config</code>, <code>secrets</code> et <code>data/authelia</code> : sans <code>secrets/authelia/storage</code>, les seconds facteurs sont à refaire.</p>
+
+<h2 id="wrong">7. Si ça ne marche pas</h2>
+<ul>
+  <li><strong>Pas de certificat</strong> : <code>docker compose logs caddy</code>. Les deux adresses doivent mener à votre box, et les ports 80 et 443 à la machine.</li>
+  <li><strong>Authelia ne démarre pas</strong> : <code>docker compose logs authelia</code> nomme la ligne à corriger. « permission denied » : les dossiers <code>secrets</code> et <code>data/authelia</code> doivent appartenir au compte noté dans <code>.env</code>.</li>
+  <li><strong>« redirect_uri »</strong> : l'adresse de retour du client n'est pas exactement celle de l'app ; pour l'app web, avec le <code>/</code> final.</li>
+  <li><strong>L'app demande la double authentification</strong> : le compte est administrateur et n'a pas de second facteur (étape 3).</li>
+  <li><strong>« Jeton invalide »</strong> : <code>issuer</code> dans <code>config/gateway.toml</code> doit être exactement l'adresse d'Authelia, sans <code>/</code> final, et <code>audiences</code> contenir le client.</li>
+  <li><strong>Un code toujours refusé</strong> : l'heure de la machine ou du téléphone est fausse.</li>
+  <li><strong>Bloqué après plusieurs essais</strong> : c'est voulu, dix minutes.</li>
+</ul>
+<p>Suite : <a href="installer-serveur.html#phone">connecter les téléphones</a>.</p>
+</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>&copy; 2026 Vincent.</span>
+    <nav aria-label="Mentions">
+      <a href="../legal.html#fr">Mentions légales</a>
+      <a href="../legal.html#avertissement">Avertissement</a>
+      <a href="../legal.html#app-confidentialite">Confidentialité de l'application</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>

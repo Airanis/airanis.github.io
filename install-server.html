@@ -82,6 +82,7 @@ services:
       - AIRANIS_GATEWAY_HOST=127.0.0.1
     volumes:
       - ./config/gateway.toml:/app/gateway.toml:ro
+      - ./data/gateway:/app/data                 # the counts of the limits, those set from the apps
   harness:
     image: ghcr.io/airanis/harness:0.2
     restart: unless-stopped
@@ -120,7 +121,7 @@ user_id_prefix = "authelia:"
 
 [oidc]
 issuer = "https://auth.example.org"
-audiences = ["airanis-android"]
+audiences = ["airanis-android", "airanis-web"]
 
 [profiles]
 admin_groups = ["admins"]
@@ -145,6 +146,10 @@ prefix = "/api/memory"
 upstream = "http://127.0.0.1:8750"
 allow = ["^/memories/[^/]+(/.*)?$"]
 scope_memories = true
+
+[limits]
+state = "data/limits.sqlite3"
+timezone = ""                             # e.g. "Europe/Paris", for midnight
 
 [app]
 generic = true
@@ -185,46 +190,12 @@ label = "Groceries"
 groups = ["family"]</code></pre></details>
 
 <h2 id="door">5. Sign-in and HTTPS</h2>
-<p>Install Authelia by following <a href="https://www.authelia.com/integration/deployment/docker/">its documentation</a>, create a user per person and a group <code>admins</code> (and <code>kids</code> for the children), then declare the app:</p>
-<pre><code>identity_providers:
-  oidc:
-    # hmac_secret and jwks: see Authelia's documentation
-    authorization_policies:
-      airanis:
-        default_policy: 'one_factor'      # a password; 'two_factor' to ask everyone for a code
-        rules:
-          - policy: 'two_factor'
-            subject: 'group:admins'
-    claims_policies:
-      airanis:
-        id_token: ['groups', 'preferred_username', 'name', 'email']
-    clients:
-      - client_id: 'airanis-android'
-        client_name: 'Airanis'
-        public: true
-        authorization_policy: 'airanis'
-        claims_policy: 'airanis'
-        require_pkce: true
-        pkce_challenge_method: 'S256'
-        redirect_uris: ['org.airanis.app://oauth2redirect']
-        scopes: ['openid', 'profile', 'email', 'groups', 'offline_access']
-        response_types: ['code']
-        grant_types: ['authorization_code', 'refresh_token']
-        token_endpoint_auth_method: 'none'</code></pre>
-<p>An administrator must sign in with a second factor, or the gateway refuses them.</p>
-<p>In front, a reverse proxy gives HTTPS, which the app requires. With <a href="https://caddyserver.com/">Caddy</a>, the certificates are automatic:</p>
-<pre><code>ai.example.org {
-    reverse_proxy 127.0.0.1:8780 {
-        transport http {
-            read_timeout 7200s
-        }
-    }
-}
-
-auth.example.org {
-    reverse_proxy 127.0.0.1:9091
-}</code></pre>
-<p>Only the ports 80 and 443 of the proxy are to be opened. If you never use Airanis away from home, or only through a VPN, open nothing to the internet.</p>
+<p>You need a sign-in server, where each person has an account, and a proxy that gives HTTPS, which the app requires. <strong><a href="install-authelia.html">Authelia and Caddy, step by step</a></strong>:</p>
+<ul>
+  <li><a href="install-authelia.html#new">you have nothing yet</a>: two more services in the same Compose, already set for Airanis;</li>
+  <li><a href="install-authelia.html#existing">you already have Authelia, Caddy or nginx</a>: the blocks to add.</li>
+</ul>
+<p>Only ports 80 and 443 of the proxy are to be opened. If you never use Airanis away from home, or only through a VPN, open nothing to the internet.</p>
 
 <h2 id="start">6. Start</h2>
 <pre><code>docker compose up -d

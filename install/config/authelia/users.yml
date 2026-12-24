@@ -1,0 +1,14 @@
+# One block for each person. The password is never written here, only its print:
+#   docker run --rm -it authelia/authelia:4.39 authelia crypto hash generate argon2
+# Groups: admins (a second factor is asked), kids (the child profile), or none.
+users:
+  alice:
+    displayname: 'Alice'
+    password: 'PASTE-THE-HASH-HERE'
+    email: 'alice@example.org'
+    groups: ['admins']
+  bob:
+    displayname: 'Bob'
+    password: 'PASTE-THE-HASH-HERE'
+    email: 'bob@example.org'
+    groups: []

@@ -1,0 +1,26 @@
+# The door of the house, for who has none yet: Caddy (HTTPS, certificates by themselves) and Authelia (accounts).
+# Added to compose.yml by COMPOSE_FILE in .env. Guide: https://airanis.org/install-authelia.html
+services:
+  caddy:
+    image: caddy:2
+    restart: unless-stopped
+    network_mode: host
+    volumes:
+      - ./config/Caddyfile:/etc/caddy/Caddyfile:ro
+      - ./web:/srv/web:ro
+      - ./data/caddy:/data                       # the certificates: keep it
+  authelia:
+    image: authelia/authelia:4.39
+    restart: unless-stopped
+    network_mode: host
+    user: "${AIRANIS_UID:-1000}:${AIRANIS_GID:-1000}"
+    environment:
+      - X_AUTHELIA_CONFIG_FILTERS=template       # reads the signing key from its file
+      - AUTHELIA_SESSION_SECRET_FILE=/secrets/session
+      - AUTHELIA_STORAGE_ENCRYPTION_KEY_FILE=/secrets/storage
+      - AUTHELIA_IDENTITY_VALIDATION_RESET_PASSWORD_JWT_SECRET_FILE=/secrets/reset
+      - AUTHELIA_IDENTITY_PROVIDERS_OIDC_HMAC_SECRET_FILE=/secrets/hmac
+    volumes:
+      - ./config/authelia:/config:ro
+      - ./secrets/authelia:/secrets:ro
+      - ./data/authelia:/data
