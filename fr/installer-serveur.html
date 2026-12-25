@@ -61,6 +61,9 @@ done</code></pre>
 <p>Puis les deux secrets que les services partagent. Ils sont créés sur votre machine et y restent :</p>
 <pre><code>(umask 077; printf 'AIRANIS_TOKEN=%s\nAIRANIS_STORE_TOKEN=%s\n' \
   "$(openssl rand -hex 32)" "$(openssl rand -hex 32)" &gt; .env)</code></pre>
+<p>Et les dossiers des données. Les services tournent sans droits d'administrateur, sous l'utilisateur 10001 ; ces dossiers doivent donc lui appartenir :</p>
+<pre><code>mkdir -p data/gateway data/harness data/store data/memory/chroma data/memory/files
+sudo chown -R 10001:10001 data</code></pre>
 
 <h2 id="config">4. Les réglages</h2>
 <p>Remplacez les adresses et les noms dans ces fichiers :</p>
@@ -235,6 +238,7 @@ profiles = ["user", "child"]</code></pre>
 <pre><code>docker compose pull
 docker compose up -d</code></pre>
 <p>Vous venez de la 0.1 ? Remplacez <code>:0.1</code> par <code>:0.2</code> dans <code>compose.yml</code> pour les quatre services à la fois, puis lancez ces deux commandes ; vos données restent. Faites d'abord une copie du dossier <code>data</code>.</p>
+<p>Vous venez de la 0.2 ou d'avant ? Les services tournaient en root. Une seule fois, avant de lancer la nouvelle version : <code>docker compose stop</code>, puis <code>sudo chown -R 10001:10001 data</code>.</p>
 <p>Vous recevez ainsi les corrections de la version 0.2. Pour passer à une version suivante, ou revenir à une version précise comme <code>0.2.0</code>, changez le numéro après <code>ghcr.io/airanis/…:</code> dans <code>compose.yml</code>. GitHub fabrique et teste ces images au grand jour, à partir du code public.</p>
 <p>Pour voir les nouvelles versions dans les Paramètres des applications (administrateurs seulement), ajoutez <code>[updates]</code> puis <code>check_releases = true</code> à <code>config/gateway.toml</code>. C'est désactivé par défaut : une fois activé, votre serveur interroge GitHub une fois par semaine, et GitHub voit son adresse.</p>
 <p>Le README de chaque service décrit tous ses réglages (en anglais) : <a href="https://github.com/Airanis/gateway">gateway</a>, <a href="https://github.com/Airanis/harness">harness</a>, <a href="https://github.com/Airanis/store">store</a>, <a href="https://github.com/Airanis/memory">memory</a>. Un problème ? Ouvrez un ticket sur le dépôt du service, ou <a href="https://github.com/Airanis/harness/issues">sur harness</a> en cas de doute ; une correction est bienvenue en pull request. Les deux sont publics : retirez-en vos secrets et vos adresses.</p>
