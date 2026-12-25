@@ -51,9 +51,6 @@ identity_providers:
     claims_policies:
       airanis:
         id_token: ['groups', 'preferred_username', 'name', 'email']
-    cors:
-      endpoints: ['token']
-      allowed_origins_from_client_redirect_uris: true
     clients:
       - client_id: 'airanis-android'
         client_name: 'Airanis'

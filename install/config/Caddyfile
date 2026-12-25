@@ -13,7 +13,7 @@ ai.example.org {
 	handle {
 		root * /srv/web
 		header {
-			Content-Security-Policy "default-src 'self'; connect-src 'self' https://auth.example.org; img-src 'self' blob: data: https:; media-src 'self' blob: data:; style-src 'self'; script-src 'self'; frame-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"
+			Content-Security-Policy "default-src 'self'; connect-src 'self'; img-src 'self' blob: data: https:; media-src 'self' blob: data:; style-src 'self'; script-src 'self'; frame-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"
 			X-Content-Type-Options nosniff
 			Referrer-Policy no-referrer
 			Cache-Control no-cache

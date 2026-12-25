@@ -6,6 +6,9 @@ user_id_prefix = "authelia:"
 issuer = "https://auth.example.org"
 audiences = ["airanis-android", "airanis-web"]
 
+[web_session]                             # the web app; without it, take these two lines out
+url = "https://ai.example.org/"           # its address, with the final /
+
 [profiles]
 admin_groups = ["admins"]
 child_groups = ["kids"]

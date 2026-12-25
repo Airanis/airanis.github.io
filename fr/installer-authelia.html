@@ -119,7 +119,7 @@ ai.example.org {
 	handle {
 		root * /srv/web
 		header {
-			Content-Security-Policy "default-src 'self'; connect-src 'self' https://auth.example.org; img-src 'self' blob: data: https:; media-src 'self' blob: data:; style-src 'self'; script-src 'self'; frame-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"
+			Content-Security-Policy "default-src 'self'; connect-src 'self'; img-src 'self' blob: data: https:; media-src 'self' blob: data:; style-src 'self'; script-src 'self'; frame-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"
 			X-Content-Type-Options nosniff
 			Referrer-Policy no-referrer
 			Cache-Control no-cache
@@ -184,9 +184,6 @@ identity_providers:
     claims_policies:
       airanis:
         id_token: ['groups', 'preferred_username', 'name', 'email']
-    cors:
-      endpoints: ['token']
-      allowed_origins_from_client_redirect_uris: true
     clients:
       - client_id: 'airanis-android'
         client_name: 'Airanis'
@@ -231,10 +228,10 @@ curl https://ai.votre-domaine.fr/app/sign-in</code></pre>
 
 <h2 id="web">4. L'app web</h2>
 <p>Facultatif : l'app dans un navigateur, pour un ordinateur ou un iPhone. Caddy la sert dès que ses fichiers sont là :</p>
-<pre><code>curl -fsSL https://github.com/Airanis/web/archive/b8fdd2b122ae58ddc57659353ab64166ee8907c9.tar.gz \
+<pre><code>curl -fsSL https://github.com/Airanis/web/archive/e09eb364f23be07c59b0a6ac912b93216f7ad85f.tar.gz \
   | tar xz --strip-components=1 -C web
 cp config/web.json web/config.json</code></pre>
-<p>Ouvrez <code>https://ai.votre-domaine.fr</code>. C'est la version qui va avec la 0.2 des services ; la suivante sera donnée ici en même temps qu'eux.</p>
+<p>Ouvrez <code>https://ai.votre-domaine.fr</code>. C'est la version qui va avec la 0.3 des services ; elle demande <code>[web_session]</code> dans <code>config/gateway.toml</code>. Pour la mettre à jour, relancez ces commandes. Si vous venez de la 0.2, reprenez aussi <code>config/web.json</code> et <code>config/Caddyfile</code>, avec vos adresses, puis <code>docker compose restart caddy gateway</code>.</p>
 
 <h2 id="existing">5. Vous avez déjà Authelia ou un proxy</h2>
 <p>N'utilisez pas <code>compose.auth.yml</code> : complétez ce que vous avez. Dans la configuration d'Authelia (4.39), ajoutez ce bloc au vôtre ; retirez <code>airanis-web</code> si vous n'utilisez pas l'app web :</p>
@@ -254,9 +251,6 @@ cp config/web.json web/config.json</code></pre>
     claims_policies:
       airanis:
         id_token: ['groups', 'preferred_username', 'name', 'email']
-    cors:
-      endpoints: ['token']
-      allowed_origins_from_client_redirect_uris: true
     clients:
       - client_id: 'airanis-android'
         client_name: 'Airanis'
@@ -302,8 +296,8 @@ cp config/web.json web/config.json</code></pre>
     client_max_body_size 64m;
 }</code></pre>
 <ul>
-  <li><strong>Ne mettez pas</strong> <code>forward_auth</code> ni autre connexion devant la gateway : l'app présente son propre jeton, et la gateway le vérifie.</li>
-  <li>Laissez passer l'en-tête <code>Authorization</code>, et de longues réponses : un modèle local peut mettre plusieurs minutes.</li>
+  <li><strong>Ne mettez pas</strong> <code>forward_auth</code> ni autre connexion devant la gateway : les apps présentent leur propre jeton ou session, et la gateway les vérifie.</li>
+  <li>Laissez passer l'en-tête <code>Authorization</code> et les cookies, et de longues réponses : un modèle local peut mettre plusieurs minutes.</li>
   <li>Avec Keycloak, authentik ou un autre fournisseur OpenID Connect : un client public avec PKCE et les mêmes adresses de retour, le groupe dans le jeton d'identité, et <code>jwks_url</code> dans <code>[oidc]</code> de <code>config/gateway.toml</code> (par défaut, l'adresse d'Authelia). Non essayé ici : dites-nous.</li>
 </ul>
 
@@ -312,7 +306,7 @@ cp config/web.json web/config.json</code></pre>
   <li><strong>Ajouter</strong> : un bloc de plus dans <code>config/authelia/users.yml</code>. Authelia le voit tout de suite. Ajoutez la personne à la famille dans <code>config/store.toml</code>, puis <code>docker compose restart store</code>.</li>
   <li><strong>Un enfant</strong> : <code>groups: ['kids']</code>.</li>
   <li><strong>Changer un mot de passe</strong> : une nouvelle empreinte à la place de l'ancienne.</li>
-  <li><strong>Retirer</strong> : <code>disabled: true</code> dans son bloc empêche toute nouvelle connexion, mais <strong>une app déjà connectée le reste</strong>. Pour la couper aussi : <code>openssl rand -hex 32 &gt; secrets/authelia/hmac</code>, puis <code>docker compose restart authelia</code>. Tout le monde devra se reconnecter, et l'accès retiré cesse dans l'heure.</li>
+  <li><strong>Retirer</strong> : <code>disabled: true</code> dans son bloc empêche toute nouvelle connexion, mais <strong>une app déjà connectée le reste</strong>. Pour la couper aussi, dans l'app : <strong>Paramètres › Personnes</strong>, la personne, <strong>Couper l'accès</strong>. C'est immédiat, sur tous ses appareils. Ou, pour toutes les sessions à la fois : <code>openssl rand -hex 32 &gt; secrets/authelia/hmac</code>, puis <code>docker compose restart authelia</code>. Tout le monde devra se reconnecter, et l'accès retiré cesse dans l'heure.</li>
 </ul>
 <p>Sauvegardez aussi <code>config</code>, <code>secrets</code> et <code>data/authelia</code> : sans <code>secrets/authelia/storage</code>, les seconds facteurs sont à refaire.</p>
 <p>Pour mettre à jour Caddy et Authelia, téléchargez à nouveau <code>compose.auth.yml</code> (étape 2), puis <code>docker compose pull</code> et <code>docker compose up -d</code>. Leurs versions exactes y sont écrites, avec leurs empreintes : <code>pull</code> seul ne les change pas.</p>

@@ -78,7 +78,7 @@ sudo chown -R 10001:10001 data/gateway data/harness data/store data/memory</code
 name: airanis
 services:
   gateway:
-    image: ghcr.io/airanis/gateway:0.2
+    image: ghcr.io/airanis/gateway:0.3
     restart: unless-stopped
     network_mode: host
     env_file: .env
@@ -88,7 +88,7 @@ services:
       - ./config/gateway.toml:/app/gateway.toml:ro
       - ./data/gateway:/app/data                 # the counts of the limits, those set from the apps
   harness:
-    image: ghcr.io/airanis/harness:0.2
+    image: ghcr.io/airanis/harness:0.3
     restart: unless-stopped
     network_mode: host
     env_file: .env
@@ -98,7 +98,7 @@ services:
       - ./config/harness.toml:/app/harness.toml:ro
       - ./data/harness:/app/data
   store:
-    image: ghcr.io/airanis/store:0.2
+    image: ghcr.io/airanis/store:0.3
     restart: unless-stopped
     network_mode: host
     env_file: .env
@@ -108,7 +108,7 @@ services:
       - ./config/store.toml:/app/store.toml:ro
       - ./data/store:/app/data
   memory:
-    image: ghcr.io/airanis/memory:0.2
+    image: ghcr.io/airanis/memory:0.3
     restart: unless-stopped
     network_mode: host
     environment:
@@ -127,6 +127,9 @@ user_id_prefix = "authelia:"
 [oidc]
 issuer = "https://auth.example.org"
 audiences = ["airanis-android", "airanis-web"]
+
+[web_session]                             # the web app; without it, take these two lines out
+url = "https://ai.example.org/"           # its address, with the final /
 
 [profiles]
 admin_groups = ["admins"]
@@ -222,7 +225,7 @@ curl https://ai.example.org/app/sign-in</code></pre>
 <pre><code>docker run -d --name airanis-mcp --restart unless-stopped \
   -e AIRANIS_SERVERS=weather,encyclopedia \
   -e WEATHER_MCP_HOST=0.0.0.0 -e ENCYCLOPEDIA_MCP_HOST=0.0.0.0 \
-  -p 127.0.0.1:8412:8412 -p 127.0.0.1:8414:8414 ghcr.io/airanis/mcp:0.2</code></pre>
+  -p 127.0.0.1:8412:8412 -p 127.0.0.1:8414:8414 ghcr.io/airanis/mcp:0.3</code></pre>
 <p>Then at the end of <code>config/harness.toml</code>, followed by <code>docker compose restart harness</code>:</p>
 <pre><code>[mcp.weather]
 url = "http://127.0.0.1:8412/sse"
@@ -241,13 +244,13 @@ profiles = ["user", "child"]</code></pre>
 </ul>
 <pre><code>docker compose pull
 docker compose up -d</code></pre>
-<p>Coming from 0.1? Replace <code>:0.1</code> with <code>:0.2</code> in <code>compose.yml</code>, for the four services at once, then run these two commands; your data stays. Copy the <code>data</code> folder first.</p>
-<p>Coming from 0.2 or before? The services ran as root and the memory had no secret. Once, before starting the new version:</p>
+<p>Coming from 0.2 or before? The services ran as root and the memory had no secret. Copy the <code>data</code> folder first; your data stays. Once, before starting the new version:</p>
 <pre><code>docker compose stop
 sudo chown -R 10001:10001 data/gateway data/harness data/store data/memory
 grep -q AIRANIS_MEMORY_TOKEN .env || echo "AIRANIS_MEMORY_TOKEN=$(openssl rand -hex 32)" &gt;&gt; .env</code></pre>
-<p>Then add the lines with <code>AIRANIS_MEMORY_TOKEN</code> shown in step 4 to your <code>compose.yml</code>, <code>config/gateway.toml</code> and <code>config/harness.toml</code>.</p>
-<p>That brings the fixes of version 0.2. To move to a later version, or back to an exact one such as <code>0.2.0</code>, change the number after <code>ghcr.io/airanis/…:</code> in <code>compose.yml</code>. The images are built and tested in the open by GitHub, from the public code.</p>
+<p>Then add the lines with <code>AIRANIS_MEMORY_TOKEN</code> shown in step 4 to your <code>compose.yml</code>, <code>config/gateway.toml</code> and <code>config/harness.toml</code>, and replace <code>:0.2</code> with <code>:0.3</code> in <code>compose.yml</code>, for the four services at once.</p>
+<p>If you have the web app: it no longer keeps any token, the gateway signs people in. Add <code>[web_session]</code> (step 4) to <code>config/gateway.toml</code>, then <a href="install-authelia.html#web">take its new files</a>. Everyone signs in once more there.</p>
+<p>That brings the fixes of version 0.3. To move to a later version, or back to an exact one such as <code>0.3.0</code>, change the number after <code>ghcr.io/airanis/…:</code> in <code>compose.yml</code>. The images are built and tested in the open by GitHub, from the public code.</p>
 <p>To see new versions in the apps' Settings (administrators only), add <code>[updates]</code> and <code>check_releases = true</code> to <code>config/gateway.toml</code>. It is off by default: once on, your server asks GitHub once a week, and GitHub sees its address.</p>
 <p>Each service's README describes all its settings: <a href="https://github.com/Airanis/gateway">gateway</a>, <a href="https://github.com/Airanis/harness">harness</a>, <a href="https://github.com/Airanis/store">store</a>, <a href="https://github.com/Airanis/memory">memory</a>. A problem? Open an issue on the repository of the service, or <a href="https://github.com/Airanis/harness/issues">on harness</a> if you are not sure; a fix is welcome as a pull request. Both are public: leave out your secrets and addresses.</p>
 </div>

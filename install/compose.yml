@@ -3,7 +3,7 @@
 name: airanis
 services:
   gateway:
-    image: ghcr.io/airanis/gateway:0.2
+    image: ghcr.io/airanis/gateway:0.3
     restart: unless-stopped
     network_mode: host
     env_file: .env
@@ -13,7 +13,7 @@ services:
       - ./config/gateway.toml:/app/gateway.toml:ro
       - ./data/gateway:/app/data                 # the counts of the limits, those set from the apps
   harness:
-    image: ghcr.io/airanis/harness:0.2
+    image: ghcr.io/airanis/harness:0.3
     restart: unless-stopped
     network_mode: host
     env_file: .env
@@ -23,7 +23,7 @@ services:
       - ./config/harness.toml:/app/harness.toml:ro
       - ./data/harness:/app/data
   store:
-    image: ghcr.io/airanis/store:0.2
+    image: ghcr.io/airanis/store:0.3
     restart: unless-stopped
     network_mode: host
     env_file: .env
@@ -33,7 +33,7 @@ services:
       - ./config/store.toml:/app/store.toml:ro
       - ./data/store:/app/data
   memory:
-    image: ghcr.io/airanis/memory:0.2
+    image: ghcr.io/airanis/memory:0.3
     restart: unless-stopped
     network_mode: host
     environment:
