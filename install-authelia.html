@@ -62,10 +62,10 @@ sed -i 's/example\.org/your-domain.com/g' config/Caddyfile config/web.json \
  printf 'COMPOSE_FILE=compose.yml:compose.auth.yml\nAIRANIS_UID=%s\nAIRANIS_GID=%s\n' \
    "$(id -u)" "$(id -g)" &gt;&gt; .env)</code></pre>
 <p>Then the accounts. This command asks for a password and shows its hash, which starts with <code>$argon2id$</code>:</p>
-<pre><code>docker run --rm -it authelia/authelia:4.39 authelia crypto hash generate argon2</code></pre>
+<pre><code>docker run --rm -it authelia/authelia:4.39.28 authelia crypto hash generate argon2</code></pre>
 <p>In <code>config/authelia/users.yml</code>, put your names and paste each hash between the quotes. The name of an account (<code>alice</code>) is the one in <code>config/store.toml</code>, written there <code>authelia:alice</code>.</p>
 <details><summary>config/authelia/users.yml</summary><pre><code># One block for each person. The password is never written here, only its print:
-#   docker run --rm -it authelia/authelia:4.39 authelia crypto hash generate argon2
+#   docker run --rm -it authelia/authelia:4.39.28 authelia crypto hash generate argon2
 # Groups: admins (a second factor is asked), kids (the child profile), or none.
 users:
   alice:
@@ -82,7 +82,7 @@ users:
 # Added to compose.yml by COMPOSE_FILE in .env. Guide: https://airanis.org/install-authelia.html
 services:
   caddy:
-    image: caddy:2
+    image: caddy:2.11.9@sha256:ba5419d52b77fc3e52d78418342ed27f009d9d36dbae790d12a5dfbbde1b4ab7
     restart: unless-stopped
     network_mode: host
     volumes:
@@ -90,7 +90,7 @@ services:
       - ./web:/srv/web:ro
       - ./data/caddy:/data                       # the certificates: keep it
   authelia:
-    image: authelia/authelia:4.39
+    image: authelia/authelia:4.39.28@sha256:bd97cff4fcbf715b5ff1f9ae286afbe6033afce385302520b0368122d43a6f54
     restart: unless-stopped
     network_mode: host
     user: "${AIRANIS_UID:-1000}:${AIRANIS_GID:-1000}"
@@ -231,10 +231,10 @@ curl https://ai.your-domain.com/app/sign-in</code></pre>
 
 <h2 id="web">4. The web app</h2>
 <p>Optional: the app in a browser, for a computer or an iPhone. Caddy serves it as soon as its files are there:</p>
-<pre><code>curl -fsSL https://github.com/Airanis/web/archive/refs/heads/main.tar.gz \
+<pre><code>curl -fsSL https://github.com/Airanis/web/archive/b8fdd2b122ae58ddc57659353ab64166ee8907c9.tar.gz \
   | tar xz --strip-components=1 -C web
 cp config/web.json web/config.json</code></pre>
-<p>Open <code>https://ai.your-domain.com</code>. Run these commands again to update it.</p>
+<p>Open <code>https://ai.your-domain.com</code>. This is the version that goes with version 0.2 of the services; the next one will be given here with them.</p>
 
 <h2 id="existing">5. You already have Authelia or a proxy</h2>
 <p>Do not use <code>compose.auth.yml</code>: complete what you have. In Authelia's configuration (4.39), add this block to yours; take <code>airanis-web</code> out if you do not use the web app:</p>
@@ -315,6 +315,7 @@ cp config/web.json web/config.json</code></pre>
   <li><strong>Remove</strong>: <code>disabled: true</code> in their block prevents any new sign-in, but <strong>an app already signed in stays so</strong>. To cut it off too: <code>openssl rand -hex 32 &gt; secrets/authelia/hmac</code>, then <code>docker compose restart authelia</code>. Everyone must sign in again, and the removed access ends within the hour.</li>
 </ul>
 <p>Back up <code>config</code>, <code>secrets</code> and <code>data/authelia</code> too: without <code>secrets/authelia/storage</code>, the second factors must be registered again.</p>
+<p>To update Caddy and Authelia, download <code>compose.auth.yml</code> again (step 2), then <code>docker compose pull</code> and <code>docker compose up -d</code>. Their exact versions are written in it, with their digests: <code>pull</code> alone does not change them.</p>
 
 <h2 id="wrong">7. If it does not work</h2>
 <ul>

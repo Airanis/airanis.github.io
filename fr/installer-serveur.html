@@ -58,12 +58,13 @@ ollama pull bge-m3        # la recherche en mémoire</code></pre>
 for f in compose.yml config/gateway.toml config/harness.toml config/store.toml; do
   curl -fsSL --create-dirs -o $f https://airanis.org/install/$f
 done</code></pre>
-<p>Puis les deux secrets que les services partagent. Ils sont créés sur votre machine et y restent :</p>
-<pre><code>(umask 077; printf 'AIRANIS_TOKEN=%s\nAIRANIS_STORE_TOKEN=%s\n' \
-  "$(openssl rand -hex 32)" "$(openssl rand -hex 32)" &gt; .env)</code></pre>
+<p>Puis les trois secrets que les services partagent. Ils sont créés sur votre machine et y restent :</p>
+<pre><code>(umask 077; for t in AIRANIS_TOKEN AIRANIS_STORE_TOKEN AIRANIS_MEMORY_TOKEN; do
+  echo "$t=$(openssl rand -hex 32)"
+done &gt; .env)</code></pre>
 <p>Et les dossiers des données. Les services tournent sans droits d'administrateur, sous l'utilisateur 10001 ; ces dossiers doivent donc lui appartenir :</p>
 <pre><code>mkdir -p data/gateway data/harness data/store data/memory/chroma data/memory/files
-sudo chown -R 10001:10001 data</code></pre>
+sudo chown -R 10001:10001 data/gateway data/harness data/store data/memory</code></pre>
 
 <h2 id="config">4. Les réglages</h2>
 <p>Remplacez les adresses et les noms dans ces fichiers :</p>
@@ -112,6 +113,7 @@ services:
     network_mode: host
     environment:
       - BIND_HOST=127.0.0.1
+      - AIRANIS_MEMORY_TOKEN=${AIRANIS_MEMORY_TOKEN:?missing in .env}
       - OLLAMA_URL=http://127.0.0.1:11434
       - EMBED_MODEL=bge-m3
       - FILTER_MODEL=qwen3:8b
@@ -147,6 +149,7 @@ profiles = ["admin", "user", "child"]
 [routes.memory]
 prefix = "/api/memory"
 upstream = "http://127.0.0.1:8750"
+token_env = "AIRANIS_MEMORY_TOKEN"
 allow = ["^/memories/[^/]+(/.*)?$"]
 scope_memories = true
 
@@ -166,6 +169,7 @@ options = { num_ctx = 16384 }
 
 [memory]
 url = "http://127.0.0.1:8750"
+token_env = "AIRANIS_MEMORY_TOKEN"
 consider = true
 
 [store]
@@ -231,14 +235,18 @@ profiles = ["user", "child"]</code></pre>
 <h2 id="care">9. Mises à jour, sauvegardes, sécurité</h2>
 <ul>
   <li><strong>Sauvegardez</strong> les dossiers <code>data</code> et <code>config</code> et le fichier <code>.env</code>, services arrêtés (<code>docker compose stop</code>).</li>
-  <li><strong>N'exposez jamais</strong> les ports 8750, 8760, 8770, 8780 et 11434 : ils n'écoutent que sur la machine, et la mémoire n'a pas de mot de passe à elle.</li>
+  <li><strong>N'exposez jamais</strong> les ports 8750, 8760, 8770, 8780 et 11434 : ils n'écoutent que sur la machine, et cela doit rester ainsi.</li>
   <li><strong>Enfants</strong> : le groupe <code>kids</code> reçoit le profil enfant, refusé si le modèle principal est une API tierce.</li>
   <li><strong>Mettre à jour</strong> (après une sauvegarde) :</li>
 </ul>
 <pre><code>docker compose pull
 docker compose up -d</code></pre>
 <p>Vous venez de la 0.1 ? Remplacez <code>:0.1</code> par <code>:0.2</code> dans <code>compose.yml</code> pour les quatre services à la fois, puis lancez ces deux commandes ; vos données restent. Faites d'abord une copie du dossier <code>data</code>.</p>
-<p>Vous venez de la 0.2 ou d'avant ? Les services tournaient en root. Une seule fois, avant de lancer la nouvelle version : <code>docker compose stop</code>, puis <code>sudo chown -R 10001:10001 data</code>.</p>
+<p>Vous venez de la 0.2 ou d'avant ? Les services tournaient en root et la mémoire n'avait pas de secret. Une seule fois, avant de lancer la nouvelle version :</p>
+<pre><code>docker compose stop
+sudo chown -R 10001:10001 data/gateway data/harness data/store data/memory
+grep -q AIRANIS_MEMORY_TOKEN .env || echo "AIRANIS_MEMORY_TOKEN=$(openssl rand -hex 32)" &gt;&gt; .env</code></pre>
+<p>Ajoutez ensuite les lignes contenant <code>AIRANIS_MEMORY_TOKEN</code>, montrées à l'étape 4, dans vos <code>compose.yml</code>, <code>config/gateway.toml</code> et <code>config/harness.toml</code>.</p>
 <p>Vous recevez ainsi les corrections de la version 0.2. Pour passer à une version suivante, ou revenir à une version précise comme <code>0.2.0</code>, changez le numéro après <code>ghcr.io/airanis/…:</code> dans <code>compose.yml</code>. GitHub fabrique et teste ces images au grand jour, à partir du code public.</p>
 <p>Pour voir les nouvelles versions dans les Paramètres des applications (administrateurs seulement), ajoutez <code>[updates]</code> puis <code>check_releases = true</code> à <code>config/gateway.toml</code>. C'est désactivé par défaut : une fois activé, votre serveur interroge GitHub une fois par semaine, et GitHub voit son adresse.</p>
 <p>Le README de chaque service décrit tous ses réglages (en anglais) : <a href="https://github.com/Airanis/gateway">gateway</a>, <a href="https://github.com/Airanis/harness">harness</a>, <a href="https://github.com/Airanis/store">store</a>, <a href="https://github.com/Airanis/memory">memory</a>. Un problème ? Ouvrez un ticket sur le dépôt du service, ou <a href="https://github.com/Airanis/harness/issues">sur harness</a> en cas de doute ; une correction est bienvenue en pull request. Les deux sont publics : retirez-en vos secrets et vos adresses.</p>

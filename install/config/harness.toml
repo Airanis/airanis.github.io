@@ -7,6 +7,7 @@ options = { num_ctx = 16384 }
 
 [memory]
 url = "http://127.0.0.1:8750"
+token_env = "AIRANIS_MEMORY_TOKEN"
 consider = true
 
 [store]

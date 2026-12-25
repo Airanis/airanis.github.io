@@ -27,6 +27,7 @@ profiles = ["admin", "user", "child"]
 [routes.memory]
 prefix = "/api/memory"
 upstream = "http://127.0.0.1:8750"
+token_env = "AIRANIS_MEMORY_TOKEN"
 allow = ["^/memories/[^/]+(/.*)?$"]
 scope_memories = true
 

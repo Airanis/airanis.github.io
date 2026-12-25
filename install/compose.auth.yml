@@ -2,7 +2,7 @@
 # Added to compose.yml by COMPOSE_FILE in .env. Guide: https://airanis.org/install-authelia.html
 services:
   caddy:
-    image: caddy:2
+    image: caddy:2.11.9@sha256:ba5419d52b77fc3e52d78418342ed27f009d9d36dbae790d12a5dfbbde1b4ab7
     restart: unless-stopped
     network_mode: host
     volumes:
@@ -10,7 +10,7 @@ services:
       - ./web:/srv/web:ro
       - ./data/caddy:/data                       # the certificates: keep it
   authelia:
-    image: authelia/authelia:4.39
+    image: authelia/authelia:4.39.28@sha256:bd97cff4fcbf715b5ff1f9ae286afbe6033afce385302520b0368122d43a6f54
     restart: unless-stopped
     network_mode: host
     user: "${AIRANIS_UID:-1000}:${AIRANIS_GID:-1000}"
