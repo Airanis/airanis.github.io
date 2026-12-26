@@ -237,13 +237,23 @@ profiles = ["user", "child"]</code></pre>
 
 <h2 id="care">9. Updates, backups, security</h2>
 <ul>
-  <li><strong>Back up</strong> the <code>data</code> and <code>config</code> folders and <code>.env</code>, services stopped (<code>docker compose stop</code>).</li>
+  <li><strong>Back up</strong> the whole server with <a href="#backup">one command</a>, regularly, elsewhere than on this machine.</li>
   <li><strong>Never expose</strong> the ports 8750, 8760, 8770, 8780 and 11434: they listen on the machine only, and must stay so.</li>
   <li><strong>Children</strong>: the <code>kids</code> group gets the child profile, which is refused if the main model is a third-party API.</li>
   <li><strong>Update</strong> (after a backup):</li>
 </ul>
 <pre><code>docker compose pull
 docker compose up -d</code></pre>
+<h3 id="backup">Back up and restore</h3>
+<p>One command puts the settings, the data and the secrets in one file, encrypted with a password you choose. The services stop while it copies, start again, then the file is read back to check it.</p>
+<pre><code>curl -fsSLO https://airanis.org/install/airanis.sh &amp;&amp; chmod +x airanis.sh
+sudo ./airanis.sh backup /media/usb-disk         # asks for a password
+sudo ./airanis.sh check /media/usb-disk/airanis-server-….tar.gz.gpg
+sudo ./airanis.sh restore /media/usb-disk/airanis-server-….tar.gz.gpg</code></pre>
+<p>Restoring also works on a new machine: Docker, an empty folder, <code>airanis.sh</code> and the file. What the folder held before is kept aside, not deleted. The models are not in the file: <code>ollama pull</code> brings them back. Without the password, the file cannot be opened by anyone: keep it elsewhere than on the server.</p>
+<p>Every night, by itself: put the password in a file only root can read, then add this line with <code>sudo crontab -e</code>. <code>--keep 7</code> deletes the backups of that folder older than the last seven.</p>
+<pre><code>30 4 * * * /home/me/airanis/airanis.sh backup /media/usb-disk --keep 7 --password-file /root/airanis-backup-password</code></pre>
+<p>Each person can also save their own account from the app: <strong>Settings</strong>, <strong>Backup</strong>.</p>
 <p>Coming from 0.2 or before? The services ran as root and the memory had no secret. Copy the <code>data</code> folder first; your data stays. Once, before starting the new version:</p>
 <pre><code>docker compose stop
 sudo chown -R 10001:10001 data/gateway data/harness data/store data/memory

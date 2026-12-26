@@ -237,13 +237,23 @@ profiles = ["user", "child"]</code></pre>
 
 <h2 id="care">9. Mises à jour, sauvegardes, sécurité</h2>
 <ul>
-  <li><strong>Sauvegardez</strong> les dossiers <code>data</code> et <code>config</code> et le fichier <code>.env</code>, services arrêtés (<code>docker compose stop</code>).</li>
+  <li><strong>Sauvegardez</strong> tout le serveur en <a href="#backup">une commande</a>, régulièrement, ailleurs que sur cette machine.</li>
   <li><strong>N'exposez jamais</strong> les ports 8750, 8760, 8770, 8780 et 11434 : ils n'écoutent que sur la machine, et cela doit rester ainsi.</li>
   <li><strong>Enfants</strong> : le groupe <code>kids</code> reçoit le profil enfant, refusé si le modèle principal est une API tierce.</li>
   <li><strong>Mettre à jour</strong> (après une sauvegarde) :</li>
 </ul>
 <pre><code>docker compose pull
 docker compose up -d</code></pre>
+<h3 id="backup">Sauvegarder et restaurer</h3>
+<p>Une commande met les réglages, les données et les secrets dans un seul fichier, chiffré par un mot de passe que vous choisissez. Les services s'arrêtent pendant la copie, repartent, puis le fichier est relu pour le vérifier.</p>
+<pre><code>curl -fsSLO https://airanis.org/install/airanis.sh &amp;&amp; chmod +x airanis.sh
+sudo ./airanis.sh backup /media/usb-disk         # demande un mot de passe
+sudo ./airanis.sh check /media/usb-disk/airanis-server-….tar.gz.gpg
+sudo ./airanis.sh restore /media/usb-disk/airanis-server-….tar.gz.gpg</code></pre>
+<p>La restauration marche aussi sur une nouvelle machine : Docker, un dossier vide, <code>airanis.sh</code> et le fichier. Ce que le dossier contenait avant est mis de côté, pas supprimé. Les modèles ne sont pas dans le fichier : <code>ollama pull</code> les fait revenir. Sans le mot de passe, personne ne peut ouvrir le fichier : gardez-le ailleurs que sur le serveur.</p>
+<p>Chaque nuit, tout seul : mettez le mot de passe dans un fichier que seul root peut lire, puis ajoutez cette ligne avec <code>sudo crontab -e</code>. <code>--keep 7</code> supprime de ce dossier les sauvegardes plus vieilles que les sept dernières.</p>
+<pre><code>30 4 * * * /home/moi/airanis/airanis.sh backup /media/usb-disk --keep 7 --password-file /root/airanis-backup-password</code></pre>
+<p>Chaque personne peut aussi sauvegarder son compte depuis l'application : <strong>Paramètres</strong>, <strong>Sauvegarde</strong>.</p>
 <p>Vous venez de la 0.2 ou d'avant ? Les services tournaient en root et la mémoire n'avait pas de secret. Copiez d'abord le dossier <code>data</code> ; vos données restent. Une seule fois, avant de lancer la nouvelle version :</p>
 <pre><code>docker compose stop
 sudo chown -R 10001:10001 data/gateway data/harness data/store data/memory
