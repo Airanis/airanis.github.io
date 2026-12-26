@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Die App ohne Server installieren · Airanis</title>
+<meta name="description" content="Die Android-App Airanis installieren und ohne Server benutzen, mit deinem eigenen API-Schlüssel.">
+<link rel="icon" href="../img/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../style.css">
+<link rel="alternate" hreflang="fr" href="../fr/installer-app.html">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="../"><img src="../img/logo.svg" alt="" width="30" height="30">Airanis</a>
+    <nav class="top" aria-label="Hauptmenü">
+      <a href="../#what">Überblick</a>
+      <a href="../#screens">Bildschirme</a>
+      <a href="../#features">Funktionen</a>
+      <a href="../#how">So funktioniert es</a>
+      <a href="../#principles">Grundsätze</a>
+      <a href="../#status">Stand</a>
+      <a href="../#contact">Kontakt</a>
+      <a class="go" href="install-app.html" aria-current="page">Android-App</a>
+      <a class="go" href="install-web.html">Web-App</a>
+      <a class="go" href="install-server.html">Server zu Hause</a>
+      <a href="../fr/installer-app.html" hreflang="fr" lang="fr">Français</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+<div class="prose guide">
+<h1>Die App ohne Server installieren</h1>
+<p class="lead">Deine Chats, das Gedächtnis des Assistenten, Aufgaben und Notizen bleiben auf deinem Telefon. Nur das Sprachmodell ist woanders: die API eines Drittanbieters, mit deinem eigenen Schlüssel. Etwa zehn Minuten.</p>
+<p class="langs"><a href="../install-app.html" hreflang="en" lang="en">English</a> · <a href="../fr/installer-app.html" hreflang="fr" lang="fr">Français</a> · <a href="../es/install-app.html" hreflang="es" lang="es">Español</a> · <a href="../it/install-app.html" hreflang="it" lang="it">Italiano</a></p>
+<nav class="toc" aria-label="Auf dieser Seite"><strong>Auf dieser Seite</strong><ol><li><a href="#need">Was du brauchst</a></li><li><a href="#key">Einen API-Schlüssel besorgen</a></li><li><a href="#install">Die App installieren</a></li><li><a href="#set">Einrichten</a></li><li><a href="#phone-model">Das Modell des Telefons</a></li><li><a href="#leaves">Was bleibt, was hinausgeht</a></li><li><a href="#trouble">Wenn es nicht funktioniert</a></li></ol></nav>
+<h2 id="need">1. Was du brauchst</h2>
+<ul>
+  <li>Ein Android-Telefon.</li>
+  <li>Ein Konto bei einem Modellanbieter (Anthropic, OpenAI oder ein OpenAI-kompatibler) mit etwas Guthaben. Ein ChatGPT- oder Claude-<em>Abonnement</em> enthält die API nicht: Sie wird getrennt nach Nutzung berechnet.</li>
+  <li>Oder ganz ohne Schlüssel: ein Ollama auf einem Computer zu Hause (siehe Schritt 4).</li>
+  <li>Oder ohne Schlüssel und ohne Computer: <a href="#phone-model">ein kleines Modell, das auf dem Telefon läuft</a>, ab 6 GB Arbeitsspeicher (RAM). Überspring dann Schritt 2.</li>
+</ul>
+<p class="box">Diese Betriebsart ist für Erwachsene gedacht: Sie hat kein Kinderkonto. Eine KI kann sich irren; lies bitte den <a href="../legal.html#disclaimer">Haftungsausschluss</a> (auf Englisch).</p>
+
+<h2 id="key">2. Einen API-Schlüssel besorgen</h2>
+<ol>
+  <li>Öffne die Konsole deines Anbieters: <a href="https://platform.claude.com/">platform.claude.com</a> (Claude) oder <a href="https://platform.openai.com/api-keys">platform.openai.com</a> (OpenAI).</li>
+  <li>Lade etwas Guthaben auf und setz eine Ausgabengrenze, wenn die Konsole eine anbietet.</li>
+  <li>Erstell einen Schlüssel nur für Airanis, damit du ihn einzeln widerrufen kannst, und kopier ihn: Er wird meist nur einmal gezeigt.</li>
+</ol>
+<p>Ein Schlüssel ist wie eine Bankkarte: Schick ihn niemandem und veröffentliche ihn nie.</p>
+
+<h2 id="install">3. Die App installieren</h2>
+<p><a class="button" href="https://github.com/Airanis/android/releases/download/v0.4.0/airanis-0.4.0.apk">APK herunterladen (0.4.0, 67 MB)</a></p>
+<ol>
+  <li>Tippe auf dem Telefon auf den Knopf oben oder nimm die neueste <code>.apk</code>-Datei auf der <a href="https://github.com/Airanis/android/releases">Seite der Versionen</a>.</li>
+  <li>Öffne die Datei. Android bittet dich, deinem Browser die Installation von Apps zu erlauben: Stimm zu, dann <strong>Installieren</strong>. Danach kannst du die Erlaubnis wieder entziehen.</li>
+</ol>
+<p>Für Updates füg <code>https://github.com/Airanis/android</code> zu <a href="https://github.com/ImranR98/Obtainium">Obtainium</a> hinzu (schalte dort vorerst Vorabversionen ein) oder installiere die neue APK über die alte: Deine Daten bleiben.</p>
+<details><summary>Die Datei prüfen (freiwillig)</summary>
+<p>Lade auch die Datei <code>.sha256</code> herunter, dann auf einem Computer:</p>
+<pre><code>sha256sum -c airanis-*.apk.sha256</code></pre>
+<p>SHA-256-Fingerabdruck des Signaturzertifikats:</p>
+<pre><code>032d9364696d1c94266dc0798c52b1635861f324c7c5a3cbf50750c667eebadb</code></pre>
+</details>
+
+<h2 id="set">4. Einrichten</h2>
+<ol>
+  <li>Wähle beim ersten Start <strong>Ohne Server</strong>.</li>
+  <li>Öffne <strong>Einstellungen › Modell</strong>, Abschnitt <strong>API eines Drittanbieters</strong>, und füll aus:</li>
+</ol>
+<div class="scroll"><table>
+<thead><tr><th>Anbieter</th><th>Adresse der API</th><th>Modell</th><th>API-Schlüssel</th></tr></thead>
+<tbody>
+<tr><td>Claude</td><td><code>https://api.anthropic.com</code></td><td>darf leer bleiben</td><td>deiner</td></tr>
+<tr><td>OpenAI</td><td><code>https://api.openai.com/v1</code></td><td>ein Modell deines Kontos</td><td>deiner</td></tr>
+<tr><td>Ein anderer, OpenAI-kompatibel</td><td>seine Adresse, oft mit <code>/v1</code> am Ende</td><td>ein Modell, das er anbietet</td><td>deiner</td></tr>
+<tr><td>Ollama zu Hause</td><td><code>http://192.168.1.20:11434/v1</code></td><td>darf leer bleiben</td><td>keiner</td></tr>
+</tbody></table></div>
+<ol start="3">
+  <li>Prüfe oben auf dieser Seite unter <strong>Wer antwortet</strong>, dass <strong>Die API eines Drittanbieters</strong> gewählt ist, und lass <strong>Vor dem Senden anonymisieren</strong> eingeschaltet.</li>
+  <li>Lade im selben Abschnitt die <strong>Namenserkennung</strong> herunter (etwa 300 MB, einmal, am besten im WLAN): Ohne sie werden Namen von Personen nicht verborgen.</li>
+  <li>Geh zurück zum Chat und sag hallo.</li>
+</ol>
+<p>Für ein Ollama zu Hause nimm die Adresse deines eigenen Computers, lass Ollama im Heimnetz lauschen (<code>OLLAMA_HOST=0.0.0.0</code>) und öffne diesen Port nie zum Internet: Er hat kein Passwort.</p>
+
+<h2 id="phone-model">5. Ohne API: das Modell des Telefons</h2>
+<ol>
+  <li>Lade unter <strong>Einstellungen › Modell</strong>, Abschnitt <strong>Modell auf dem Telefon</strong>, <strong>Qwen 2.5 1.5B</strong> herunter (1,6 GB, ohne Konto, am besten im WLAN). Die Datei kommt von Hugging Face und wird bei der Ankunft geprüft.</li>
+  <li>Wähle unter <strong>Wer antwortet</strong> <strong>Das Modell des Telefons</strong>. Du kannst es jederzeit wechseln, dort oder im „+“ des Chats: Nichts wird gelöscht.</li>
+</ol>
+<p>Deine Nachrichten gehen dann an keine API, und der Assistent antwortet auch ohne Netz. Es ist ein kleines Modell: gut für Aufgaben, Erinnerungen, Notizen und Rechnungen, aber bei Allgemeinwissen oft falsch. Phi-4 mini (3,9 GB) wird auch angeboten, für Telefone mit 16 GB: Mit weniger kann es das Telefon einfrieren.</p>
+
+<h2 id="leaves">6. Was bleibt, was hinausgeht</h2>
+<ul>
+  <li><strong>Bleibt auf dem Telefon</strong>: Chats, Gedächtnis, Aufgaben, Notizen und der Schlüssel, verschlüsselt. Es gibt keine Kopie anderswo: <strong>Einstellungen › Allgemein › Alles sichern</strong> legt alles in eine Datei, mit einem Passwort verschlüsselt (außer dem API-Schlüssel und den Modellen). Bewahr sie woanders als auf dem Telefon auf; ohne das Passwort ist sie nicht lesbar.</li>
+  <li><strong>Geht an die API</strong>: deine Nachricht und der Teil der Unterhaltung und des Gedächtnisses, der für die Antwort nötig ist. Telefonnummern, E-Mails, Adressen und bekannte Muster werden vorher ersetzt. Namen von Personen, Orten und Organisationen auch, sobald die <strong>Namenserkennung</strong> heruntergeladen ist; sie läuft auf dem Telefon. Keine Anonymisierung ist unfehlbar.</li>
+  <li><strong>Geht an Websites</strong>: die Suchen des Assistenten (Web, Wikipedia, Wetter). Du kannst das ausschalten.</li>
+</ul>
+<p>Einstellungen › <strong>Was gesendet wurde</strong> zeigt jede Anfrage so, wie sie gesendet wurde. Mehr dazu im <a href="../legal.html#app-privacy">Datenschutz der App</a> (auf Englisch).</p>
+
+<h2 id="trouble">7. Wenn es nicht funktioniert</h2>
+<ul>
+  <li><strong>Schlüssel abgelehnt</strong>: Kopier ihn noch einmal, ohne Leerzeichen, und prüfe, ob er zum Anbieter der Adresse gehört.</li>
+  <li><strong>Fehler zu Guthaben oder Kontingent</strong>: Lade in der Konsole des Anbieters Guthaben auf.</li>
+  <li><strong>Das Telefon wird mit seinem eigenen Modell langsam</strong>: Schließ die App und wähle dann ein kleineres Modell oder eine API.</li>
+  <li><strong>Unbekanntes Modell</strong>: Gib genau den Namen an, den der Anbieter nennt.</li>
+  <li><strong>„Kein Post-Quanten-Schlüsselaustausch“</strong>: Dein Anbieter unterstützt diesen Schutz noch nicht. Es wurde nichts gesendet; du kannst <strong>Post-Quanten-Verschlüsselung</strong> in den Einstellungen für diesen Anbieter ausschalten.</li>
+</ul>
+<p>Immer noch ein Problem? <a href="https://github.com/Airanis/android/issues">Eröffne ein Ticket auf GitHub</a>. Es ist öffentlich: Schreib nie deinen Schlüssel oder eine private Unterhaltung hinein. Du willst alles zu Hause, auch das Modell? Sieh in die <a href="install-server.html">Anleitung für den Server zu Hause</a>.</p>
+</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>&copy; 2026 Vincent.</span>
+    <nav aria-label="Rechtliches">
+      <a href="../legal.html#en">Impressum</a> <a href="../legal.html#disclaimer">Haftungsausschluss</a> <a href="../legal.html#app-privacy">Datenschutz der App</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>

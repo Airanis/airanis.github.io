@@ -39,6 +39,7 @@ services:
     environment:
       - BIND_HOST=127.0.0.1
       - AIRANIS_MEMORY_TOKEN=${AIRANIS_MEMORY_TOKEN:?missing in .env}
+      - AIRANIS_LANG=${AIRANIS_LANG:-en}
       - OLLAMA_URL=http://127.0.0.1:11434
       - EMBED_MODEL=bge-m3
       - FILTER_MODEL=qwen3:8b

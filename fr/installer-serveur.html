@@ -35,6 +35,7 @@
 <div class="prose guide">
 <h1>Installer Airanis sur un serveur maison</h1>
 <p class="lead">Tout chez vous : le modèle, les conversations et la mémoire, avec un compte par personne. Pour qui est à l'aise avec un terminal Linux et Docker. Comptez un après-midi.</p>
+<p class="langs"><a href="../install-server.html" hreflang="en" lang="en">English</a> · <a href="../de/install-server.html" hreflang="de" lang="de">Deutsch</a> · <a href="../es/install-server.html" hreflang="es" lang="es">Español</a> · <a href="../it/install-server.html" hreflang="it" lang="it">Italiano</a></p>
 <nav class="toc" aria-label="Sur cette page"><strong>Sur cette page</strong><ol><li><a href="#need">Ce qu'il faut</a></li><li><a href="#model">Le modèle</a></li><li><a href="#files">Récupérer les fichiers</a></li><li><a href="#config">Les réglages</a></li><li><a href="#door">Connexion et HTTPS</a></li><li><a href="#start">Démarrer</a></li><li><a href="#phone">Connecter les téléphones</a></li><li><a href="#tools">Ajouter des outils</a></li><li><a href="#care">Mises à jour, sauvegardes, sécurité</a></li></ol></nav>
 <h2 id="need">1. Ce qu'il faut</h2>
 <ul>
@@ -62,6 +63,8 @@ done</code></pre>
 <pre><code>(umask 077; for t in AIRANIS_TOKEN AIRANIS_STORE_TOKEN AIRANIS_MEMORY_TOKEN; do
   echo "$t=$(openssl rand -hex 32)"
 done &gt; .env)</code></pre>
+<p>Les consignes données à l'assistant et les messages du serveur sont en anglais. Pour les avoir en français (ou en <code>de</code>, <code>es</code>, <code>it</code>) :</p>
+<pre><code>echo "AIRANIS_LANG=fr" &gt;&gt; .env</code></pre>
 <p>Et les dossiers des données. Les services tournent sans droits d'administrateur, sous l'utilisateur 10001 ; ces dossiers doivent donc lui appartenir :</p>
 <pre><code>mkdir -p data/gateway data/harness data/store data/memory/chroma data/memory/files
 sudo chown -R 10001:10001 data/gateway data/harness data/store data/memory</code></pre>
@@ -114,6 +117,7 @@ services:
     environment:
       - BIND_HOST=127.0.0.1
       - AIRANIS_MEMORY_TOKEN=${AIRANIS_MEMORY_TOKEN:?missing in .env}
+      - AIRANIS_LANG=${AIRANIS_LANG:-en}
       - OLLAMA_URL=http://127.0.0.1:11434
       - EMBED_MODEL=bge-m3
       - FILTER_MODEL=qwen3:8b

@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Installare su un server di casa · Airanis</title>
+<meta name="description" content="Installa Airanis su un server di casa con Docker: gateway, harness, store, memory e un modello locale.">
+<link rel="icon" href="../img/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../style.css">
+<link rel="alternate" hreflang="fr" href="../fr/installer-serveur.html">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="../"><img src="../img/logo.svg" alt="" width="30" height="30">Airanis</a>
+    <nav class="top" aria-label="Principale">
+      <a href="../#what">Panoramica</a>
+      <a href="../#screens">Schermate</a>
+      <a href="../#features">Funzioni</a>
+      <a href="../#how">Come funziona</a>
+      <a href="../#principles">Principi</a>
+      <a href="../#status">Stato</a>
+      <a href="../#contact">Contatti</a>
+      <a class="go" href="install-app.html">App Android</a>
+      <a class="go" href="install-web.html">App web</a>
+      <a class="go" href="install-server.html" aria-current="page">Server di casa</a>
+      <a href="../fr/installer-serveur.html" hreflang="fr" lang="fr">Français</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+<div class="prose guide">
+<h1>Installare Airanis su un server di casa</h1>
+<p class="lead">Tutto a casa: il modello, le conversazioni e la memoria, con un account per ogni persona. Per chi è a suo agio con un terminale Linux e Docker. Prevedi un pomeriggio.</p>
+<p class="langs"><a href="../install-server.html" hreflang="en" lang="en">English</a> · <a href="../fr/installer-serveur.html" hreflang="fr" lang="fr">Français</a> · <a href="../de/install-server.html" hreflang="de" lang="de">Deutsch</a> · <a href="../es/install-server.html" hreflang="es" lang="es">Español</a></p>
+<nav class="toc" aria-label="In questa pagina"><strong>In questa pagina</strong><ol><li><a href="#need">Cosa serve</a></li><li><a href="#model">Il modello</a></li><li><a href="#files">Scaricare i file</a></li><li><a href="#config">Impostazioni</a></li><li><a href="#door">Accesso e HTTPS</a></li><li><a href="#start">Avviare</a></li><li><a href="#phone">Collegare i telefoni</a></li><li><a href="#tools">Aggiungere strumenti</a></li><li><a href="#care">Aggiornamenti, backup, sicurezza</a></li></ol></nav>
+<h2 id="need">1. Cosa serve</h2>
+<ul>
+  <li>Una macchina Linux con Docker e il suo plugin Compose. L'esempio usa la rete dell'host: non è fatto per Docker Desktop su Windows o macOS.</li>
+  <li>Meglio con una scheda grafica: 8 GB per un buon assistente quotidiano. Senza, funziona un modello piccolo, lentamente.</li>
+  <li>Un nome di dominio, con due indirizzi che puntano alla macchina: qui <code>ai.example.org</code> e <code>auth.example.org</code>.</li>
+  <li>Un server di accesso OpenID Connect. L'esempio usa <a href="https://www.authelia.com/">Authelia</a>; vanno bene anche Keycloak o authentik.</li>
+</ul>
+<p class="box">Versione di prova, senza garanzia (<a href="../legal.html#disclaimer">esclusione di responsabilità</a>, in inglese). Senza server c'è una via più semplice: <a href="install-app.html">l'app da sola</a>.</p>
+
+<h2 id="model">2. Il modello</h2>
+<p>Installa <a href="https://ollama.com/">Ollama</a> sulla macchina, poi due modelli:</p>
+<pre><code>curl -fsSL https://ollama.com/install.sh | sh
+ollama pull qwen3:8b      # the assistant
+ollama pull bge-m3        # the memory's search</code></pre>
+<p>Il modello dell'assistente deve saper chiamare strumenti. <a href="https://github.com/Airanis/harness/blob/main/docs/local-model.md">Quale per il tuo hardware</a>. Se ne prendi un altro, cambialo in <code>config/harness.toml</code> e <code>compose.yml</code>.</p>
+
+<h2 id="files">3. Scaricare i file</h2>
+<p>Un file Compose e tre file di impostazioni. I quattro servizi arrivano come immagini già pronte; non c'è codice da scaricare o compilare:</p>
+<pre><code>mkdir airanis &amp;&amp; cd airanis
+for f in compose.yml config/gateway.toml config/harness.toml config/store.toml; do
+  curl -fsSL --create-dirs -o $f https://airanis.org/install/$f
+done</code></pre>
+<p>Poi i tre segreti condivisi dai servizi. Vengono creati sulla tua macchina e restano lì:</p>
+<pre><code>(umask 077; for t in AIRANIS_TOKEN AIRANIS_STORE_TOKEN AIRANIS_MEMORY_TOKEN; do
+  echo "$t=$(openssl rand -hex 32)"
+done &gt; .env)</code></pre>
+<p>Le istruzioni dell'assistente e i messaggi del server sono in inglese. Per un'altra lingua (<code>fr</code>, <code>de</code>, <code>es</code>, <code>it</code>):</p>
+<pre><code>echo "AIRANIS_LANG=it" &gt;&gt; .env</code></pre>
+<p>E le cartelle dei dati. I servizi funzionano senza diritti di amministratore, come utente 10001, quindi queste cartelle devono appartenergli:</p>
+<pre><code>mkdir -p data/gateway data/harness data/store data/memory/chroma data/memory/files
+sudo chown -R 10001:10001 data/gateway data/harness data/store data/memory</code></pre>
+
+<h2 id="config">4. Impostazioni</h2>
+<p>Sostituisci gli indirizzi e i nomi in questi file:</p>
+<ul>
+  <li><code>config/gateway.toml</code>: l'indirizzo del tuo server di accesso, i gruppi degli amministratori e dei bambini;</li>
+  <li><code>config/store.toml</code>: gli amministratori e i membri della famiglia. Una persona si scrive <code>authelia:</code> seguito dal suo nome utente;</li>
+  <li><code>config/harness.toml</code>: il modello.</li>
+</ul>
+<details><summary>compose.yml</summary><pre><code># Airanis at home: the four services, from their ready-made images (amd64 and arm64).
+# Guide: https://airanis.org/install-server.html
+name: airanis
+services:
+  gateway:
+    image: ghcr.io/airanis/gateway:0.3
+    restart: unless-stopped
+    network_mode: host
+    env_file: .env
+    environment:
+      - AIRANIS_GATEWAY_HOST=127.0.0.1
+    volumes:
+      - ./config/gateway.toml:/app/gateway.toml:ro
+      - ./data/gateway:/app/data                 # the counts of the limits, those set from the apps
+  harness:
+    image: ghcr.io/airanis/harness:0.3
+    restart: unless-stopped
+    network_mode: host
+    env_file: .env
+    environment:
+      - AIRANIS_HOST=127.0.0.1
+    volumes:
+      - ./config/harness.toml:/app/harness.toml:ro
+      - ./data/harness:/app/data
+  store:
+    image: ghcr.io/airanis/store:0.3
+    restart: unless-stopped
+    network_mode: host
+    env_file: .env
+    environment:
+      - AIRANIS_STORE_HOST=127.0.0.1
+    volumes:
+      - ./config/store.toml:/app/store.toml:ro
+      - ./data/store:/app/data
+  memory:
+    image: ghcr.io/airanis/memory:0.3
+    restart: unless-stopped
+    network_mode: host
+    environment:
+      - BIND_HOST=127.0.0.1
+      - AIRANIS_MEMORY_TOKEN=${AIRANIS_MEMORY_TOKEN:?missing in .env}
+      - AIRANIS_LANG=${AIRANIS_LANG:-en}
+      - OLLAMA_URL=http://127.0.0.1:11434
+      - EMBED_MODEL=bge-m3
+      - FILTER_MODEL=qwen3:8b
+    volumes:
+      - ./data/memory/chroma:/data/chroma
+      - ./data/memory/files:/data/files</code></pre></details>
+<details><summary>config/gateway.toml</summary><pre><code># The only public door. Change: issuer (your sign-in server), the groups, name.
+[identity]
+user_id_prefix = "authelia:"
+
+[oidc]
+issuer = "https://auth.example.org"
+audiences = ["airanis-android", "airanis-web"]
+
+[web_session]                             # the web app; without it, take these two lines out
+url = "https://ai.example.org/"           # its address, with the final /
+
+[profiles]
+admin_groups = ["admins"]
+child_groups = ["kids"]
+
+[routes.harness]
+prefix = "/api/harness"
+upstream = "http://127.0.0.1:8760"
+token_env = "AIRANIS_TOKEN"
+profiles = ["admin", "user", "child"]
+child_allow = ["^/chat$", "^/tools$", "^/models$", "^/assistant$", "^/ask$", "^/tool_call$"]
+scope_memories = true
+
+[routes.store]
+prefix = "/api/store"
+upstream = "http://127.0.0.1:8770"
+token_env = "AIRANIS_STORE_TOKEN"
+profiles = ["admin", "user", "child"]
+
+[routes.memory]
+prefix = "/api/memory"
+upstream = "http://127.0.0.1:8750"
+token_env = "AIRANIS_MEMORY_TOKEN"
+allow = ["^/memories/[^/]+(/.*)?$"]
+scope_memories = true
+
+[limits]
+state = "data/limits.sqlite3"
+timezone = ""                             # e.g. "Europe/Paris", for midnight
+
+[app]
+generic = true
+name = "Home"</code></pre></details>
+<details><summary>config/harness.toml</summary><pre><code># The chat loop. Change: model. Everything else: harness.example.toml in the harness repository.
+[llm]
+provider = "ollama"
+url = "http://127.0.0.1:11434"
+model = "qwen3:8b"
+options = { num_ctx = 16384 }
+
+[memory]
+url = "http://127.0.0.1:8750"
+token_env = "AIRANIS_MEMORY_TOKEN"
+consider = true
+
+[store]
+url = "http://127.0.0.1:8770"
+
+[extensions]
+enabled = [
+  "airanis_harness.builtin.tasks",
+  "airanis_harness.builtin.notes",
+  "airanis_harness.builtin.calendar",
+  "airanis_harness.builtin.reminders",
+  "airanis_harness.builtin.documents",
+  "airanis_harness.builtin.phone",
+]</code></pre></details>
+<details><summary>config/store.toml</summary><pre><code># Conversations and shared data. Change: alice and bob, always written "authelia:&lt;name&gt;".
+[access]
+admins = ["authelia:alice"]
+
+[groups.family]
+label = "Family"
+members = ["authelia:alice", "authelia:bob"]
+
+[spaces.groceries]
+label = "Groceries"
+groups = ["family"]</code></pre></details>
+
+<h2 id="door">5. Accesso e HTTPS</h2>
+<p>Serve un server di accesso, dove ogni persona ha un account, e un proxy che fornisca HTTPS, richiesto dall'app. <strong><a href="install-authelia.html">Authelia e Caddy, passo dopo passo</a></strong>:</p>
+<ul>
+  <li><a href="install-authelia.html#new">non hai ancora niente</a>: altri due servizi nello stesso Compose, già impostati per Airanis;</li>
+  <li><a href="install-authelia.html#existing">hai già Authelia, Caddy o nginx</a>: i blocchi da aggiungere.</li>
+</ul>
+<p>Vanno aperte solo le porte 80 e 443 del proxy. Se non usi mai Airanis fuori casa, o solo tramite VPN, non aprire niente a internet.</p>
+
+<h2 id="start">6. Avviare</h2>
+<pre><code>docker compose up -d
+curl http://127.0.0.1:8780/health
+curl https://ai.example.org/app/sign-in</code></pre>
+<p>Il primo comando scarica le immagini, la prima volta. Il secondo deve rispondere <code>{"ok":true}</code>, il terzo deve mostrare l'indirizzo del tuo server di accesso. Se no: <code>docker compose logs</code>.</p>
+
+<h2 id="phone">7. Collegare i telefoni</h2>
+<ol>
+  <li>Installa l'app (<a href="install-app.html#install">passo 3 dell'altra guida</a>).</li>
+  <li>Al primo avvio, scrivi <code>ai.example.org</code>, controlla i due indirizzi mostrati, poi accedi.</li>
+</ol>
+<p>Per un computer c'è un'app web: vedi <a href="https://github.com/Airanis/web">web</a>.</p>
+
+<h2 id="tools">8. Aggiungere strumenti</h2>
+<p>Attività, note, calendario e promemoria ci sono già. Il repository <a href="https://github.com/Airanis/mcp">mcp</a> aggiunge meteo, enciclopedia, ricerca web, mappe, file Office… Per i primi due:</p>
+<pre><code>docker run -d --name airanis-mcp --restart unless-stopped \
+  -e AIRANIS_SERVERS=weather,encyclopedia \
+  -e WEATHER_MCP_HOST=0.0.0.0 -e ENCYCLOPEDIA_MCP_HOST=0.0.0.0 \
+  -p 127.0.0.1:8412:8412 -p 127.0.0.1:8414:8414 ghcr.io/airanis/mcp:0.3</code></pre>
+<p>Poi alla fine di <code>config/harness.toml</code>, seguito da <code>docker compose restart harness</code>:</p>
+<pre><code>[mcp.weather]
+url = "http://127.0.0.1:8412/sse"
+profiles = ["user", "child"]
+
+[mcp.encyclopedia]
+url = "http://127.0.0.1:8414/sse"
+profiles = ["user", "child"]</code></pre>
+
+<h2 id="care">9. Aggiornamenti, backup, sicurezza</h2>
+<ul>
+  <li><strong>Esegui il backup</strong> di tutto il server con <a href="#backup">un comando</a>, regolarmente, altrove rispetto a questa macchina.</li>
+  <li><strong>Non esporre mai</strong> le porte 8750, 8760, 8770, 8780 e 11434: ascoltano solo sulla macchina, e così devono restare.</li>
+  <li><strong>Bambini</strong>: il gruppo <code>kids</code> riceve il profilo bambino, che viene rifiutato se il modello principale è un'API di terzi.</li>
+  <li><strong>Aggiorna</strong> con un comando (<code>airanis.sh</code> è <a href="#backup">più sotto</a>):</li>
+</ul>
+<pre><code>sudo ./airanis.sh update        # the fixes of this version
+sudo ./airanis.sh update 0.4    # another version: read its changes first</code></pre>
+<p>Copia a parte le tue impostazioni e i dati, avvia la nuova versione e controlla che ogni servizio risponda. Se uno non lo fa, rimette la versione precedente e i suoi dati.</p>
+<h3 id="backup">Backup e ripristino</h3>
+<p>Un comando mette le impostazioni, i dati e i segreti in un file, cifrato con una password a tua scelta. I servizi si fermano durante la copia, ripartono, poi il file viene riletto per controllarlo.</p>
+<pre><code>curl -fsSLO https://airanis.org/install/airanis.sh &amp;&amp; chmod +x airanis.sh
+sudo ./airanis.sh backup /media/usb-disk         # asks for a password
+sudo ./airanis.sh check /media/usb-disk/airanis-server-….tar.gz.gpg
+sudo ./airanis.sh restore /media/usb-disk/airanis-server-….tar.gz.gpg</code></pre>
+<p>Il ripristino funziona anche su una macchina nuova: Docker, una cartella vuota, <code>airanis.sh</code> e il file. Ciò che la cartella conteneva prima viene messo da parte, non eliminato. I modelli non sono nel file: <code>ollama pull</code> li riporta. Senza la password, nessuno può aprire il file: conservala altrove, non sul server.</p>
+<p>Ogni notte, da solo: metti la password in un file leggibile solo da root, poi aggiungi questa riga con <code>sudo crontab -e</code>. <code>--keep 7</code> elimina i backup di quella cartella più vecchi degli ultimi sette.</p>
+<pre><code>30 4 * * * /home/me/airanis/airanis.sh backup /media/usb-disk --keep 7 --password-file /root/airanis-backup-password</code></pre>
+<p>Oppure lascia fare al server: ogni notte, e dall'app quando un amministratore lo chiede (<strong>Impostazioni</strong>, <strong>Questo server</strong>: <em>Esegui il backup ora</em>, <em>Aggiorna</em>). L'app non può chiedere nient'altro sulla macchina. Un aggiornamento che non funziona viene annullato da solo. <code>care off</code> lo ferma.</p>
+<pre><code>sudo ./airanis.sh care on /media/usb-disk</code></pre>
+<p>Ogni persona può anche salvare il proprio account dall'app: <strong>Impostazioni</strong>, <strong>Backup</strong>.</p>
+<p>Vieni dalla 0.2 o precedente? I servizi giravano come root e la memoria non aveva un segreto. Copia prima la cartella <code>data</code>; i tuoi dati restano. Una volta, prima di avviare la nuova versione:</p>
+<pre><code>docker compose stop
+sudo chown -R 10001:10001 data/gateway data/harness data/store data/memory
+grep -q AIRANIS_MEMORY_TOKEN .env || echo "AIRANIS_MEMORY_TOKEN=$(openssl rand -hex 32)" &gt;&gt; .env</code></pre>
+<p>Poi aggiungi le righe con <code>AIRANIS_MEMORY_TOKEN</code> mostrate al passo 4 al tuo <code>compose.yml</code>, <code>config/gateway.toml</code> e <code>config/harness.toml</code>, e sostituisci <code>:0.2</code> con <code>:0.3</code> in <code>compose.yml</code>, per i quattro servizi insieme.</p>
+<p>Se hai l'app web: non conserva più alcun token, è il gateway che fa accedere le persone. Aggiungi <code>[web_session]</code> (passo 4) a <code>config/gateway.toml</code>, poi <a href="install-authelia.html#web">prendi i suoi nuovi file</a>. Tutti accedono lì un'altra volta.</p>
+<p>Così arrivano le correzioni della versione 0.3. Per passare a una versione successiva, o tornare a una precisa come <code>0.3.0</code>, cambia il numero dopo <code>ghcr.io/airanis/…:</code> in <code>compose.yml</code>. Le immagini sono costruite e provate in modo aperto da GitHub, dal codice pubblico.</p>
+<p>Per vedere le nuove versioni nelle Impostazioni delle app (solo amministratori), aggiungi <code>[updates]</code> e <code>check_releases = true</code> a <code>config/gateway.toml</code>. È disattivato per impostazione: una volta attivo, il tuo server interroga GitHub una volta a settimana, e GitHub ne vede l'indirizzo.</p>
+<p>Il README di ogni servizio descrive tutte le sue impostazioni (in inglese): <a href="https://github.com/Airanis/gateway">gateway</a>, <a href="https://github.com/Airanis/harness">harness</a>, <a href="https://github.com/Airanis/store">store</a>, <a href="https://github.com/Airanis/memory">memory</a>. Un problema? Apri una segnalazione sul repository del servizio, o <a href="https://github.com/Airanis/harness/issues">su harness</a> se non sei sicuro; una correzione è benvenuta come pull request. Entrambi sono pubblici: lascia fuori i tuoi segreti e indirizzi.</p>
+</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>&copy; 2026 Vincent.</span>
+    <nav aria-label="Note legali">
+      <a href="../legal.html#en">Note legali</a> <a href="../legal.html#disclaimer">Esclusione di responsabilità</a> <a href="../legal.html#app-privacy">Privacy dell'app</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>

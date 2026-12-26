@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Die Web-App ohne Server benutzen · Airanis</title>
+<meta name="description" content="Die Web-App Airanis im Browser oder auf einem iPhone benutzen, ohne Server, mit deinem eigenen API-Schlüssel.">
+<link rel="icon" href="../img/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../style.css">
+<link rel="alternate" hreflang="fr" href="../fr/installer-web.html">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="../"><img src="../img/logo.svg" alt="" width="30" height="30">Airanis</a>
+    <nav class="top" aria-label="Hauptmenü">
+      <a href="../#what">Überblick</a>
+      <a href="../#screens">Bildschirme</a>
+      <a href="../#features">Funktionen</a>
+      <a href="../#how">So funktioniert es</a>
+      <a href="../#principles">Grundsätze</a>
+      <a href="../#status">Stand</a>
+      <a href="../#contact">Kontakt</a>
+      <a class="go" href="install-app.html">Android-App</a>
+      <a class="go" href="install-web.html" aria-current="page">Web-App</a>
+      <a class="go" href="install-server.html">Server zu Hause</a>
+      <a href="../fr/installer-web.html" hreflang="fr" lang="fr">Français</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+<div class="prose guide">
+<h1>Die Web-App ohne Server benutzen</h1>
+<p class="lead">Im Browser, auf einem Computer, einem iPhone oder einem Android-Telefon. Nichts herunterzuladen: Du öffnest eine Adresse und installierst sie dann wie eine App, wenn du magst. Du brauchst deinen eigenen API-Schlüssel, von Claude, OpenAI oder einem anderen Anbieter.</p>
+<p class="langs"><a href="../install-web.html" hreflang="en" lang="en">English</a> · <a href="../fr/installer-web.html" hreflang="fr" lang="fr">Français</a> · <a href="../es/install-web.html" hreflang="es" lang="es">Español</a> · <a href="../it/install-web.html" hreflang="it" lang="it">Italiano</a></p>
+<p><a class="button" href="https://app.airanis.org/">Die Web-App öffnen</a></p>
+<nav class="toc" aria-label="Auf dieser Seite"><strong>Auf dieser Seite</strong><ol><li><a href="#install">Installieren</a></li><li><a href="#computer">Die Computer-App</a></li><li><a href="#set">Einrichten</a></li><li><a href="#leaves">Was bleibt, was hinausgeht</a></li><li><a href="#choose">Web-App oder Android-App?</a></li><li><a href="#trouble">Wenn es nicht funktioniert</a></li></ol></nav>
+<h2 id="install">1. Installieren</h2>
+<ul>
+  <li><strong>iPhone, iPad (Safari)</strong>: Teilen, dann <strong>Zum Home-Bildschirm</strong>. Mach es, bevor du anfängst: Die installierte App hat ihre eigenen Daten, getrennt von denen in Safari, und Safari kann die Daten einer Seite löschen, die eine Woche nicht benutzt wurde.</li>
+  <li><strong>Android (Chrome)</strong>: Menü, dann <strong>App installieren</strong> oder <strong>Zum Startbildschirm hinzufügen</strong>.</li>
+  <li><strong>Computer (Chrome, Edge)</strong>: das Installationssymbol in der Adressleiste.</li>
+</ul>
+<p>Updates kommen von selbst. Um die App zu teilen, teil ihre Adresse: <code>https://app.airanis.org/</code></p>
+
+<h2 id="computer">2. Die Computer-App</h2>
+<p>Dieselbe App in einem eigenen Fenster, für Windows und Linux, <strong>mit oder ohne Server</strong>. Sie hat ein Symbol neben der Uhr und kann mit dem Computer starten. Sie kann auch ein Ollama in deinem Heimnetz benutzen (<code>http://192.168.1.20:11434/v1</code>), was ein Browser verweigert.</p>
+<ul>
+  <li><strong>Windows</strong>: <a href="https://github.com/Airanis/web/releases/download/desktop-v0.2.0/airanis-desktop-0.2.0-x64.exe">Installationsprogramm</a>. Es ist nicht signiert: Windows zeigt eine Warnung, wähle <strong>Weitere Informationen</strong>, dann <strong>Trotzdem ausführen</strong>.</li>
+  <li><strong>Debian, Ubuntu</strong>: <a href="https://github.com/Airanis/web/releases/download/desktop-v0.2.0/airanis-desktop-0.2.0-amd64.deb">.deb-Paket</a>, dann <code>sudo apt install ./airanis-desktop-0.2.0-amd64.deb</code>.</li>
+  <li><strong>Andere Linux</strong>: <a href="https://github.com/Airanis/web/releases/download/desktop-v0.2.0/airanis-desktop-0.2.0-x64.tar.gz">Archiv</a>; entpack es und starte <code>airanis</code>.</li>
+</ul>
+<p>Wähle beim ersten Start <strong>Ohne Server</strong> oder gib die Webadresse deines Airanis-Servers an. Das ist eine erste Testversion; sie sucht nicht nach Updates: Sie stehen auf der <a href="https://github.com/Airanis/web/releases">Seite der Versionen</a>, mit den Prüfsummen der Dateien.</p>
+
+<h2 id="set">3. Einrichten</h2>
+<ol>
+  <li>Lies den Hinweis beim ersten Start und nimm ihn an: Die Einstellungen öffnen sich.</li>
+  <li>Gib die <strong>Adresse</strong> der API, den <strong>Schlüssel</strong> und bei Bedarf das <strong>Modell</strong> an. Sie sind dieselben wie in der Android-App: <a href="install-app.html#key">wie man einen Schlüssel bekommt</a>, <a href="install-app.html#set">welche Adresse</a>.</li>
+  <li>Lass die <strong>Anonymisierung</strong> eingeschaltet und sag hallo.</li>
+</ol>
+
+<h2 id="leaves">4. Was bleibt, was hinausgeht</h2>
+<ul>
+  <li><strong>Bleibt in diesem Browser</strong>: Unterhaltungen, Gedächtnis, Aufgaben, Notizen und der Schlüssel, verschlüsselt. Es gibt keine Kopie anderswo: Wer die Daten des Browsers löscht, löscht sie. Jeder Browser und jedes Gerät hat seine eigenen.</li>
+  <li><strong>Geht an die API</strong>: deine Nachricht und was für die Antwort nötig ist. E-Mails, Nummern und andere bekannte Muster werden vorher verborgen, <strong>Namen aber nicht</strong>. Das Schloss unter jeder Antwort zeigt, was gesendet wurde. Keine Anonymisierung ist unfehlbar.</li>
+  <li><strong>Geht an Websites</strong>: die Suchen des Assistenten (Wikipedia, Wetter und eine Suchmaschine, wenn du eine einstellst). Du kannst das ausschalten.</li>
+  <li><strong>Sieht der Hoster</strong>: GitHub, das die Dateien der App ausliefert, sieht deine IP-Adresse, aber keine deiner Nachrichten.</li>
+</ul>
+<p>Mehr im <a href="../legal.html#app-privacy">Datenschutz der App</a> (auf Englisch). Benutze sie nicht auf einem Computer, den du mit anderen teilst.</p>
+
+<h2 id="choose">5. Web-App oder Android-App?</h2>
+<p>Nimm auf einem Android-Telefon lieber die <a href="install-app.html">Android-App</a>: Sie kann auch Namen verbergen, Aktionen auf dem Telefon ausführen, auf ihr Aktivierungswort hören und mit einem Modell auf dem Telefon ohne Netz antworten. Die Web-App ist für iPhones und Computer oder zum Ausprobieren ohne Installation.</p>
+
+<h2 id="trouble">6. Wenn es nicht funktioniert</h2>
+<ul>
+  <li><strong>Die API ist nicht erreichbar</strong>: Manche Anbieter lehnen Aufrufe aus einem Browser ab. Versuch einen anderen oder die Android-App.</li>
+  <li><strong>Ein Ollama zu Hause</strong>: Nimm die <a href="#computer">Computer-App</a>. Ein Browser weigert sich, von dieser Seite aus eine unverschlüsselte <code>http://</code>-Adresse deines Netzes aufzurufen. Mit einem Ollama auf demselben Computer kann es klappen (<code>http://localhost:11434/v1</code>), wenn du diese Seite in dessen Einstellung <code>OLLAMA_ORIGINS</code> erlaubst.</li>
+  <li><strong>Schlüssel oder Guthaben abgelehnt</strong>: siehe <a href="install-app.html#trouble">die Android-Anleitung</a>.</li>
+</ul>
+<p>Immer noch ein Problem? <a href="https://github.com/Airanis/web/issues">Eröffne ein Ticket auf GitHub</a>. Es ist öffentlich: Schreib nie deinen Schlüssel oder eine private Unterhaltung hinein. Hast du einen <a href="install-server.html">Server zu Hause</a>, stell die Web-App lieber dort bereit: siehe <a href="https://github.com/Airanis/web">web</a>.</p>
+</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>&copy; 2026 Vincent.</span>
+    <nav aria-label="Rechtliches">
+      <a href="../legal.html#en">Impressum</a> <a href="../legal.html#disclaimer">Haftungsausschluss</a> <a href="../legal.html#app-privacy">Datenschutz der App</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>
