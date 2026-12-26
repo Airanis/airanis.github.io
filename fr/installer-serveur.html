@@ -240,10 +240,11 @@ profiles = ["user", "child"]</code></pre>
   <li><strong>Sauvegardez</strong> tout le serveur en <a href="#backup">une commande</a>, régulièrement, ailleurs que sur cette machine.</li>
   <li><strong>N'exposez jamais</strong> les ports 8750, 8760, 8770, 8780 et 11434 : ils n'écoutent que sur la machine, et cela doit rester ainsi.</li>
   <li><strong>Enfants</strong> : le groupe <code>kids</code> reçoit le profil enfant, refusé si le modèle principal est une API tierce.</li>
-  <li><strong>Mettre à jour</strong> (après une sauvegarde) :</li>
+  <li><strong>Mettre à jour</strong> en une commande (<code>airanis.sh</code> est <a href="#backup">plus bas</a>) :</li>
 </ul>
-<pre><code>docker compose pull
-docker compose up -d</code></pre>
+<pre><code>sudo ./airanis.sh update        # les corrections de cette version
+sudo ./airanis.sh update 0.4    # une autre version : lisez d'abord ses changements</code></pre>
+<p>Elle met de côté une copie des réglages et des données, démarre la nouvelle version et vérifie que chaque service répond. Si l'un ne répond pas, elle remet la version d'avant et ses données.</p>
 <h3 id="backup">Sauvegarder et restaurer</h3>
 <p>Une commande met les réglages, les données et les secrets dans un seul fichier, chiffré par un mot de passe que vous choisissez. Les services s'arrêtent pendant la copie, repartent, puis le fichier est relu pour le vérifier.</p>
 <pre><code>curl -fsSLO https://airanis.org/install/airanis.sh &amp;&amp; chmod +x airanis.sh

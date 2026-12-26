@@ -240,10 +240,11 @@ profiles = ["user", "child"]</code></pre>
   <li><strong>Back up</strong> the whole server with <a href="#backup">one command</a>, regularly, elsewhere than on this machine.</li>
   <li><strong>Never expose</strong> the ports 8750, 8760, 8770, 8780 and 11434: they listen on the machine only, and must stay so.</li>
   <li><strong>Children</strong>: the <code>kids</code> group gets the child profile, which is refused if the main model is a third-party API.</li>
-  <li><strong>Update</strong> (after a backup):</li>
+  <li><strong>Update</strong> with one command (<code>airanis.sh</code> is <a href="#backup">below</a>):</li>
 </ul>
-<pre><code>docker compose pull
-docker compose up -d</code></pre>
+<pre><code>sudo ./airanis.sh update        # the fixes of this version
+sudo ./airanis.sh update 0.4    # another version: read its changes first</code></pre>
+<p>It copies your settings and data aside, starts the new version and checks that every service answers. If one does not, it puts the version before and its data back.</p>
 <h3 id="backup">Back up and restore</h3>
 <p>One command puts the settings, the data and the secrets in one file, encrypted with a password you choose. The services stop while it copies, start again, then the file is read back to check it.</p>
 <pre><code>curl -fsSLO https://airanis.org/install/airanis.sh &amp;&amp; chmod +x airanis.sh
