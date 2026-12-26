@@ -47,4 +47,26 @@ rm "$t/broken"; rm -rf before-*
 ok "an update" 'run update 0.4 && [ "$(grep -c "ghcr.io/airanis/.*:0.4" compose.yml)" = 4 ] && [ "$(cat before-update-*/data/store/"a file.db")" = "the data" ]'
 touch "$t/down"; ok "not when it does not answer already" '! run update 0.5 && grep -q ":0.4" compose.yml'; rm "$t/down"
 ok "not into the data" '! run backup data/x --password-file "$t/pw"'
+# From the apps: a made-up systemd that only notes what it is told
+rm -rf before-* "$t"/out/*; mkdir "$t/units"; printf '#!/usr/bin/env bash\necho "$*" >>"$FAKE/systemctl"\n' >"$t/bin/systemctl"; chmod +x "$t/bin/systemctl"; export AIRANIS_UNITS="$t/units"
+ask() { printf '{"id": "%s", "do": "%s", "version": "%s", "at": 1}' "$1" "$2" "$3" >data/gateway/ask.json; }
+said() { python3 -c "import json;print(json.load(open('data/gateway/done.json'))['$1'])"; }
+ask 0000000000000000 update 0.9
+ok "care on" 'run care on "$t/out" --password-file "$t/pw" --keep 3 && [ -f data/gateway/helper.json ] && [ ! -e data/gateway/ask.json ] && [ "$(ls "$t/units" | wc -l)" = 4 ]'
+ok "units systemd understands" '! command -v systemd-analyze >/dev/null || [ -z "$(systemd-analyze verify "$t"/units/airanis-* 2>&1 | grep "$t/units")" ]'
+ok "nothing asked, nothing done" 'run asked && [ ! -e data/gateway/done.json ]'
+ask 00000000000000aa backup ""
+ok "a backup asked" 'run asked && [ "$(said state)" = "done" ] && [ "$(ls "$t"/out/airanis-server-* | wc -l)" = 1 ]'
+ok "once only" 'run asked && [ "$(ls "$t"/out/airanis-server-* | wc -l)" = 1 ]'
+ask 00000000000000ab update 0.3
+ok "never backwards" '! run asked && [ "$(said state)" = failed ] && grep -q ":0.4" compose.yml'
+ask 00000000000000ac update "0.5; touch $t/owned"
+ok "not a command" '! run asked && [ ! -e "$t/owned" ] && [ "$(said id)" = 00000000000000ab ]'
+ask 00000000000000ad update 0.5; mkdir before-update-2020-01-01-000000
+ok "an update asked, one copy kept" 'run asked && [ "$(said state)" = "done" ] && grep -q "gateway:0.5" compose.yml && [ "$(ls -d before-update-* | wc -l)" = 1 ] && [ ! -d before-update-2020-01-01-000000 ]'
+sleep 1        # the name of a backup holds its second
+echo mine >"$t/mine"; rm data/gateway/done.json; ln -s "$t/mine" data/gateway/done.json; ask 00000000000000ae backup ""
+ok "a link left by the gateway is not followed" 'run asked && [ "$(cat "$t/mine")" = mine ] && [ "$(said id)" = 00000000000000ae ]'
+rm data/gateway/ask.json; ln -s "$t/mine" data/gateway/ask.json; ok "nor read" 'run asked && [ "$(said id)" = 00000000000000ae ]'
+ok "care off" 'run care off && [ -z "$(ls "$t/units")" ] && [ ! -e data/gateway/helper.json ] && [ "$(ls "$t"/out/airanis-server-* | wc -l)" = 2 ]'
 exit $bad

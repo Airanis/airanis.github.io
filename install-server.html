@@ -254,6 +254,8 @@ sudo ./airanis.sh restore /media/usb-disk/airanis-server-….tar.gz.gpg</code></
 <p>Restoring also works on a new machine: Docker, an empty folder, <code>airanis.sh</code> and the file. What the folder held before is kept aside, not deleted. The models are not in the file: <code>ollama pull</code> brings them back. Without the password, the file cannot be opened by anyone: keep it elsewhere than on the server.</p>
 <p>Every night, by itself: put the password in a file only root can read, then add this line with <code>sudo crontab -e</code>. <code>--keep 7</code> deletes the backups of that folder older than the last seven.</p>
 <pre><code>30 4 * * * /home/me/airanis/airanis.sh backup /media/usb-disk --keep 7 --password-file /root/airanis-backup-password</code></pre>
+<p>Or let the server do it: every night, and from the app when an administrator asks (<strong>Settings</strong>, <strong>This server</strong>: <em>Back up now</em>, <em>Update</em>). The app can ask for nothing else on the machine. An update that does not work is undone by itself. <code>care off</code> stops it.</p>
+<pre><code>sudo ./airanis.sh care on /media/usb-disk</code></pre>
 <p>Each person can also save their own account from the app: <strong>Settings</strong>, <strong>Backup</strong>.</p>
 <p>Coming from 0.2 or before? The services ran as root and the memory had no secret. Copy the <code>data</code> folder first; your data stays. Once, before starting the new version:</p>
 <pre><code>docker compose stop

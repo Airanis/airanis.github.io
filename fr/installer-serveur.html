@@ -254,6 +254,8 @@ sudo ./airanis.sh restore /media/usb-disk/airanis-server-….tar.gz.gpg</code></
 <p>La restauration marche aussi sur une nouvelle machine : Docker, un dossier vide, <code>airanis.sh</code> et le fichier. Ce que le dossier contenait avant est mis de côté, pas supprimé. Les modèles ne sont pas dans le fichier : <code>ollama pull</code> les fait revenir. Sans le mot de passe, personne ne peut ouvrir le fichier : gardez-le ailleurs que sur le serveur.</p>
 <p>Chaque nuit, tout seul : mettez le mot de passe dans un fichier que seul root peut lire, puis ajoutez cette ligne avec <code>sudo crontab -e</code>. <code>--keep 7</code> supprime de ce dossier les sauvegardes plus vieilles que les sept dernières.</p>
 <pre><code>30 4 * * * /home/moi/airanis/airanis.sh backup /media/usb-disk --keep 7 --password-file /root/airanis-backup-password</code></pre>
+<p>Ou laissez le serveur s'en charger : chaque nuit, et depuis l'app quand un administrateur le demande (<strong>Paramètres</strong>, <strong>Ce serveur</strong> : <em>Sauvegarder maintenant</em>, <em>Mettre à jour</em>). L'app ne peut rien demander d'autre à la machine. Une mise à jour qui ne marche pas est annulée toute seule. <code>care off</code> arrête tout cela.</p>
+<pre><code>sudo ./airanis.sh care on /media/usb-disk</code></pre>
 <p>Chaque personne peut aussi sauvegarder son compte depuis l'application : <strong>Paramètres</strong>, <strong>Sauvegarde</strong>.</p>
 <p>Vous venez de la 0.2 ou d'avant ? Les services tournaient en root et la mémoire n'avait pas de secret. Copiez d'abord le dossier <code>data</code> ; vos données restent. Une seule fois, avant de lancer la nouvelle version :</p>
 <pre><code>docker compose stop

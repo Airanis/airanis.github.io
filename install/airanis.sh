@@ -9,6 +9,10 @@
 #   sudo ./airanis.sh update [version]       the newest images of this version, or of another one (0.4); if a service does
 #                                            not answer afterwards, everything goes back as it was
 #
+#   sudo ./airanis.sh care on [folder]       a backup every night, and the administrators may ask for a backup or an update
+#                                            from the apps (Settings, This server). Keeps the 7 last backups (--keep)
+#   sudo ./airanis.sh care off               neither any more
+#
 #   --password-file file      instead of asking for the password (for a scheduled backup; readable by root only)
 #   --keep n                  after a good backup, keeps the n last ones of that folder and deletes the older ones
 #
@@ -20,18 +24,23 @@ cd "$(dirname "$(readlink -f "$0")")"
 
 say() { printf '%s\n' "$*"; }
 die() { printf '%s\n' "$*" >&2; exit 1; }
-usage() { sed -n '2,16s/^# \{0,1\}//p' "$0"; exit "${1:-0}"; }
+usage() { sed -n '2,20s/^# \{0,1\}//p' "$0"; exit "${1:-0}"; }
 
 command="${1:-}"; [ $# -gt 0 ] && shift
-target="" password_file="" keep=0
+target="" password_file="" keep=0 care=""
 while [ $# -gt 0 ]; do case "$1" in
   --password-file) password_file="${2:?--password-file: which file?}"; shift 2 ;;
   --keep) keep="${2:?--keep: how many?}"; [[ "$keep" =~ ^[1-9][0-9]*$ ]] || die "--keep: a number, 1 or more"; shift 2 ;;
   -*) usage 1 >&2 ;;
-  *) [ -z "$target" ] || usage 1 >&2; target="$1"; shift ;;
+  *) if [ "$command" = care ] && [ -z "$care" ]; then care="$1"; else [ -z "$target" ] || usage 1 >&2; target="$1"; fi; shift ;;
 esac; done
-case "$command" in backup|check|restore|update) ;; ""|help|-h|--help) usage ;; *) usage 1 >&2 ;; esac
-for tool in gpg tar gzip docker curl; do command -v "$tool" >/dev/null || die "Missing on this machine: $tool"; done
+case "$command" in backup|check|restore|update|asked) ;; care) case "$care" in on|off) ;; *) usage 1 >&2 ;; esac ;; ""|help|-h|--help) usage ;; *) usage 1 >&2 ;; esac
+for tool in gpg tar gzip docker curl flock; do command -v "$tool" >/dev/null || die "Missing on this machine: $tool"; done
+
+# One thing at a time: the night's backup, a request from the apps, someone at the keyboard.
+case "$command" in backup|restore|update) if [ -z "${AIRANIS_LOCKED:-}" ]; then
+  exec 9>.airanis.lock; flock -w 3600 9 || die "Another airanis.sh is still at work."
+fi ;; esac
 
 work="$(mktemp -d)"
 stopped=()
@@ -46,6 +55,16 @@ finish() {
 }
 trap finish EXIT
 trap 'exit 130' INT TERM
+
+# A file for the gateway, in the only folder it reads. Never written through what is there: the gateway owns that folder,
+# and a link left in it would lead root to write elsewhere.
+leave() {                            # name, then the text on the standard input
+  local new
+  [ -d data/gateway ] && [ ! -L data/gateway ] || return 0
+  new="$(mktemp data/.for-gateway-XXXXXX)"; cat >"$new"; chmod 644 "$new"
+  mv -fT -- "$new" "data/gateway/$1"
+}
+quoted() { python3 -c 'import json,sys; print(json.dumps(sys.stdin.read().strip()[-400:]))'; }
 
 password() {                         # into $secret; twice for a new one
   if [ -n "$password_file" ]; then IFS= read -r secret <"$password_file" || [ -n "${secret:-}" ] || die "Empty password file"
@@ -141,15 +160,101 @@ backup)
   whole "$partial" || die "The backup cannot be read again: nothing was kept."
   mv -- "$partial" "$file"; partial=""
   # For the administrator's page in the apps (Settings, This server).
-  if [ -d data/gateway ]; then
-    printf '{"at": %s, "bytes": %s}\n' "$(date +%s)" "$(stat -c %s "$file")" >data/gateway/backup.json
-    chmod 644 data/gateway/backup.json; [ "$(id -u)" -ne 0 ] || chown --reference=data/gateway data/gateway/backup.json
-  fi
+  printf '{"at": %s, "bytes": %s}\n' "$(date +%s)" "$(stat -c %s "$file")" | leave backup.json
   say "Backup made and checked: $file ($(du -h "$file" | cut -f1))"
   if [ "$keep" -gt 0 ]; then
     mapfile -t old < <(find "$folder" -maxdepth 1 -type f -name 'airanis-server-20??-??-??-??????.tar.gz.gpg' | sort -r | tail -n "+$((keep + 1))")
     [ "${#old[@]}" -eq 0 ] || { rm -f -- "${old[@]}"; say "Older ones deleted: ${#old[@]}"; }
   fi
+  ;;
+care)
+  units="${AIRANIS_UNITS:-/etc/systemd/system}"
+  command -v systemctl >/dev/null && [ -d "$units" ] || die "This needs systemd. Without it: airanis.sh backup from cron, and updates by hand."
+  if [ "$care" = off ]; then
+    systemctl disable --now airanis-care.path airanis-backup.timer 2>/dev/null || true
+    rm -f -- "$units"/airanis-care.{path,service} "$units"/airanis-backup.{timer,service} data/gateway/helper.json data/gateway/ask.json
+    systemctl daemon-reload
+    say "Off. The backups made, and backup-password, stay where they are."
+    exit 0
+  fi
+  [ -d config ] && [ -d data/gateway ] || die "No Airanis here: airanis.sh belongs beside compose.yml, with config and data."
+  command -v python3 >/dev/null || die "Missing on this machine: python3"
+  [[ "$PWD" =~ ^[A-Za-z0-9/._-]+$ ]] || die "systemd needs a folder without spaces or special characters: $PWD"
+  folder="${target:-backups}"; mkdir -p "$folder"; folder="$(readlink -f "$folder")"
+  [[ "$folder" =~ ^[A-Za-z0-9/._-]+$ ]] || die "A folder without spaces or special characters, please: $folder"
+  if [ -n "$password_file" ]; then password_file="$(readlink -f "$password_file")"; password; else
+    password_file="$PWD/backup-password"
+    if [ ! -s "$password_file" ]; then password new; printf '%s\n' "$secret" >"$password_file"; else password; fi
+  fi
+  chmod 600 "$password_file"
+  [ "$keep" -gt 0 ] || keep=7
+  printf '%s\n' "$folder" "$password_file" "$keep" >care.conf
+  cat >"$units/airanis-care.service" <<U
+[Unit]
+Description=Airanis: what an administrator asked from the apps
+[Service]
+Type=oneshot
+ExecStart=$PWD/airanis.sh asked
+U
+  cat >"$units/airanis-care.path" <<U
+[Unit]
+Description=Airanis: sees what an administrator asks from the apps
+[Path]
+PathChanged=$PWD/data/gateway/ask.json
+[Install]
+WantedBy=multi-user.target
+U
+  cat >"$units/airanis-backup.service" <<U
+[Unit]
+Description=Airanis: the backup of the night
+[Service]
+Type=oneshot
+ExecStart=$PWD/airanis.sh backup $folder --password-file $password_file --keep $keep
+U
+  cat >"$units/airanis-backup.timer" <<U
+[Unit]
+Description=Airanis: a backup every night
+[Timer]
+OnCalendar=*-*-* 03:30
+RandomizedDelaySec=20m
+Persistent=true
+[Install]
+WantedBy=timers.target
+U
+  rm -f -- data/gateway/ask.json             # nothing old is done now
+  systemctl daemon-reload
+  systemctl enable --now airanis-care.path airanis-backup.timer
+  printf '{"at": %s}\n' "$(date +%s)" | leave helper.json
+  say "On: a backup every night in $folder ($keep kept), and requests from the apps."
+  say "Without its password a backup is lost: keep a copy of $password_file, and of the backups, elsewhere than on this machine."
+  ;;
+asked)                               # started by airanis-care.path. The request comes from the gateway: only two words of it count
+  [ -f care.conf ] || die "Not turned on: sudo ./airanis.sh care on"
+  { read -r folder; read -r password_file; read -r keep; } <care.conf
+  request=data/gateway/ask.json
+  [ -f "$request" ] && [ ! -L "$request" ] || exit 0
+  said="$(head -c 400 "$request")"
+  [[ "$said" =~ ^\{\"id\":\ \"([0-9a-f]{16})\",\ \"do\":\ \"(backup|update)\",\ \"version\":\ \"([0-9]{1,4}\.[0-9]{1,4})?\",\ \"at\":\ [0-9]+\}$ ]] || die "Not a request this script knows."
+  id="${BASH_REMATCH[1]}" do="${BASH_REMATCH[2]}" version="${BASH_REMATCH[3]:-}"
+  [ "$(cat .airanis.asked 2>/dev/null)" != "$id" ] || exit 0           # done already
+  state() { printf '{"id": "%s", "do": "%s", "state": "%s", "text": %s, "at": %s}\n' "$id" "$do" "$1" "$(quoted)" "$(date +%s)" | leave done.json; }
+  exec 9>.airanis.lock; flock -w 3600 9 || { echo "Another airanis.sh is still at work." | state failed; exit 1; }
+  printf '%s' "$id" >.airanis.asked
+  : | state running
+  if [ "$do" = backup ]; then what=(backup "$folder" --password-file "$password_file" --keep "$keep"); else
+    now="$(grep -oE 'ghcr\.io/airanis/gateway:[0-9]+\.[0-9]+' compose.yml | head -1 | cut -d: -f2)"
+    # Never backwards: an old version may have a hole that a newer one closed.
+    if [ -n "$version" ] && [ "$(printf '%s\n' "$now" "$version" | sort -V | tail -1)" != "$version" ]; then echo "Version $version is older than $now." | state failed; exit 1; fi
+    what=(update ${version:+"$version"})
+  fi
+  if AIRANIS_LOCKED=1 "$PWD/airanis.sh" "${what[@]}" >"$work/said" 2>&1; then
+    tail -n 2 "$work/said" | state "done"
+    # The copy made before each update is as large as the data: only the last one stays.
+    if [ "$do" = update ]; then
+      mapfile -t old < <(find . -maxdepth 1 -type d -name 'before-update-20??-??-??-??????' | sort -r | tail -n +2)
+      [ "${#old[@]}" -eq 0 ] || rm -rf -- "${old[@]}"
+    fi
+  else tail -n 2 "$work/said" | state failed; cat "$work/said" >&2; exit 1; fi
   ;;
 check|restore)
   [ -f "$target" ] || die "Which backup? $0 $command file"
