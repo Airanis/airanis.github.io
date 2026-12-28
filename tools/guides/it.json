@@ -44,7 +44,7 @@
  "Create a key just for Airanis, so you can revoke it alone, and copy it: it is usually shown once.": "Crea una chiave solo per Airanis, così puoi revocarla da sola, e copiala: di solito viene mostrata una volta sola.",
  "A key is like a bank card: never send it to anyone, nor publish it.": "Una chiave è come una carta di credito: non inviarla mai a nessuno e non pubblicarla.",
  "3. Install the app": "3. Installare l'app",
- "<a class=\"button\" href=\"https://github.com/Airanis/android/releases/download/v0.5.0/airanis-0.5.0.apk\">Download the APK (0.5.0, 67 MB)</a>": "[1|Scarica l'APK (0.5.0, 67 MB)]",
+ "<a class=\"button\" href=\"https://github.com/Airanis/android/releases/download/v0.5.0/airanis-0.5.0.apk\">Download the APK (0.5.0, 93 MB)</a>": "[1|Scarica l'APK (0.5.0, 93 MB)]",
  "On the phone, touch the button above, or take the newest <code>.apk</code> file on the <a href=\"https://github.com/Airanis/android/releases\">releases page</a>.": "Sul telefono, tocca il pulsante qui sopra o prendi il file {1} più recente dalla [1|pagina delle versioni].",
  "Open the file. Android asks you to allow your browser to install apps: accept, then <strong>Install</strong>. You can withdraw that permission afterwards.": "Apri il file. Android ti chiede di consentire al browser di installare app: accetta, poi **Installa**. Dopo puoi revocare l'autorizzazione.",
  "For updates, add <code>https://github.com/Airanis/android</code> to <a href=\"https://github.com/ImranR98/Obtainium\">Obtainium</a> (turn on pre-releases for now), or install the new APK over the old one: your data stays.": "Per gli aggiornamenti, aggiungi {1} a [1|Obtainium] (per ora attiva le versioni preliminari), o installa il nuovo APK sopra il vecchio: i tuoi dati restano.",
