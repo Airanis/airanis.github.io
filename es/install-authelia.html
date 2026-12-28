@@ -229,10 +229,10 @@ curl https://ai.your-domain.com/app/sign-in</code></pre>
 
 <h2 id="web">4. La app web</h2>
 <p>Opcional: la app en un navegador, para un ordenador o un iPhone. Caddy la sirve en cuanto sus archivos están ahí:</p>
-<pre><code>curl -fsSL https://github.com/Airanis/web/archive/e09eb364f23be07c59b0a6ac912b93216f7ad85f.tar.gz \
+<pre><code>curl -fsSL https://github.com/Airanis/web/archive/b55b29eeafcd4c356f6e67f3d9a778c7e8509117.tar.gz \
   | tar xz --strip-components=1 -C web
 cp config/web.json web/config.json</code></pre>
-<p>Abre <code>https://ai.your-domain.com</code>. Es la versión que corresponde a la versión 0.3 de los servicios, y necesita <code>[web_session]</code> en <code>config/gateway.toml</code>. Para actualizarla, vuelve a ejecutar estos comandos. Si vienes de la 0.2, toma también de nuevo <code>config/web.json</code> y <code>config/Caddyfile</code>, con tus direcciones, y luego <code>docker compose restart caddy gateway</code>.</p>
+<p>Abre <code>https://ai.your-domain.com</code>. Es la versión que corresponde a la versión 0.4 de los servicios, y necesita <code>[web_session]</code> en <code>config/gateway.toml</code>. Para actualizarla, vuelve a ejecutar estos comandos. Si vienes de la 0.2, toma también de nuevo <code>config/web.json</code> y <code>config/Caddyfile</code>, con tus direcciones, y luego <code>docker compose restart caddy gateway</code>.</p>
 
 <h2 id="existing">5. Ya tienes Authelia o un proxy</h2>
 <p>No uses <code>compose.auth.yml</code>: completa lo que tienes. En la configuración de Authelia (4.39), añade este bloque al tuyo; quita <code>airanis-web</code> si no usas la app web:</p>

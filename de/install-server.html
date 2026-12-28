@@ -81,7 +81,7 @@ sudo chown -R 10001:10001 data/gateway data/harness data/store data/memory</code
 name: airanis
 services:
   gateway:
-    image: ghcr.io/airanis/gateway:0.3
+    image: ghcr.io/airanis/gateway:0.4
     restart: unless-stopped
     network_mode: host
     env_file: .env
@@ -91,7 +91,7 @@ services:
       - ./config/gateway.toml:/app/gateway.toml:ro
       - ./data/gateway:/app/data                 # the counts of the limits, those set from the apps
   harness:
-    image: ghcr.io/airanis/harness:0.3
+    image: ghcr.io/airanis/harness:0.4
     restart: unless-stopped
     network_mode: host
     env_file: .env
@@ -101,7 +101,7 @@ services:
       - ./config/harness.toml:/app/harness.toml:ro
       - ./data/harness:/app/data
   store:
-    image: ghcr.io/airanis/store:0.3
+    image: ghcr.io/airanis/store:0.4
     restart: unless-stopped
     network_mode: host
     env_file: .env
@@ -111,7 +111,7 @@ services:
       - ./config/store.toml:/app/store.toml:ro
       - ./data/store:/app/data
   memory:
-    image: ghcr.io/airanis/memory:0.3
+    image: ghcr.io/airanis/memory:0.4
     restart: unless-stopped
     network_mode: host
     environment:
@@ -229,7 +229,7 @@ curl https://ai.example.org/app/sign-in</code></pre>
 <pre><code>docker run -d --name airanis-mcp --restart unless-stopped \
   -e AIRANIS_SERVERS=weather,encyclopedia \
   -e WEATHER_MCP_HOST=0.0.0.0 -e ENCYCLOPEDIA_MCP_HOST=0.0.0.0 \
-  -p 127.0.0.1:8412:8412 -p 127.0.0.1:8414:8414 ghcr.io/airanis/mcp:0.3</code></pre>
+  -p 127.0.0.1:8412:8412 -p 127.0.0.1:8414:8414 ghcr.io/airanis/mcp:0.4</code></pre>
 <p>Dann ans Ende von <code>config/harness.toml</code>, gefolgt von <code>docker compose restart harness</code>:</p>
 <pre><code>[mcp.weather]
 url = "http://127.0.0.1:8412/sse"
@@ -265,9 +265,9 @@ sudo ./airanis.sh restore /media/usb-disk/airanis-server-….tar.gz.gpg</code></
 <pre><code>docker compose stop
 sudo chown -R 10001:10001 data/gateway data/harness data/store data/memory
 grep -q AIRANIS_MEMORY_TOKEN .env || echo "AIRANIS_MEMORY_TOKEN=$(openssl rand -hex 32)" &gt;&gt; .env</code></pre>
-<p>Füg dann die in Schritt 4 gezeigten Zeilen mit <code>AIRANIS_MEMORY_TOKEN</code> zu deiner <code>compose.yml</code>, <code>config/gateway.toml</code> und <code>config/harness.toml</code> hinzu und ersetz <code>:0.2</code> durch <code>:0.3</code> in <code>compose.yml</code>, für die vier Dienste auf einmal.</p>
+<p>Füg dann die in Schritt 4 gezeigten Zeilen mit <code>AIRANIS_MEMORY_TOKEN</code> zu deiner <code>compose.yml</code>, <code>config/gateway.toml</code> und <code>config/harness.toml</code> hinzu und ersetz <code>:0.2</code> durch <code>:0.4</code> in <code>compose.yml</code>, für die vier Dienste auf einmal.</p>
 <p>Wenn du die Web-App hast: Sie bewahrt kein Token mehr auf, das Gateway meldet die Leute an. Füg <code>[web_session]</code> (Schritt 4) zu <code>config/gateway.toml</code> hinzu und <a href="install-authelia.html#web">hol dann ihre neuen Dateien</a>. Alle melden sich dort noch einmal an.</p>
-<p>Das bringt die Korrekturen der Version 0.3. Um zu einer späteren Version zu wechseln oder zu einer genauen wie <code>0.3.0</code> zurückzukehren, ändere die Zahl nach <code>ghcr.io/airanis/…:</code> in <code>compose.yml</code>. Die Images werden offen von GitHub gebaut und getestet, aus dem öffentlichen Code.</p>
+<p>Das bringt die Korrekturen der Version 0.4. Um zu einer späteren Version zu wechseln oder zu einer genauen wie <code>0.4.0</code> zurückzukehren, ändere die Zahl nach <code>ghcr.io/airanis/…:</code> in <code>compose.yml</code>. Die Images werden offen von GitHub gebaut und getestet, aus dem öffentlichen Code.</p>
 <p>Um neue Versionen in den Einstellungen der Apps zu sehen (nur Administratoren), füg <code>[updates]</code> und <code>check_releases = true</code> zu <code>config/gateway.toml</code> hinzu. Als Vorgabe ist es aus: Eingeschaltet fragt dein Server einmal pro Woche GitHub, und GitHub sieht seine Adresse.</p>
 <p>Die README jedes Dienstes beschreibt alle seine Einstellungen (auf Englisch): <a href="https://github.com/Airanis/gateway">gateway</a>, <a href="https://github.com/Airanis/harness">harness</a>, <a href="https://github.com/Airanis/store">store</a>, <a href="https://github.com/Airanis/memory">memory</a>. Ein Problem? Eröffne ein Ticket im Repository des Dienstes oder <a href="https://github.com/Airanis/harness/issues">bei harness</a>, wenn du unsicher bist; eine Korrektur ist als Pull Request willkommen. Beides ist öffentlich: Lass deine Geheimnisse und Adressen weg.</p>
 </div>
