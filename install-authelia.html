@@ -229,7 +229,7 @@ curl https://ai.your-domain.com/app/sign-in</code></pre>
 
 <h2 id="web">4. The web app</h2>
 <p>Optional: the app in a browser, for a computer or an iPhone. Caddy serves it as soon as its files are there:</p>
-<pre><code>curl -fsSL https://github.com/Airanis/web/archive/b55b29eeafcd4c356f6e67f3d9a778c7e8509117.tar.gz \
+<pre><code>curl -fsSL https://github.com/Airanis/web/archive/b2a974c59259a80b5593c97ebf4f6031c18e07e6.tar.gz \
   | tar xz --strip-components=1 -C web
 cp config/web.json web/config.json</code></pre>
 <p>Open <code>https://ai.your-domain.com</code>. This is the version that goes with version 0.4 of the services, and needs <code>[web_session]</code> in <code>config/gateway.toml</code>. To update it, run these commands again. Coming from 0.2, take <code>config/web.json</code> and <code>config/Caddyfile</code> again too, with your addresses, then <code>docker compose restart caddy gateway</code>.</p>
