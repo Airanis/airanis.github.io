@@ -1,4 +1,4 @@
-# Generates img/phone-<lang>.svg and img/architecture-<lang>.svg (run from img/: python3 ../tools/gen.py)
+# Generates img/phone-<lang>.svg, img/architecture-<lang>.svg and img/way-*-<lang>.svg (run from img/: python3 ../tools/gen.py)
 from xml.sax.saxutils import escape as e
 F = 'font-family="system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif"'
 LOGO = ('<rect x="2" y="2" width="44" height="44" rx="12" fill="#8B5CF6"/><path d="M12 21V38.5H36V21" fill="none" stroke="#F4F4F5" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M7 24.7L24 10.2L41 24.7" fill="none" stroke="#F4F4F5" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="24" cy="26.5" r="6.65" fill="none" stroke="#F4F4F5" stroke-width="2.3"/><line x1="24" y1="26.5" x2="24.00" y2="19.85" stroke="#F4F4F5" stroke-width="2" stroke-linecap="round"/><line x1="24" y1="26.5" x2="29.76" y2="23.18" stroke="#F4F4F5" stroke-width="2" stroke-linecap="round"/><line x1="24" y1="26.5" x2="29.76" y2="29.82" stroke="#F4F4F5" stroke-width="2" stroke-linecap="round"/><line x1="24" y1="26.5" x2="24.00" y2="33.15" stroke="#F4F4F5" stroke-width="2" stroke-linecap="round"/><line x1="24" y1="26.5" x2="18.24" y2="29.83" stroke="#F4F4F5" stroke-width="2" stroke-linecap="round"/><line x1="24" y1="26.5" x2="18.24" y2="23.17" stroke="#F4F4F5" stroke-width="2" stroke-linecap="round"/><path fill="#F4F4F5" fill-rule="evenodd" d="M21.3 26.5a2.7 2.7 0 1 0 5.4 0a2.7 2.7 0 1 0-5.4 0zM22.7 26.5a1.3 1.3 0 1 0 2.6 0a1.3 1.3 0 1 0-2.6 0z"/>')
@@ -318,3 +318,65 @@ if __name__ == "__main__":
     for lang, s in S.items():
         for name, fn in (("family", family), ("email", email), ("image", image), ("assistant", assistant)):
             open(f"{name}-{lang}.svg", "w").write(fn(s))
+
+
+# The three ways to run Airanis, and the shared relay that is only an idea (section "ways" of the home page)
+W = {
+ "en": dict(
+   home="YOUR HOME", phone="YOUR PHONE", device="YOUR DEVICE", app="App", server="Your server", server_s=["large model,", "memory, tools"],
+   small="Small model", small_s=["on the phone"], data="Chats, memory", data_s=["on the phone"],
+   none="Nothing goes to an AI provider", anon="masked", api="AI provider", api_s=["large model,", "your key"], out="Your request leaves, masked first",
+   you="You", other="Someone", relay="Shared relay", relay_s=["mixes everyone's", "requests"], papi_s=["sees the pool,", "not the person"], idea="IDEA, NOT BUILT YET",
+   l_home="Self-hosted: the app talks to your own server at home, which runs the model, the memory and the tools. Nothing goes to an AI provider.",
+   l_phone="On the phone: the app, a small model, the chats and the memory are all inside the phone. Nothing goes to an AI provider.",
+   l_api="Third-party API: chats and memory stay on your device; each request is masked, then sent to the AI provider with your key.",
+   l_relay="Idea, not built yet: requests from many people go through a shared relay, and the AI provider sees the pool, not the person."),
+ "fr": dict(
+   home="CHEZ VOUS", phone="VOTRE TÉLÉPHONE", device="VOTRE APPAREIL", app="App", server="Votre serveur", server_s=["grand modèle,", "mémoire, outils"],
+   small="Petit modèle", small_s=["sur le téléphone"], data="Chats, mémoire", data_s=["sur le téléphone"],
+   none="Rien ne part vers un fournisseur d'IA", anon="masqué", api="Service d'IA", api_s=["grand modèle,", "votre clé"], out="La demande part, masquée d'abord",
+   you="Vous", other="Quelqu'un", relay="Relais commun", relay_s=["mélange les", "demandes de tous"], papi_s=["voit le groupe,", "pas la personne"], idea="IDÉE, PAS ENCORE CONSTRUITE",
+   l_home="Auto-hébergé : l'app parle à votre serveur, chez vous, qui fait tourner le modèle, la mémoire et les outils. Rien ne part vers un fournisseur d'IA.",
+   l_phone="Sur le téléphone : l'app, un petit modèle, les conversations et la mémoire sont tous dans le téléphone. Rien ne part vers un fournisseur d'IA.",
+   l_api="API tierce : conversations et mémoire restent sur votre appareil ; chaque demande est masquée, puis envoyée au fournisseur d'IA avec votre clé.",
+   l_relay="Idée, pas encore construite : les demandes de nombreuses personnes passent par un relais commun, et le fournisseur d'IA voit le groupe, pas la personne."),
+}
+VIOLET, AMBER, GREEN = "#8B5CF6", "#F5B84B", "#86EFAC"
+
+def way(label, body, w=340, h=210):
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="{w}" height="{h}" role="img" aria-label="{e(label)}">'
+            '<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#A1A1AA"/></marker></defs>'
+            f'<rect width="{w}" height="{h}" rx="12" fill="#161618"/>' + "".join(body) + '</svg>')
+
+def zone(x, y, w, h, title, color=VIOLET):
+    return (f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="16" fill="none" stroke="{color}" stroke-width="1.5" stroke-dasharray="7 5"/>'
+            + text(x + 14, y + 22, title, 11, "#C4B5FD" if color == VIOLET else color, 700))
+
+def node(x, y, w, h, title, sub=(), stroke="#3F3F46"):
+    top = y + h / 2 + 5 - 8 * len(sub)
+    return (f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="12" fill="#1E1E21" stroke="{stroke}" stroke-width="1.5"/>'
+            + text(x + w / 2, top, title, 13, weight=650, anchor="middle")
+            + lines(x + w / 2, top + 18, sub, 12, "#A1A1AA", lh=16, anchor="middle"))
+
+def ways(t):
+    foot = lambda s, c: text(170, 194, s, 12.5, c, 600, "middle")
+    yield "home", way(t["l_home"], [zone(14, 14, 312, 156, t["home"]),
+        node(30, 66, 84, 64, t["app"]), arrow(116, 98, 166, 98),
+        node(170, 52, 140, 92, t["server"], t["server_s"], VIOLET), foot(t["none"], GREEN)])
+    yield "phone", way(t["l_phone"], [zone(14, 14, 312, 156, t["phone"]),
+        node(30, 66, 84, 64, t["app"]), arrow(116, 90, 166, 74), arrow(116, 106, 166, 128),
+        node(170, 40, 140, 56, t["small"], t["small_s"], VIOLET), node(170, 104, 140, 56, t["data"], t["data_s"]), foot(t["none"], GREEN)])
+    yield "api", way(t["l_api"], [zone(14, 14, 146, 156, t["device"]),
+        node(28, 44, 118, 46, t["app"]), node(28, 106, 118, 52, t["data"]),
+        arrow(148, 67, 206, 92), text(194, 43, t["anon"], 12, "#C4B5FD", 600, "middle"),
+        node(210, 52, 118, 92, t["api"], t["api_s"], AMBER), foot(t["out"], AMBER)])
+    people = [t["other"], t["you"], t["other"]]
+    yield "relay", way(t["l_relay"], [zone(10, 10, 440, 210, t["idea"], AMBER)]
+        + [node(24, 48 + i * 54, 92, 42, p, stroke=VIOLET if i == 1 else "#3F3F46") for i, p in enumerate(people)]
+        + [arrow(118, 69 + i * 54, 158, 113 + i * 10) for i in range(3)]
+        + [node(162, 77, 128, 92, t["relay"], t["relay_s"], AMBER), arrow(292, 123, 316, 123),
+           node(320, 77, 118, 92, t["api"], t["papi_s"])], 460, 230)
+
+for lang, t in W.items():
+    for name, svg in ways(t):
+        open(f"way-{name}-{lang}.svg", "w").write(svg)

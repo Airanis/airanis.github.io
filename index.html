@@ -16,6 +16,7 @@
   <div class="wrap">
     <a class="brand" href="./"><img src="img/logo.svg" alt="" width="30" height="30">Airanis</a>
     <nav class="top" aria-label="Main">
+      <a href="#ways">Philosophies</a>
       <a href="#what">Overview</a>
       <a href="#screens">Screens</a>
       <a href="#features">Features</a>
@@ -54,6 +55,45 @@
     </figure>
   </div>
 </div>
+
+<section id="ways">
+  <div class="wrap">
+    <h2>Three philosophies, your choice</h2>
+    <p class="intro">Where should the AI run? Each answer trades privacy, quality and effort differently. Airanis offers all three.</p>
+    <div class="ways">
+      <div class="card">
+        <img src="img/way-home-en.svg" alt="The app talks to your own server at home, which runs the model, the memory and the tools." width="340" height="210">
+        <h3>1. Self-hosted</h3>
+        <p>Everything runs on a computer at home, for the whole household. Your messages go to no AI provider, and the model can be a large one.</p>
+        <p class="cost"><strong>In return:</strong> a computer with a good graphics card, and some ease with Docker.</p>
+        <p><a href="install-server.html">Set up a home server</a></p>
+      </div>
+      <div class="card">
+        <img src="img/way-phone-en.svg" alt="The app, a small model, the chats and the memory are all inside the phone." width="340" height="210">
+        <h3>2. 100% on the phone</h3>
+        <p>The model itself runs on your Android phone: no server, no account, no API. It answers without a network too.</p>
+        <p class="cost"><strong>In return:</strong> a small, less capable model. Good for tasks, reminders and notes, often wrong on general knowledge.</p>
+        <p><a href="install-app.html#phone-model">Use the phone's own model</a></p>
+      </div>
+      <div class="card">
+        <img src="img/way-api-en.svg" alt="Chats and memory stay on your device; each request is masked, then sent to the AI provider." width="340" height="210">
+        <h3>3. Through a third-party API</h3>
+        <p>The most capable models, with your own key and no hardware to buy. Chats and memory stay on your device; e-mails, numbers and other known patterns are masked before each request leaves.</p>
+        <p class="cost"><strong>In return:</strong> the provider receives your requests and knows whose key it is. No masking is infallible.</p>
+        <p>With the <a href="install-app.html">Android app</a> or the <a href="install-web.html">web app</a></p>
+      </div>
+    </div>
+    <div class="card idea">
+      <img src="img/way-relay-en.svg" alt="Requests from many people go through a shared relay; the AI provider sees the pool, not the person." width="460" height="230">
+      <div>
+        <span class="tag">Idea, not built yet</span>
+        <h3>Later, perhaps: lost in the crowd</h3>
+        <p>For the third way, a shared relay (an API broker) could send everyone's requests to the providers as one large pool. The provider would see the pool, no longer whose request it is: one more layer of anonymity, on top of the masking.</p>
+        <p class="cost"><strong>Its limits:</strong> what you write can still give you away, and the relay itself would have to deserve your trust.</p>
+      </div>
+    </div>
+  </div>
+</section>
 
 <section id="what">
   <div class="wrap">

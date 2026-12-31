@@ -16,6 +16,7 @@
   <div class="wrap">
     <a class="brand" href="./"><img src="../img/logo.svg" alt="" width="30" height="30">Airanis</a>
     <nav class="top" aria-label="Principal">
+      <a href="#voies">Philosophies</a>
       <a href="#quoi">Présentation</a>
       <a href="#ecrans">En images</a>
       <a href="#fonctions">Fonctions</a>
@@ -55,6 +56,45 @@
     </figure>
   </div>
 </div>
+
+<section id="voies">
+  <div class="wrap">
+    <h2>Trois philosophies, à vous de choisir</h2>
+    <p class="intro">Où l'IA doit-elle tourner ? Chaque réponse dose autrement la confidentialité, la qualité et l'effort. Airanis propose les trois.</p>
+    <div class="ways">
+      <div class="card">
+        <img src="../img/way-home-fr.svg" alt="L'app parle à votre serveur, chez vous, qui fait tourner le modèle, la mémoire et les outils." width="340" height="210">
+        <h3>1. Auto-hébergé</h3>
+        <p>Tout tourne sur un ordinateur de la maison, pour toute la famille. Vos messages ne vont chez aucun fournisseur d'IA, et le modèle peut être grand.</p>
+        <p class="cost"><strong>En échange :</strong> un ordinateur avec une bonne carte graphique, et un peu d'aisance avec Docker.</p>
+        <p><a href="installer-serveur.html">Installer un serveur maison</a></p>
+      </div>
+      <div class="card">
+        <img src="../img/way-phone-fr.svg" alt="L'app, un petit modèle, les conversations et la mémoire sont tous dans le téléphone." width="340" height="210">
+        <h3>2. 100 % sur le téléphone</h3>
+        <p>Le modèle lui-même tourne sur votre téléphone Android : ni serveur, ni compte, ni API. Il répond aussi sans réseau.</p>
+        <p class="cost"><strong>En échange :</strong> un petit modèle, moins performant. Bon pour les tâches, les rappels et les notes, il se trompe souvent en culture générale.</p>
+        <p><a href="installer-app.html#phone-model">Utiliser le modèle du téléphone</a></p>
+      </div>
+      <div class="card">
+        <img src="../img/way-api-fr.svg" alt="Conversations et mémoire restent sur votre appareil ; chaque demande est masquée, puis envoyée au fournisseur d'IA." width="340" height="210">
+        <h3>3. Par une API tierce</h3>
+        <p>Les modèles les plus performants, avec votre propre clé et sans matériel à acheter. Conversations et mémoire restent sur votre appareil ; e-mails, numéros et autres motifs connus sont masqués avant chaque envoi.</p>
+        <p class="cost"><strong>En échange :</strong> le fournisseur reçoit vos demandes et sait à qui est la clé. Aucun masquage n'est infaillible.</p>
+        <p>Avec l'<a href="installer-app.html">app Android</a> ou l'<a href="installer-web.html">app web</a></p>
+      </div>
+    </div>
+    <div class="card idea">
+      <img src="../img/way-relay-fr.svg" alt="Les demandes de nombreuses personnes passent par un relais commun ; le fournisseur d'IA voit le groupe, pas la personne." width="460" height="230">
+      <div>
+        <span class="tag">Idée, pas encore construite</span>
+        <h3>À terme, peut-être : se fondre dans la foule</h3>
+        <p>Pour la troisième voie, un relais commun (un « broker » d'API) pourrait envoyer aux fournisseurs les demandes de tout le monde, noyées dans un même grand groupe. Le fournisseur verrait le groupe, et plus de qui vient chaque demande : une couche d'anonymat de plus, en complément du masquage.</p>
+        <p class="cost"><strong>Ses limites :</strong> ce que vous écrivez peut encore vous trahir, et le relais lui-même devrait mériter votre confiance.</p>
+      </div>
+    </div>
+  </div>
+</section>
 
 <section id="quoi">
   <div class="wrap">

@@ -132,7 +132,7 @@ footer nav { display: flex; gap: 1.2rem; flex-wrap: wrap; }
 @media (max-width: 900px) { .gallery { grid-template-columns: 1fr 1fr; } }
 
 /* Menu on small screens: its own row, scrolled sideways (no script) */
-@media (max-width: 1160px) {
+@media (max-width: 1200px) {
   header.top .wrap { flex-direction: column; align-items: stretch; gap: .5rem; padding-bottom: 0; }
   nav.top { gap: 1.1rem; font-size: .95rem; overflow-x: auto; padding-bottom: .7rem; scrollbar-width: thin; }
   html { scroll-padding-top: 7rem; }
@@ -164,3 +164,13 @@ a.card.link:hover { border-color: var(--accent); }
 
 .button { display: inline-block; background: var(--text); color: var(--bg); text-decoration: none; font-weight: 600; border-radius: 999px; padding: .7rem 1.4rem; }
 .button:hover { color: var(--bg); background: #d4d4d8; }
+
+/* The three ways to run it */
+.ways { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+.ways img, .idea img { width: 100%; height: auto; display: block; }
+.ways img { margin-bottom: 1rem; }
+.ways .card p + p, .idea p + p { margin-top: .7rem; }
+.card .cost strong { color: var(--text); }
+.idea { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; align-items: center; margin-top: 1rem; border-style: dashed; }
+.idea .tag { color: var(--warn); }
+@media (max-width: 900px) { .ways, .idea { grid-template-columns: 1fr; } .ways img, .idea img { max-width: 460px; } }
